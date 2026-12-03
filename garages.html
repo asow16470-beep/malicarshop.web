@@ -3,217 +3,143 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Parcourez les spécialités automobiles et les fiches de démonstration des garages au Mali.">
-  <title>Garages et mécanique | MalicarShop</title>
-  <link rel="stylesheet" href="css/commun.css">
-  <link rel="stylesheet" href="css/repertoires.css">
+  <meta name="description" content="Garages et mécanique MalicarShop. Parcourez les spécialités automobiles et préparez votre inscription professionnelle.">
+  <title>Garages &amp; Mécanique | MalicarShop</title>
+  <link rel="stylesheet" href="css/garages.css">
   <script defer src="js/commun.js"></script>
-  <script defer src="js/repertoires.js"></script>
+  <script defer src="js/garages.js"></script>
 </head>
 <body>
   <header class="top">
-    <a class="wordmark" href="index.html">Malicar<span>Shop</span></a>
-    <nav aria-label="Navigation garages">
-      <a href="index.html">Accueil</a>
-      <a href="#categories">Services</a>
-      <a href="#professionnels">Professionnels</a>
-      <a href="#inscription">Inscription</a>
-    </nav>
+    <div class="nav">
+      <a aria-label="MalicarShop accueil" class="brand" href="index.html">
+        <img alt="MalicarShop" class="brand-mark" src="images/garages/logo.webp" width="600" height="200">
+      </a>
+      <nav aria-label="Navigation" class="navlinks">
+        <a href="index.html">Accueil</a>
+        <a href="index.html#vehicules">Véhicules</a>
+        <a class="active" href="#categories">Services</a>
+        <a href="index.html#conseils">Conseils</a>
+      </nav>
+    </div>
   </header>
-
   <main>
-    <section class="hero">
-      <h1>Garages et mécanique</h1>
-      <p>Explorez les spécialités d’entretien et de réparation automobile au Mali.</p>
-      <form class="search-box" data-directory-search aria-label="Recherche de professionnels" role="search">
-        <label class="visually-hidden" for="searchInput">Nom, service ou ville</label>
-        <input type="search" id="searchInput" placeholder="Ex. climatisation, Bamako…" maxlength="120">
-        <button class="btn gold" type="submit">Rechercher</button>
-        <button class="btn light" type="reset">Effacer</button>
+    <section aria-label="Garages et mécanique MalicarShop" class="hero garage-hero garage-hero-art">
+      <img alt="" class="garage-hero-image" src="images/garages/banniere.webp" width="1672" height="941" fetchpriority="high">
+      <div class="garage-hero-copy">
+        <h1>Garages &amp; Mécanique</h1>
+        <p>Confiez l’entretien, la réparation et le diagnostic de votre véhicule à des garages fiables et professionnels.</p>
+      </div>
+    </section>
+    <section aria-label="Recherche de garages et spécialités" class="garage-search-wrap">
+      <form class="garage-search" role="search">
+        <span aria-hidden="true" class="search-symbol">⌕</span>
+        <input aria-label="Rechercher parmi toutes les spécialités et les garages" autocomplete="off" id="searchInput" list="specialtySuggestions" placeholder="Rechercher un service, une spécialité ou un garage…" type="search">
+        <datalist id="specialtySuggestions">
+          <option value="Mécanique générale">
+          <option value="Pneumatiques">
+          <option value="Vidange">
+          <option value="Électricité automobile">
+          <option value="Climatisation">
+          <option value="Carrosserie">
+          <option value="Lavage">
+          <option value="Dépannage">
+        </datalist>
+        <button type="submit">Rechercher</button>
       </form>
     </section>
-
-    <div class="directory">
-      <section id="categories" aria-labelledby="specialtyHeading">
-        <h2 id="specialtyHeading">Spécialités automobiles</h2>
-        <div class="specialties" role="group" aria-label="Filtrer les professionnels par spécialité">
-          <button class="btn light all-specialties" type="button" data-specialty="" aria-pressed="true" aria-controls="professionalsList">Toutes les spécialités</button>
-          <button type="button" class="specialty" data-specialty="Mécanique générale" aria-pressed="false" aria-controls="professionalsList">
-            <img src="mecanique-generale.jpg" alt="" width="508" height="250" loading="lazy">
-            <span>Mécanique générale</span>
+    <section class="container" id="categories">
+      <div class="section-title">
+        <h2>Nos spécialités automobiles</h2>
+        <p>Choisissez le service dont vous avez besoin.</p>
+      </div>
+      <div class="categories" id="specialtiesMarquee" role="group" aria-label="Spécialités automobiles">
+        <div class="specialty-track">
+          <button type="button" class="category specialty-card" data-category="Mécanique générale" aria-label="Mécanique générale" aria-pressed="false">
+            <img alt="" src="images/garages/mecanique.webp" width="337" height="160">
           </button>
-          <button type="button" class="specialty" data-specialty="Pneumatiques" aria-pressed="false" aria-controls="professionalsList">
-            <img src="pneumatiques.jpg" alt="" width="508" height="250" loading="lazy">
-            <span>Pneumatiques</span>
+          <button type="button" class="category specialty-card" data-category="Pneumatiques" aria-label="Pneumatiques" aria-pressed="false">
+            <img alt="" src="images/garages/pneumatique.webp" width="328" height="160">
           </button>
-          <button type="button" class="specialty" data-specialty="Vidange" aria-pressed="false" aria-controls="professionalsList">
-            <img src="vidange-entretien.jpg" alt="" width="508" height="250" loading="lazy">
-            <span>Vidange</span>
+          <button type="button" class="category specialty-card" data-category="Vidange" aria-label="Vidange" aria-pressed="false">
+            <img alt="" src="images/garages/vidange.webp" width="326" height="160">
           </button>
-          <button type="button" class="specialty" data-specialty="Diagnostic" aria-pressed="false" aria-controls="professionalsList">
-            <img src="diagnostic-automobile.jpg" alt="" width="508" height="250" loading="lazy">
-            <span>Diagnostic</span>
+          <button type="button" class="category specialty-card" data-category="Électricité automobile" aria-label="Électricité automobile" aria-pressed="false">
+            <img alt="" src="images/garages/electricite.webp" width="325" height="160">
           </button>
-          <button type="button" class="specialty" data-specialty="Électricité automobile" aria-pressed="false" aria-controls="professionalsList">
-            <img src="electricite-automobile.jpg" alt="" width="508" height="250" loading="lazy">
-            <span>Électricité automobile</span>
+          <button type="button" class="category specialty-card" data-category="Climatisation" aria-label="Climatisation" aria-pressed="false">
+            <img alt="" src="images/garages/climatisation.webp" width="337" height="170">
           </button>
-          <button type="button" class="specialty" data-specialty="Climatisation" aria-pressed="false" aria-controls="professionalsList">
-            <img src="climatisation.jpg" alt="" width="508" height="250" loading="lazy">
-            <span>Climatisation</span>
+          <button type="button" class="category specialty-card" data-category="Carrosserie" aria-label="Carrosserie" aria-pressed="false">
+            <img alt="" src="images/garages/carrosserie.webp" width="328" height="170">
           </button>
-          <button type="button" class="specialty" data-specialty="Carrosserie" aria-pressed="false" aria-controls="professionalsList">
-            <img src="carrosserie-peinture.jpg" alt="" width="508" height="250" loading="lazy">
-            <span>Carrosserie</span>
+          <button type="button" class="category specialty-card" data-category="Lavage" aria-label="Lavage" aria-pressed="false">
+            <img alt="" src="images/garages/lavage.webp" width="326" height="170">
           </button>
-          <button type="button" class="specialty" data-specialty="Lavage" aria-pressed="false" aria-controls="professionalsList">
-            <img src="lavage-automobile.jpg" alt="" width="508" height="250" loading="lazy">
-            <span>Lavage automobile</span>
-          </button>
-          <button type="button" class="specialty" data-specialty="Dépannage" aria-pressed="false" aria-controls="professionalsList">
-            <img src="depannage-remorquage.jpg" alt="" width="508" height="250" loading="lazy">
-            <span>Dépannage</span>
+          <button type="button" class="category specialty-card" data-category="Dépannage" aria-label="Dépannage" aria-pressed="false">
+            <img alt="" src="images/garages/depannage.webp" width="325" height="170">
           </button>
         </div>
-      </section>
-
-      <section id="professionnels" aria-labelledby="resultsHeading">
-        <h2 id="resultsHeading" tabindex="-1" data-directory-heading>Profils de démonstration</h2>
-        <p>Ces fiches illustrent le futur annuaire. Les coordonnées seront disponibles après vérification des établissements.</p>
-        <p class="result-count" data-directory-count role="status"></p>
-        <div class="results-grid" id="professionalsList">
-          <article class="listing-card" data-search-card data-specialties="Mécanique générale Diagnostic">
-            <div class="listing-content">
-              <h3>Garage automobile</h3>
-              <p><span class="tag">Mécanique générale</span><span class="tag">Diagnostic</span></p>
-              <details>
-                <summary>Découvrir la fiche <span class="visually-hidden">Garage automobile</span></summary>
-                <p>Professionnels de la réparation et de l&#x27;entretien des véhicules.</p>
-                <p><strong>Ville de l’exemple :</strong> Bamako</p>
-              </details>
-            </div>
-          </article>
-          <article class="listing-card" data-search-card data-specialties="Pneumatiques">
-            <div class="listing-content">
-              <h3>Centre pneumatique</h3>
-              <p><span class="tag">Pneumatiques</span></p>
-              <details>
-                <summary>Découvrir la fiche <span class="visually-hidden">Centre pneumatique</span></summary>
-                <p>Vente de pneus, montage, équilibrage et réparation.</p>
-                <p><strong>Ville de l’exemple :</strong> Bamako</p>
-              </details>
-            </div>
-          </article>
-          <article class="listing-card" data-search-card data-specialties="Batteries Électricité automobile">
-            <div class="listing-content">
-              <h3>Spécialiste batteries</h3>
-              <p><span class="tag">Batteries</span><span class="tag">Électricité</span></p>
-              <details>
-                <summary>Découvrir la fiche <span class="visually-hidden">Spécialiste batteries</span></summary>
-                <p>Vente, installation et remplacement de batteries automobiles.</p>
-                <p><strong>Ville de l’exemple :</strong> Bamako</p>
-              </details>
-            </div>
-          </article>
-          <article class="listing-card" data-search-card data-specialties="Vidange">
-            <div class="listing-content">
-              <h3>Centre de vidange</h3>
-              <p><span class="tag">Vidange</span></p>
-              <details>
-                <summary>Découvrir la fiche <span class="visually-hidden">Centre de vidange</span></summary>
-                <p>Entretien moteur, huiles et remplacement des filtres.</p>
-                <p><strong>Ville de l’exemple :</strong> Bamako</p>
-              </details>
-            </div>
-          </article>
-          <article class="listing-card" data-search-card data-specialties="Climatisation Électricité automobile">
-            <div class="listing-content">
-              <h3>Atelier climatisation</h3>
-              <p><span class="tag">Climatisation</span><span class="tag">Électricité</span></p>
-              <details>
-                <summary>Découvrir la fiche <span class="visually-hidden">Atelier climatisation</span></summary>
-                <p>Entretien, recharge et réparation de climatisation automobile.</p>
-                <p><strong>Ville de l’exemple :</strong> Bamako</p>
-              </details>
-            </div>
-          </article>
-          <article class="listing-card" data-search-card data-specialties="Carrosserie">
-            <div class="listing-content">
-              <h3>Atelier carrosserie</h3>
-              <p><span class="tag">Carrosserie</span></p>
-              <details>
-                <summary>Découvrir la fiche <span class="visually-hidden">Atelier carrosserie</span></summary>
-                <p>Tôlerie, peinture et réparation des éléments de carrosserie.</p>
-                <p><strong>Ville de l’exemple :</strong> Bamako</p>
-              </details>
-            </div>
-          </article>
-          <article class="listing-card" data-search-card data-specialties="Lavage">
-            <div class="listing-content">
-              <h3>Station de lavage</h3>
-              <p><span class="tag">Lavage</span></p>
-              <details>
-                <summary>Découvrir la fiche <span class="visually-hidden">Station de lavage</span></summary>
-                <p>Nettoyage intérieur, extérieur et entretien esthétique.</p>
-                <p><strong>Ville de l’exemple :</strong> Bamako</p>
-              </details>
-            </div>
-          </article>
-          <article class="listing-card" data-search-card data-specialties="Dépannage">
-            <div class="listing-content">
-              <h3>Service de dépannage</h3>
-              <p><span class="tag">Dépannage</span></p>
-              <details>
-                <summary>Découvrir la fiche <span class="visually-hidden">Service de dépannage</span></summary>
-                <p>Assistance routière, remorquage et dépannage automobile.</p>
-                <p><strong>Ville de l’exemple :</strong> Bamako</p>
-              </details>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="registration" id="inscription" aria-labelledby="registerHeading">
-        <h2 id="registerHeading">Inscrire mon établissement</h2>
-        <p>Préparez un brouillon professionnel. Il reste dans ce navigateur jusqu’à l’ouverture des inscriptions en ligne.</p>
-        <details id="registrationDetails">
-          <summary class="btn gold">Préparer mon inscription</summary>
-          <form id="registrationForm" class="form-fields">
-            <label>Nom de l’établissement <input name="etablissement" id="businessName" required maxlength="100"></label>
-            <label>Type d’activité
-              <select name="activite" id="businessType" required>
-                <option value="">Choisir une activité</option>
-                <option>Garage automobile</option>
-                <option>Mécanicien indépendant</option>
-                <option>Centre pneumatique</option>
-                <option>Vendeur de batteries</option>
-                <option>Centre de vidange</option>
-                <option>Diagnostic automobile</option>
-                <option>Électricien automobile</option>
-                <option>Climatisation automobile</option>
-                <option>Carrosserie et peinture</option>
-                <option>Station de lavage</option>
-                <option>Dépannage et remorquage</option>
-                <option>Vendeur de pièces détachées</option>
-                <option>Autre professionnel automobile</option>
-              </select>
-            </label>
-            <label>Ville et quartier <input name="lieu" id="businessLocation" required maxlength="100"></label>
-            <label>Description des prestations
-              <textarea name="description" id="businessDescription" rows="4" required maxlength="600"></textarea>
-            </label>
-            <div class="register-actions">
-              <button class="btn dark" id="saveRegistration" type="submit" disabled>Enregistrer mon brouillon</button>
-              <button class="btn light" id="deleteRegistration" type="button" hidden>Supprimer le brouillon</button>
-            </div>
-            <p id="formMessage" class="result-count" role="status" hidden></p>
-            <noscript><p>Activez JavaScript pour enregistrer un brouillon dans ce navigateur.</p></noscript>
+      </div>
+    </section>
+    <section class="container" id="professionnels">
+      <div class="section-title">
+        <h2 id="professionalsHeading" tabindex="-1">Les professionnels de l’automobile</h2>
+        <p>Découvrez les acteurs économiques du secteur automobile.</p>
+      </div>
+      <div class="professionals" id="professionalsList"></div>
+      <p class="empty" id="noResults" role="status">Aucun garage inscrit pour le moment. Les établissements vérifiés apparaîtront ici après leur inscription.</p>
+    </section>
+    <section class="container" id="inscription">
+      <div class="register">
+        <h2>Vous êtes un professionnel de l’automobile&nbsp;?</h2>
+        <p>Rejoignez MalicarShop et présentez votre garage, votre atelier ou votre activité.</p>
+        <p id="registrationNote">L’inscription en ligne est indisponible. Vous pouvez préparer un brouillon dans ce navigateur.</p>
+        <details class="registration-details" id="registrationDetails">
+          <summary>Inscrire mon établissement</summary>
+          <form id="registrationForm">
+            <label for="businessName">Nom de l’établissement ou de l’entreprise</label>
+            <input name="etablissement" id="businessName" required maxlength="100">
+            <label for="businessType">Type d’activité</label>
+            <select name="activite" id="businessType" required>
+              <option value="">Choisir une activité</option>
+              <option>Garage automobile</option>
+              <option>Mécanicien indépendant</option>
+              <option>Centre pneumatique</option>
+              <option>Vendeur de batteries</option>
+              <option>Centre de vidange</option>
+              <option>Diagnostic automobile</option>
+              <option>Électricien automobile</option>
+              <option>Climatisation automobile</option>
+              <option>Carrosserie et peinture</option>
+              <option>Station de lavage</option>
+              <option>Dépannage et remorquage</option>
+              <option>Vendeur de pièces détachées</option>
+              <option>Autre professionnel automobile</option>
+            </select>
+            <label for="businessLocation">Ville et quartier</label>
+            <input name="lieu" id="businessLocation" required maxlength="100">
+            <label for="businessDescription">Description des prestations</label>
+            <textarea name="description" id="businessDescription" required maxlength="600" rows="4"></textarea>
+            <fieldset id="registrationContact" disabled hidden>
+              <legend>Coordonnées de contact</legend>
+              <label for="ownerName">Nom du responsable</label>
+              <input name="responsable" id="ownerName" required maxlength="100">
+              <label for="phone">Téléphone</label>
+              <input name="telephone" id="phone" required type="tel" maxlength="32">
+            </fieldset>
+            <button type="submit" id="saveRegistration" disabled>Enregistrer mon brouillon</button>
+            <button type="button" id="deleteRegistration" hidden>Supprimer le brouillon</button>
+            <p id="formMessage" role="status"></p>
+            <noscript><p>Activez JavaScript pour enregistrer un brouillon.</p></noscript>
           </form>
         </details>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
-
-  <footer>MalicarShop · Le marché automobile du Mali</footer>
+  <footer>
+    <p>© 2026 MalicarShop · Le marché automobile du Mali.</p>
+    <p>Votre partenaire pour tous vos besoins automobiles.</p>
+  </footer>
 </body>
 </html>
