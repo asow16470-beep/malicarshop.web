@@ -100,7 +100,7 @@ color:#101820
 min-height:360px;
 background:
 linear-gradient(90deg,rgba(3,17,29,.62) 0%,rgba(3,17,29,.28) 34%,rgba(3,17,29,0) 68%),
-url('hero-malicarshop-accueil.png') center center / cover no-repeat;
+url('hero-malicarshop-accueil-final.png') center center / cover no-repeat;
 background-color:#071827;
 display:flex;
 align-items:center;
@@ -1195,6 +1195,43 @@ main{padding:0 12px 35px}
 }
 @media(max-width:600px){
   .hero{background-position:57% center !important;background-size:cover !important}
+}
+
+
+/* Bannière d'accueil : nouvelle composition, mascotte à droite et texte lisible à gauche */
+.hero{
+  min-height:430px !important;
+  background-image:
+    linear-gradient(90deg,
+      rgba(4,18,34,.82) 0%,
+      rgba(4,18,34,.68) 34%,
+      rgba(4,18,34,.34) 54%,
+      rgba(4,18,34,.04) 78%,
+      rgba(4,18,34,0) 100%),
+    url('hero-malicarshop-accueil-final.png') !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+  background-position:right center !important;
+}
+.hero-content{
+  max-width:540px !important;
+  text-shadow:0 2px 12px rgba(0,0,0,.28);
+}
+.hero h1,.hero p,.hero .eyebrow{position:relative;z-index:1}
+@media(max-width:600px){
+  .hero{
+    min-height:340px !important;
+    background-image:
+      linear-gradient(90deg,
+        rgba(4,18,34,.84) 0%,
+        rgba(4,18,34,.72) 48%,
+        rgba(4,18,34,.34) 100%),
+      url('hero-malicarshop-accueil-final.png') !important;
+    background-size:cover !important;
+    background-position:76% center !important;
+  }
+  .hero-inner{padding:30px 16px !important}
+  .hero-content{max-width:78% !important}
 }
 
 </style>
