@@ -99,8 +99,8 @@ color:#101820
 .hero{
 min-height:360px;
 background:
-linear-gradient(90deg,rgba(3,17,29,.96) 0%,rgba(3,17,29,.78) 42%,rgba(3,17,29,.08) 100%),
-url('hero-banniere.webp') center center / cover no-repeat;
+linear-gradient(90deg,rgba(3,17,29,.62) 0%,rgba(3,17,29,.28) 34%,rgba(3,17,29,0) 68%),
+url('hero-malicarshop-accueil.png') center center / cover no-repeat;
 background-color:#071827;
 display:flex;
 align-items:center;
@@ -499,6 +499,48 @@ object-fit:cover;
 border-radius:14px
 }
 
+
+/* Fiches annonces détaillées — style catalogue automobile */
+.field textarea{width:100%;min-height:88px;padding:12px;border:1px solid #d0d5dd;border-radius:10px;outline-color:var(--gold);font:inherit;resize:vertical}
+.field small{color:var(--muted);font-size:.78rem}
+.form-section-title{margin:20px 0 8px;padding-bottom:7px;border-bottom:1px solid var(--line);color:var(--navy);font-size:1rem}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.form-grid .field{min-width:0}
+.detail-gallery{display:grid;grid-template-columns:1fr;gap:9px;margin-bottom:15px}
+.detail-main-image{width:100%;height:260px;object-fit:contain;background:#eef1f4;border-radius:14px}
+.detail-thumbs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px}
+.detail-thumbs img{width:86px;height:66px;object-fit:cover;border-radius:9px;border:2px solid transparent;cursor:pointer;flex:0 0 auto}
+.detail-thumbs img.active{border-color:#2454cf}
+.detail-title{font-size:1.65rem;line-height:1.15;margin:8px 0;color:#171717;font-weight:950;text-transform:uppercase}
+.detail-price{font-size:2rem;font-weight:950;color:#2454cf;margin:12px 0}
+.detail-tags{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.detail-tag{display:inline-block;padding:7px 12px;border-radius:10px;background:#f0eaff;color:#54219a;font-weight:750;font-size:.84rem}
+.detail-tag.type{background:#f0f1f3;color:#34383e}
+.detail-tag.status-available{background:#d9f8e5;color:#08783a}
+.detail-tag.status-order{background:#f0eaff;color:#54219a}
+.detail-tag.status-transit{background:#fff0d7;color:#9a5b00}
+.detail-tag.status-sold{background:#fee2e2;color:#a11}
+.detail-origin{color:#57239a;font-weight:700;margin:10px 0}
+.detail-spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:18px 0}
+.detail-spec{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fff}
+.detail-spec span{display:block;color:var(--muted);font-size:.82rem}
+.detail-spec strong{display:block;margin-top:3px;font-size:1rem}
+.detail-description{line-height:1.7;color:#454b55;white-space:pre-line;margin:18px 0}
+.detail-equipment{padding-left:20px;line-height:1.8;color:#454b55}
+.order-box{background:#f5f2ff;border:1px solid #ddd5f7;border-radius:16px;padding:17px;margin:18px 0;color:#4d287f}
+.order-box-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.order-box-grid div{background:#fff;border-radius:11px;padding:11px}
+.detail-actions{display:grid;gap:10px;margin:16px 0}
+.detail-actions a,.detail-actions button{display:block;text-align:center;text-decoration:none;padding:14px;border-radius:12px;font-weight:850;font-size:1rem}
+.action-whatsapp{background:#08a84b;color:#fff}
+.action-call{border:1px solid #d3d7dc;color:#171717;background:#fff}
+.action-interest{border:1px solid #d3d7dc;color:#171717;background:#fff}
+.action-finance{background:#2454cf;color:#fff}
+.card-status{position:absolute;left:10px;top:10px;padding:5px 9px;border-radius:9px;color:#fff;font-size:.76rem;font-weight:850;background:#08a84b}
+.card-status.order{background:#673ab7}.card-status.transit{background:#d88410}.card-status.sold{background:#b42318}
+.card .price{color:#2454cf;font-size:1.3rem}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}.detail-main-image{height:220px}.detail-title{font-size:1.45rem}.detail-price{font-size:1.7rem}.detail-spec-grid{gap:7px}.detail-spec{padding:10px}.detail-actions a,.detail-actions button{padding:13px}}
+
 .hidden{display:none!important}
 
 /* TABLETTES */
@@ -824,7 +866,7 @@ main{padding:0 12px 35px}
 .hero{
   background-size:cover !important;
   background-repeat:no-repeat !important;
-  background-position:center center !important;
+  background-position:54% center !important;
 }
 @media(max-width:600px){
   .hero{
@@ -1149,10 +1191,10 @@ main{padding:0 12px 35px}
 .hero{
   background-size:cover !important;
   background-repeat:no-repeat !important;
-  background-position:center center !important;
+  background-position:54% center !important;
 }
 @media(max-width:600px){
-  .hero{background-position:58% center !important;background-size:cover !important}
+  .hero{background-position:57% center !important;background-size:cover !important}
 }
 
 </style>
@@ -1355,59 +1397,37 @@ placeholder="Prix maximum (FCFA)" aria-label="Prix maximum en FCFA">
 </div>
 
 <form id="sellForm">
-
-<div class="field">
-<label for="brand">Marque</label>
-<input id="brand" required placeholder="Ex. Toyota">
+<h3 class="form-section-title">Identification du véhicule</h3>
+<div class="form-grid">
+<div class="field"><label for="brand">Marque</label><input id="brand" required placeholder="Ex. Toyota"></div>
+<div class="field"><label for="model">Modèle / version</label><input id="model" required placeholder="Ex. Corolla S"></div>
+<div class="field"><label for="year">Année</label><input id="year" required type="number" min="1950" max="2035" value="2022"></div>
+<div class="field"><label for="price">Prix (FCFA)</label><input id="price" required type="number" min="1" placeholder="Ex. 8500000"></div>
+<div class="field"><label for="vehicleType">Type de véhicule</label><select id="vehicleType"><option>Voitures</option><option>Utilitaires</option><option>Motos</option></select></div>
+<div class="field"><label for="category">Catégorie</label><select id="category"><option>SUV</option><option>4x4</option><option>Luxe</option><option>Berline</option><option>Fourgon</option><option>Camion</option><option>Pick-up</option><option>Motos sportives</option><option>Motos routières</option><option>Roadsters</option><option>Motos Trail & Adventure</option><option>Motos tout-terrain</option><option>Scooters</option><option>Motos urbaines</option><option>Motos électriques</option><option>Motos Cruiser & Custom</option><option>Tricycles motorisés</option><option>Quads</option><option>Mini-motos</option></select></div>
+<div class="field"><label for="fuel">Carburant</label><select id="fuel"><option>Essence</option><option>Diesel</option><option>Hybride</option><option>Électrique</option><option>À préciser</option></select></div>
+<div class="field"><label for="gearbox">Boîte de vitesse</label><select id="gearbox"><option>Automatique</option><option>Manuelle</option><option>Semi-automatique</option><option>À préciser</option></select></div>
+<div class="field"><label for="engine">Motorisation / cylindrée</label><input id="engine" placeholder="Ex. 1.6 Turbo / 150 cc"></div>
+<div class="field"><label for="mileage">Kilométrage</label><input id="mileage" placeholder="Ex. 85 000 km"></div>
 </div>
-
-<div class="field">
-<label for="model">Modèle</label>
-<input id="model" required placeholder="Ex. Corolla">
+<h3 class="form-section-title">Disponibilité et importation</h3>
+<div class="form-grid">
+<div class="field"><label for="status">Statut du véhicule</label><select id="status"><option value="Disponible">Disponible au Mali</option><option value="Sur commande">Sur commande</option><option value="En cours d'importation">En cours d'importation</option><option value="Vendu / réservé">Vendu ou réservé</option></select></div>
+<div class="field"><label for="origin">Pays / ville de provenance</label><input id="origin" placeholder="Ex. Chine · Guangzhou"></div>
+<div class="field"><label for="arrival">Délai d'arrivée</label><input id="arrival" placeholder="Ex. Sous 30 jours"></div>
+<div class="field"><label for="location">Localisation actuelle</label><input id="location" placeholder="Ex. Bamako"></div>
 </div>
-
-<div class="field">
-<label for="year">Année</label>
-<input id="year" required type="number" min="1980" max="2027" value="2022">
+<h3 class="form-section-title">Photos et description</h3>
+<div class="field"><label for="imageUrls">Photos du véhicule (URL)</label><textarea id="imageUrls" placeholder="Collez une ou plusieurs URL d'images, séparées par des virgules ou des retours à la ligne"></textarea><small>Ajoutez plusieurs vues : avant, arrière, côtés, intérieur et tableau de bord.</small></div>
+<div class="field"><label for="equipment">Équipements</label><textarea id="equipment" placeholder="Ex. Sièges cuir, caméra de recul, climatisation automatique, GPS..."></textarea></div>
+<div class="field"><label for="description">Description commerciale</label><textarea id="description" placeholder="Présentez le véhicule, son état et ses points forts..."></textarea></div>
+<h3 class="form-section-title">Contact vendeur</h3>
+<div class="form-grid">
+<div class="field"><label for="phone">Téléphone / WhatsApp</label><input id="phone" required type="tel" placeholder="+223 …"></div>
+<div class="field"><label for="sellerName">Nom du vendeur / entreprise</label><input id="sellerName" placeholder="Nom du vendeur"></div>
 </div>
-
-<div class="field">
-<label for="price">Prix (FCFA)</label>
-<input id="price" required type="number" min="1" placeholder="Ex. 8500000">
-</div>
-
-<div class="field">
-<label for="vehicleType">Type de véhicule</label>
-<select id="vehicleType">
-<option>Voitures</option>
-<option>Utilitaires</option>
-<option>Motos</option>
-</select>
-</div>
-
-<div class="field">
-<label for="category">Catégorie</label>
-<select id="category">
-<option>SUV</option>
-<option>4x4</option>
-<option>Luxe</option>
-<option>Berline</option>
-<option>Fourgon</option>
-<option>Camion</option>
-<option>Pick-up</option>
-<option>Scooter</option>
-<option>Tout-terrain</option>
-</select>
-</div>
-
-<div class="field">
-<label for="phone">Téléphone / WhatsApp</label>
-<input id="phone" required type="tel" placeholder="+223 …">
-</div>
-
 <button class="btn dark full" type="submit">Ajouter l’annonce</button>
-<p class="meta">L’annonce ajoutée ici reste temporaire dans cette page. La publication en ligne nécessite la connexion au service de publication.</p>
-
+<p class="meta">Cette version ajoute les annonces temporairement dans le navigateur. La publication publique et le stockage des photos nécessitent encore la connexion à Supabase.</p>
 </form>
 </div>
 </div>
@@ -1509,7 +1529,7 @@ const fmt=n=>new Intl.NumberFormat("fr-FR").format(n)+" FCFA";
 const categoryMap={
 Voitures:["Tout","SUV","4x4","Luxe","Berline"],
 Utilitaires:["Tout","Fourgon","Camion","Pick-up"],
-Motos:["Tout","Sportive","Tout-terrain","Scooter","Électrique"]
+Motos:["Tout","Motos sportives","Motos routières","Roadsters","Motos Trail & Adventure","Motos tout-terrain","Scooters","Motos urbaines","Motos électriques","Motos Cruiser & Custom","Tricycles motorisés","Quads","Mini-motos"]
 };
 
 function updateFilters(){
@@ -1548,9 +1568,8 @@ alt="${c.brand} ${c.model}"
 loading="lazy"
 onerror="this.style.opacity='.15'">
 
-<span class="badge">
-${c.type==="Voitures"?"Voiture":c.type==="Utilitaires"?"Utilitaire":"Moto"}
-</span>
+<span class="badge">${c.type==="Voitures"?"Voiture":c.type==="Utilitaires"?"Utilitaire":"Moto"}</span>
+<span class="card-status ${c.status==="Sur commande"?"order":c.status==="En cours d'importation"?"transit":c.status==="Vendu / réservé"?"sold":""}">${c.status||"Disponible"}</span>
 
 <button class="heart"
 aria-label="Ajouter aux favoris"
@@ -1566,10 +1585,8 @@ ${favorites.has(c.id)?"♥":"♡"}
 
 <div class="car-name">${c.brand} ${c.model}</div>
 
-<div class="specs">
-<span>⚙ ${c.fuel}</span>
-<span>◉ ${c.km}</span>
-</div>
+<div class="specs"><span>⚙ ${c.fuel||"À préciser"}</span><span>◉ ${c.gearbox||c.mileage||"Détails disponibles"}</span></div>
+${c.status!=="Disponible"&&c.origin?`<div class="meta">En provenance : ${c.origin}${c.arrival?" · "+c.arrival:""}</div>`:""}
 
 <div class="price">${fmt(c.price)}</div>
 
@@ -1601,33 +1618,41 @@ btn.textContent="♥";
 }
 
 function showDetail(id){
-
-const c=cars.find(x=>x.id===id);
-
+const c=cars.find(x=>x.id===id); if(!c)return;
+const photos=(c.images&&c.images.length?c.images:[c.img]).filter(Boolean);
+const statusClass=c.status==="Disponible"?"status-available":c.status==="Sur commande"?"status-order":c.status==="En cours d'importation"?"status-transit":"status-sold";
+const phone=(c.phone||"").replace(/[^0-9+]/g,"");
+const wa=phone.replace(/^\+/ ,"");
+const equipment=(c.equipment||"").split(/[,\n;]/).map(x=>x.trim()).filter(Boolean);
+const contactActions=phone?`<a class="action-whatsapp" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent("Bonjour, je suis intéressé(e) par "+c.brand+" "+c.model+" sur MalicarShop.")}">☏ Discuter sur WhatsApp</a><a class="action-call" href="tel:${phone}">☎ Appeler le vendeur</a>`:`<button class="action-call" onclick="alert('Les coordonnées du vendeur ne sont pas renseignées.')">Contacter le vendeur</button>`;
 document.getElementById("detailTitle").textContent=c.brand+" "+c.model;
-
 document.getElementById("detailContent").innerHTML=`
-
-<img class="detail-img" src="${c.img}" alt="${c.brand} ${c.model}">
-
-<p class="meta">${c.year} · ${c.type} · ${c.location}</p>
-
-<h2 style="color:#a56b0b">${fmt(c.price)}</h2>
-
-<p>${c.desc}</p>
-
-<p class="notice">
-Vérifiez le véhicule et ses documents avant toute transaction.
-</p>
-
-<button class="btn dark full"
-onclick="alert('Les contacts vendeurs seront activés après connexion d’un service de publication réel.')">
-Contacter le vendeur (bientôt)
-</button>
-`;
-
+<div class="detail-gallery">
+<img id="detailMainImage" class="detail-main-image" src="${photos[0]}" alt="${c.brand} ${c.model}">
+<div class="detail-thumbs">${photos.map((src,i)=>`<img src="${src}" class="${i===0?"active":""}" alt="Photo ${i+1}" onclick="document.getElementById('detailMainImage').src=this.src;document.querySelectorAll('.detail-thumbs img').forEach(x=>x.classList.remove('active'));this.classList.add('active')">`).join("")}</div>
+</div>
+<h1 class="detail-title">${c.brand} ${c.model} ${c.year}</h1>
+<div class="detail-price">${fmt(c.price)}</div>
+<div class="detail-tags"><span class="detail-tag ${statusClass}">${c.status||"Disponible"}</span><span class="detail-tag type">${c.type==="Voitures"?"Voiture":c.type==="Utilitaires"?"Utilitaire":"Moto"}</span>${c.category?`<span class="detail-tag type">${c.category}</span>`:""}</div>
+${c.status!=="Disponible"?`<p class="detail-origin">En provenance : ${c.origin||"À préciser"}${c.arrival?" · Arrivée "+c.arrival:""}</p>`:""}
+<div class="detail-spec-grid">
+<div class="detail-spec"><span>Année</span><strong>${c.year||"À préciser"}</strong></div>
+<div class="detail-spec"><span>Carburant</span><strong>${c.fuel||"À préciser"}</strong></div>
+<div class="detail-spec"><span>Boîte</span><strong>${c.gearbox||"À préciser"}</strong></div>
+<div class="detail-spec"><span>Motorisation</span><strong>${c.engine||"À préciser"}</strong></div>
+<div class="detail-spec"><span>Kilométrage</span><strong>${c.mileage||"À préciser"}</strong></div>
+<div class="detail-spec"><span>Localisation</span><strong>${c.location||"À préciser"}</strong></div>
+</div>
+${c.description?`<h3>Description</h3><p class="detail-description">${c.description}</p>`:""}
+${equipment.length?`<h3>Équipements</h3><ul class="detail-equipment">${equipment.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}
+${c.status==="Sur commande"||c.status==="En cours d'importation"?`<div class="order-box"><strong>Ce véhicule est ${c.status.toLowerCase()}.</strong><p>Nous pouvons vous accompagner dans votre demande.</p><div class="order-box-grid"><div>En provenance de<strong>${c.origin||"À préciser"}</strong></div><div>Délai d'arrivée<strong>${c.arrival||"À confirmer"}</strong></div></div><button class="btn dark full" onclick="alert('Votre demande sera activée avec le service de publication MalicarShop.')">Faire une demande pour ce véhicule</button></div>`:""}
+<div class="detail-actions">
+${contactActions}
+<button class="action-interest" onclick="alert('Votre intérêt sera enregistré après activation du service de publication.')">Je suis intéressé(e)</button>
+<button class="action-finance" onclick="alert('MCS Finance : demande de financement à connecter au service dédié.')">Découvrir le financement MCS Finance</button>
+</div>
+<p class="notice">Vérifiez le véhicule et ses documents avant toute transaction. Les informations sont fournies par le vendeur.</p>`;
 document.getElementById("detailModal").classList.add("open");
-
 }
 
 function openSell(){
@@ -1713,62 +1738,37 @@ if(e.target===m)m.classList.remove("open");
 })
 );
 
+
+document.getElementById("vehicleType").addEventListener("change",()=>{
+const sel=document.getElementById("category");
+const lists={Voitures:["SUV","4x4","Luxe","Berline"],Utilitaires:["Fourgon","Camion","Pick-up"],Motos:["Motos sportives","Motos routières","Roadsters","Motos Trail & Adventure","Motos tout-terrain","Scooters","Motos urbaines","Motos électriques","Motos Cruiser & Custom","Tricycles motorisés","Quads","Mini-motos"]};
+sel.innerHTML=(lists[document.getElementById("vehicleType").value]||lists.Voitures).map(v=>`<option>${v}</option>`).join("");
+});
+
 document.getElementById("sellForm").addEventListener("submit",e=>{
-
 e.preventDefault();
-
 const type=document.getElementById("vehicleType").value;
-
+const images=document.getElementById("imageUrls").value.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean);
+const phone=document.getElementById("phone").value.trim();
 const c={
-
 id:Math.max(0,...cars.map(x=>x.id))+1,
-
-brand:document.getElementById("brand").value.trim(),
-
-model:document.getElementById("model").value.trim(),
-
-year:Number(document.getElementById("year").value),
-
-price:Number(document.getElementById("price").value),
-
-category:document.getElementById("category").value,
-
-type,
-
-fuel:"À préciser",
-
-km:"Kilométrage à préciser",
-
-location:"Bamako",
-
-img:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85",
-
-desc:"Annonce saisie localement. Contact vendeur : "+
-document.getElementById("phone").value
-
+brand:document.getElementById("brand").value.trim(),model:document.getElementById("model").value.trim(),
+year:Number(document.getElementById("year").value),price:Number(document.getElementById("price").value),
+category:document.getElementById("category").value,type,
+fuel:document.getElementById("fuel").value,gearbox:document.getElementById("gearbox").value,
+engine:document.getElementById("engine").value.trim(),mileage:document.getElementById("mileage").value.trim(),
+status:document.getElementById("status").value,origin:document.getElementById("origin").value.trim(),
+arrival:document.getElementById("arrival").value.trim(),location:document.getElementById("location").value.trim()||"Bamako",
+images,img:images[0]||"",equipment:document.getElementById("equipment").value.trim(),
+desc:document.getElementById("description").value.trim(),description:document.getElementById("description").value.trim(),
+phone,sellerName:document.getElementById("sellerName").value.trim()
 };
-
-cars.unshift(c);
-
-activeType=type;
-
-document.querySelectorAll("#categoryTabs button").forEach(x=>
-x.classList.toggle("active",x.dataset.type===type)
-);
-
-updateFilters();
-render();
-
-e.target.reset();
-
-document.getElementById("year").value=2022;
-
+cars.unshift(c); activeType=type;
+document.querySelectorAll("#categoryTabs button").forEach(x=>x.classList.toggle("active",x.dataset.type===type));
+updateFilters();render();e.target.reset();document.getElementById("year").value=2022;
 document.getElementById("sellModal").classList.remove("open");
-
 document.getElementById("vehicules").scrollIntoView({behavior:"smooth"});
-
-alert("Annonce ajoutée temporairement à cette page. Elle n'est pas encore publiée sur Internet.");
-
+alert("Annonce ajoutée temporairement dans cette page. Pour la rendre visible à tous les visiteurs, il faudra connecter Supabase.");
 });
 
 updateFilters();
