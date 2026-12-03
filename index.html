@@ -1149,7 +1149,10 @@ main{padding:0 12px 35px}
 .hero{
   background-size:cover !important;
   background-repeat:no-repeat !important;
-  background-position:54% center !important;
+  background-position:54% center, right center !important;
+}
+@media(min-width:2000px){
+  .hero{background-position:54% center, right 38% !important}
 }
 @media(max-width:600px){
   .hero{background-position:57% center !important;background-size:cover !important}
