@@ -1,0 +1,4 @@
+window.malicarshopProfessionalConfig = {
+  supabaseUrl: '',
+  supabasePublishableKey: ''
+};

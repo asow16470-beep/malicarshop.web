@@ -1,0 +1,148 @@
+'use strict';
+
+(() => {
+  const {configured, specialties, client: connect} = window.malicarshopProfessionnels;
+  const input = document.getElementById('mapSearchInput');
+  const search = document.getElementById('mapSearchButton');
+  const locate = document.getElementById('mapLocateButton');
+  const actorsStatus = document.getElementById('mapActorsStatus');
+  const status = document.getElementById('mapStatus');
+  const mapElement = document.getElementById('malicarMap');
+  const filters = [...document.querySelectorAll('[data-map-filter]')];
+  let actorMarkers = [];
+  let everyoneLoaded = false;
+  let category = 'all';
+  let request = 0;
+
+  function showMapStatus(message) {
+    status.textContent = message;
+    status.hidden = !message;
+  }
+
+  if (!window.L) {
+    mapElement.closest('.map-canvas-wrap').hidden = true;
+    document.getElementById('mapFallback').hidden = false;
+    showMapStatus('La carte interactive est indisponible.');
+    return;
+  }
+
+  const map = L.map(mapElement, {scrollWheelZoom: false}).setView([17, -3.5], 5);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(map);
+  const markers = L.layerGroup().addTo(map);
+
+  function applyFilter() {
+    if (!everyoneLoaded) return;
+    const visible = actorMarkers.filter(actor => category === 'all' || actor.type === category);
+    markers.clearLayers();
+    visible.forEach(actor => markers.addLayer(actor.marker));
+    actorsStatus.textContent = visible.length
+      ? visible.length + (visible.length === 1 ? ' établissement vérifié affiché.' : ' établissements vérifiés affichés.')
+      : 'Aucun établissement vérifié dans cette sélection.';
+  }
+
+  function createActorMarker(actor) {
+    const popup = document.createElement('div');
+    popup.className = 'professional-popup';
+    const title = document.createElement('strong');
+    title.textContent = actor.business_name;
+    const details = document.createElement('p');
+    details.textContent = specialties[actor.specialty] + ' · ' + actor.city;
+    popup.append(title, details);
+    return {
+      type: actor.specialty,
+      marker: L.marker([actor.latitude, actor.longitude], {title: actor.business_name, alt: actor.business_name}).bindPopup(popup)
+    };
+  }
+
+  async function loadProfiles() {
+    const sequence = ++request;
+    everyoneLoaded = false;
+    if (!configured) {
+      actorsStatus.textContent = 'Les établissements vérifiés apparaîtront après la connexion de l’annuaire.';
+      return;
+    }
+    try {
+      const api = await connect();
+      const {data, error} = await api.rpc('get_public_professionals');
+      if (sequence !== request) return;
+      if (error) throw error;
+      actorMarkers = data.map(createActorMarker);
+      everyoneLoaded = true;
+      applyFilter();
+    } catch {
+      if (sequence === request) {
+        markers.clearLayers();
+        actorsStatus.textContent = 'L’annuaire des professionnels est momentanément indisponible.';
+      }
+    }
+  }
+
+  filters.forEach(button => button.addEventListener('click', () => {
+    category = button.dataset.mapFilter;
+    for (const item of filters) {
+      const selected = item === button;
+      item.classList.toggle('active', selected);
+      item.setAttribute('aria-pressed', String(selected));
+    }
+    applyFilter();
+  }));
+
+  input.disabled = false;
+  search.disabled = false;
+  locate.disabled = !navigator.geolocation;
+
+  async function searchPlace() {
+    if (search.disabled) return;
+    const query = input.value.trim();
+    if (!query) {
+      showMapStatus('Saisissez une ville ou une adresse à rechercher.');
+      return;
+    }
+    search.disabled = true;
+    locate.disabled = true;
+    showMapStatus('Recherche de « ' + query + ' »…');
+    try {
+      const url = new URL('https://nominatim.openstreetmap.org/search');
+      url.search = new URLSearchParams({format: 'json', limit: '1', countrycodes: 'ml', q: query, 'accept-language': 'fr'});
+      const response = await fetch(url, {signal: AbortSignal.timeout(10000)});
+      if (!response.ok) throw new Error('Recherche indisponible');
+      const [place] = await response.json();
+      if (!place) {
+        showMapStatus('Aucun lieu trouvé au Mali pour cette recherche.');
+        return;
+      }
+      map.setView([Number(place.lat), Number(place.lon)], 13);
+      showMapStatus('Carte centrée sur : ' + place.display_name);
+    } catch {
+      showMapStatus('La recherche de lieu est indisponible. Tu peux déplacer la carte manuellement.');
+    } finally {
+      search.disabled = false;
+      locate.disabled = !navigator.geolocation;
+    }
+  }
+
+  search.addEventListener('click', searchPlace);
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Enter') searchPlace();
+  });
+  locate.addEventListener('click', () => {
+    locate.disabled = true;
+    search.disabled = true;
+    showMapStatus('Localisation en cours…');
+    const finish = message => {
+      showMapStatus(message);
+      locate.disabled = false;
+      search.disabled = false;
+    };
+    navigator.geolocation.getCurrentPosition(position => {
+      map.setView([position.coords.latitude, position.coords.longitude], 14);
+      finish('Carte centrée sur votre position.');
+    }, () => finish('Position inaccessible. Vérifiez l’autorisation de géolocalisation.'), {timeout: 10000});
+  });
+
+  loadProfiles();
+  window.addEventListener('professional-application-saved', loadProfiles);
+})();
