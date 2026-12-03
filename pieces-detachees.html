@@ -1,143 +1,257 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Parcourez les familles de pièces détachées et préparez votre inscription comme vendeur sur MalicarShop.">
-  <title>Pièces détachées | MalicarShop</title>
-  <link rel="stylesheet" href="css/commun.css">
-  <link rel="stylesheet" href="css/repertoires.css">
-  <script defer src="js/commun.js"></script>
-  <script defer src="js/repertoires.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pièces détachées | MalicarShop</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    color: #172b45;
+}
+
+header {
+    background: #102b49;
+    color: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #f5a623;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.hero {
+    background: linear-gradient(120deg, #102b49, #245477);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h1 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+}
+
+.search {
+    max-width: 650px;
+    margin: auto;
+    display: flex;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.search input {
+    flex: 1;
+    padding: 16px;
+    border: none;
+    outline: none;
+}
+
+.search button {
+    background: #f5a623;
+    border: none;
+    padding: 16px 22px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.container {
+    padding: 40px 6%;
+}
+
+h2 {
+    margin-bottom: 25px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.category {
+    background: white;
+    border-radius: 12px;
+    padding: 25px 15px;
+    min-height: 180px;
+    background-size: cover;
+background-position: center;
+color: white;
+    text-align: center;
+    box-shadow: 0 3px 12px #00000012;
+    border-bottom: 4px solid #f5a623;
+}
+
+.category h3 {
+    font-size: 17px;
+}
+
+.category p {
+    font-size: 13px;
+    color: #667;
+    margin-top: 8px;
+}
+
+.info {
+    margin-top: 45px;
+    background: #102b49;
+    color: white;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.info button {
+    margin-top: 18px;
+    padding: 13px 22px;
+    background: #f5a623;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+footer {
+    background: #102b49;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+@media(max-width:650px) {
+    .categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    header {
+        padding: 18px;
+    }
+}
+    .category {
+    background-size: cover;
+    background-position: center;
+    min-height: 180px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    text-shadow: 1px 1px 4px black;
+}
+</style>
 </head>
+
 <body>
-  <header class="top">
-    <a class="wordmark" href="index.html">Malicar<span>Shop</span></a>
-    <nav aria-label="Navigation pièces détachées">
-      <a href="index.html">Accueil</a>
-      <a href="garages.html?activite=pieces#inscription">Devenir vendeur</a>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero">
-      <h1>Pièces détachées automobiles</h1>
-      <p>Recherchez une famille de pièces ou un type de composant.</p>
-      <form class="search-box" data-directory-search aria-label="Recherche de pièces" role="search">
-        <label class="visually-hidden" for="partSearch">Pièce ou catégorie</label>
-        <input type="search" id="partSearch" placeholder="Ex. plaquettes, amortisseurs…" maxlength="120">
-        <button class="btn gold" type="submit">Rechercher</button>
-        <button class="btn light" type="reset">Effacer</button>
-      </form>
-    </section>
+<header>
+    <div class="logo">Malicar<span>Shop</span></div>
+    <a href="index.html">← Accueil</a>
+</header>
 
-    <div class="directory">
-      <section id="categories" aria-labelledby="resultsHeading">
-        <h2 id="resultsHeading" tabindex="-1" data-directory-heading>Catégories de pièces</h2>
-        <p>Catalogue de démonstration. Les exemples illustrent les catégories en attendant les offres des vendeurs.</p>
-        <p class="result-count" data-directory-count role="status"></p>
-        <div class="results-grid">
-          <article class="listing-card" data-search-card>
-            <img src="01-moteur-pieces-moteur.jpg" alt="" width="503" height="327" loading="lazy">
-            <div class="listing-content">
-              <h3>Moteur et pièces moteur</h3>
-              <details>
-                <summary>Voir les exemples <span class="visually-hidden">Moteur et pièces moteur</span></summary>
-                <p>Moteurs, pistons, courroies.</p>
-              </details>
-            </div>
-          </article>
-          <article class="listing-card" data-search-card>
-            <img src="02-freinage.jpg" alt="" width="498" height="327" loading="lazy">
-            <div class="listing-content">
-              <h3>Freinage</h3>
-              <details>
-                <summary>Voir les exemples <span class="visually-hidden">Freinage</span></summary>
-                <p>Disques, plaquettes, étriers.</p>
-              </details>
-            </div>
-          </article>
-          <article class="listing-card" data-search-card>
-            <img src="03-suspension-amortisseurs.jpg" alt="" width="501" height="327" loading="lazy">
-            <div class="listing-content">
-              <h3>Suspension et amortisseurs</h3>
-              <details>
-                <summary>Voir les exemples <span class="visually-hidden">Suspension et amortisseurs</span></summary>
-                <p>Amortisseurs, rotules, ressorts.</p>
-              </details>
-            </div>
-          </article>
-          <article class="listing-card" data-search-card>
-            <img src="04-embrayage-transmission.jpg" alt="" width="503" height="319" loading="lazy">
-            <div class="listing-content">
-              <h3>Embrayage et transmission</h3>
-              <details>
-                <summary>Voir les exemples <span class="visually-hidden">Embrayage et transmission</span></summary>
-                <p>Embrayages, boîtes, cardans.</p>
-              </details>
-            </div>
-          </article>
-          <article class="listing-card" data-search-card>
-            <img src="05-batterie-electricite.jpg" alt="" width="498" height="319" loading="lazy">
-            <div class="listing-content">
-              <h3>Batterie et électricité</h3>
-              <details>
-                <summary>Voir les exemples <span class="visually-hidden">Batterie et électricité</span></summary>
-                <p>Batteries, alternateurs, démarreurs.</p>
-              </details>
-            </div>
-          </article>
-          <article class="listing-card" data-search-card>
-            <img src="06-carrosserie-accessoires.jpg" alt="" width="501" height="319" loading="lazy">
-            <div class="listing-content">
-              <h3>Carrosserie et accessoires</h3>
-              <details>
-                <summary>Voir les exemples <span class="visually-hidden">Carrosserie et accessoires</span></summary>
-                <p>Phares, rétroviseurs, pare-chocs.</p>
-              </details>
-            </div>
-          </article>
-          <article class="listing-card" data-search-card>
-            <img src="07-pneus-jantes.jpg" alt="" width="503" height="325" loading="lazy">
-            <div class="listing-content">
-              <h3>Pneus et jantes</h3>
-              <details>
-                <summary>Voir les exemples <span class="visually-hidden">Pneus et jantes</span></summary>
-                <p>Pneumatiques et jantes automobiles.</p>
-              </details>
-            </div>
-          </article>
-          <article class="listing-card" data-search-card>
-            <img src="08-filtres-lubrifiants.jpg" alt="" width="498" height="325" loading="lazy">
-            <div class="listing-content">
-              <h3>Filtres et lubrifiants</h3>
-              <details>
-                <summary>Voir les exemples <span class="visually-hidden">Filtres et lubrifiants</span></summary>
-                <p>Filtres à huile, à air et huiles moteur.</p>
-              </details>
-            </div>
-          </article>
-          <article class="listing-card" data-search-card>
-            <img src="09-pieces-occasion.jpg" alt="" width="501" height="325" loading="lazy">
-            <div class="listing-content">
-              <h3>Pièces d&#x27;occasion</h3>
-              <details>
-                <summary>Voir les exemples <span class="visually-hidden">Pièces d&#x27;occasion</span></summary>
-                <p>Pièces automobiles de seconde main.</p>
-              </details>
-            </div>
-          </article>
-        </div>
-      </section>
+<section class="hero">
+    <h1>Pièces détachées automobiles</h1>
+    <p>Trouvez les pièces qu'il vous faut partout au Mali.</p>
 
-      <section class="registration" aria-labelledby="sellerHeading">
-        <h2 id="sellerHeading">Vous vendez des pièces automobiles ?</h2>
-        <p>Préparez votre inscription comme vendeur de pièces détachées.</p>
-        <a class="btn gold" href="garages.html?activite=pieces#inscription">Devenir vendeur</a>
-      </section>
+    <div class="search">
+        <input type="search" placeholder="Ex : plaquettes Toyota Corolla...">
+        <button>Rechercher</button>
     </div>
-  </main>
+</section>
 
-  <footer>MalicarShop · Le marché automobile du Mali</footer>
+<main class="container">
+
+<h2>Nos catégories de pièces</h2>
+
+<div class="categories">
+
+<div class="categorie" style="background-image:url('01-moteur-pieces-moteur.jpg')">
+<h3>Moteur et pièces moteur</h3>
+<p>Moteurs, pistons, courroies...</p>
+</div>
+
+<div class="categorie" style="background-image:url('02-freinage.jpg')">
+<h3>Freinage</h3>
+<p>Disques, plaquettes, étriers...</p>
+</div>
+
+<div class="categorie" style="background-image:url('01-moteur-pieces-moteur.jpg')">
+<h3>Suspension et amortisseurs</h3>
+<p>Amortisseurs, rotules, ressorts...</p>
+</div>
+
+<div class="categorie" style="background-image:url('04-embrayage-transmission.jpg')">
+<h3>Embrayage et transmission</h3>
+<p>Embrayages, boîtes, cardans...</p>
+</div>
+
+<div class="categorie" style="background-image:url('05-batterie-electricite.jpg')">
+<h3>Batterie et électricité</h3>
+<p>Batteries, alternateurs, démarreurs...</p>
+</div>
+
+<div class="categorie" style="background-image:url('06-carrosserie-accessoires.jpg')">
+<h3>Carrosserie et accessoires</h3>
+<p>Phares, rétroviseurs, pare-chocs...</p>
+</div>
+
+<div class="categorie" style="background-image:url('07-pneus-jantes.jpg')">
+<h3>Pneus et jantes</h3>
+<p>Pneumatiques et jantes automobiles...</p>
+</div>
+
+<div class="categorie" style="background-image:url('08-filtres-lubrifiants.jpg')">
+<h3>Filtres et lubrifiants</h3>
+<p>Filtres à huile, à air et huiles moteur...</p>
+</div>
+
+<div class="categorie" style="background-image:url('09-pieces-occasion.jpg')">
+<h3>Pièces d'occasion</h3>
+<p>Pièces automobiles de seconde main...</p>
+</div>
+
+</div>
+
+<section class="info">
+<h2>Vous êtes vendeur de pièces automobiles ?</h2>
+<p>Rejoignez MalicarShop et présentez vos produits à des clients partout au Mali.</p>
+<button>Devenir vendeur</button>
+</section>
+
+</main>
+
+<footer>
+© 2026 MalicarShop — Le marché automobile du Mali.
+</footer>
+
 </body>
 </html>
