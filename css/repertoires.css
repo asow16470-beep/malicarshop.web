@@ -1,0 +1,162 @@
+body { background: var(--paper); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px max(14px, calc((100% - 1120px) / 2));
+  color: #fff;
+  background: #102b46;
+}
+
+.top nav { display: flex; flex-wrap: wrap; gap: 2px; }
+
+.top a { color: #fff; text-decoration: none; }
+
+.top nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: .93rem;
+  font-weight: 650;
+}
+
+.top nav a:hover { background: #263f57; }
+
+.wordmark { font-size: 1.45rem; font-weight: 850; padding: 4px 6px; }
+
+.wordmark span { color: var(--gold); }
+
+.hero {
+  padding: clamp(32px, 7vw, 75px) 14px;
+  background: linear-gradient(120deg, #102b46, #225476);
+  color: #fff;
+  text-align: center;
+}
+
+.hero h1 { margin: 0; font-size: clamp(1.65rem, 4vw, 2.5rem); line-height: 1.16; }
+
+.hero p { margin: 12px 0 20px; }
+
+.search-box { display: flex; gap: 8px; width: min(100%, 670px); margin: auto; }
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #aebdca;
+  border-radius: 8px;
+  color: var(--ink);
+  background: #fff;
+}
+
+.directory { width: min(100% - 28px, 1120px); margin: 32px auto; }
+
+.directory > section { margin-bottom: 32px; scroll-margin-top: 14px; }
+
+.directory h2 { margin: 0 0 8px; line-height: 1.2; font-size: clamp(1.4rem, 4vw, 1.8rem); }
+
+.specialties, .results-grid { display: grid; gap: 14px; }
+
+.specialties { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.all-specialties { grid-column: 1 / -1; justify-self: start; }
+
+.specialty {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 100px;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 10px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  color: #fff;
+  background: #102b46;
+  font-weight: 750;
+  text-align: left;
+  display: flex;
+  align-items: end;
+}
+
+.specialty img, .specialty::before { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.specialty img { z-index: -2; object-fit: cover; }
+
+.specialty::before {
+  z-index: -1;
+  content: "";
+  background: linear-gradient(transparent 20%, #031421 99%);
+}
+
+.specialty[aria-pressed="true"] { border-color: #855907; box-shadow: 0 0 0 2px #e4ad36; }
+
+.all-specialties[aria-pressed="true"] { background: #102b46; color: #fff; }
+
+.results-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+
+.listing-card {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  box-shadow: 0 3px 12px #00000012;
+}
+
+.listing-card img { display: block; width: 100%; height: auto; }
+
+.listing-content { padding: 12px; overflow-wrap: anywhere; }
+
+.listing-content h3 { margin: 0 0 8px; font-size: 1rem; line-height: 1.2; }
+
+.listing-content p { margin: 8px 0; color: var(--muted); }
+
+.tag { display: inline-block; padding: 4px 6px; margin: 2px; border-radius: 5px; background: #eaf2f8; color: #164f73; font-size: .84rem; }
+
+summary { cursor: pointer; }
+
+.listing-content summary {
+  min-height: 44px;
+  padding: 10px 3px;
+  color: #164f73;
+  font-weight: 700;
+}
+
+.listing-content summary:hover { text-decoration: underline; }
+
+.registration {
+  padding: clamp(14px, 4vw, 30px);
+  border-radius: 14px;
+  background: #102b46;
+  color: #fff;
+}
+
+#registrationForm {
+  margin-top: 14px;
+  max-width: 640px;
+  padding: 14px;
+  border-radius: 10px;
+  color: var(--ink);
+  background: #fff;
+}
+
+.register-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+footer { padding: 22px 14px; text-align: center; background: #102b46; color: #fff; }
+
+@media (max-width: 690px) {
+  .specialties, .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .specialties, .results-grid { gap: 8px; }
+}
+
+@media (max-width: 470px) {
+  .search-box { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .search-box input { grid-column: 1 / -1; width: 100%; }
+}
