@@ -1,0 +1,1365 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    color: #222;
+}
+
+header {
+    background: #102b46;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #f5a623;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 14px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #102b46, #17618a);
+    color: white;
+    padding: 65px 6%;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.search-box {
+    max-width: 700px;
+    margin: auto;
+    display: flex;
+    background: white;
+    padding: 7px;
+    border-radius: 8px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+}
+
+.search-box button {
+    background: #f5a623;
+    color: #102b46;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 45px auto;
+}
+
+.section-title {
+    margin-bottom: 25px;
+}
+
+.section-title h2 {
+    color: #102b46;
+    margin-bottom: 8px;
+}
+
+.section-title p {
+    color: #666;
+    font-size: 14px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.category {
+    background: white;
+    padding: 22px 12px;
+    text-align: center;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 1px solid #eee;
+    transition: .2s;
+}
+
+.category:hover,
+.category.active {
+    border: 2px solid #f5a623;
+    transform: translateY(-3px);
+}
+
+.category .icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.category h3 {
+    font-size: 14px;
+    color: #102b46;
+}
+
+.category p {
+    font-size: 12px;
+    color: #777;
+    margin-top: 7px;
+}
+
+.professionals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.pro-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #eee;
+}
+
+.pro-image {
+    height: 145px;
+    background: #dce6ed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+}
+
+.pro-content {
+    padding: 18px;
+}
+
+.pro-content h3 {
+    color: #102b46;
+    margin-bottom: 10px;
+}
+
+.pro-content p {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.tag {
+    display: inline-block;
+    background: #eaf2f8;
+    color: #17618a;
+    padding: 6px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    margin: 3px 2px 8px 0;
+}
+
+.contact-btn {
+    display: block;
+    text-align: center;
+    background: #102b46;
+    color: white;
+    padding: 11px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+.contact-btn:hover {
+    background: #17618a;
+}
+
+.register {
+    background: #102b46;
+    color: white;
+    padding: 45px 25px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.register h2 {
+    margin-bottom: 12px;
+}
+
+.register p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.register button {
+    background: #f5a623;
+    color: #102b46;
+    border: none;
+    padding: 14px 25px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#registrationForm {
+    display: none;
+    background: white;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 10px;
+    color: #222;
+    text-align: left;
+}
+
+#registrationForm input,
+#registrationForm select,
+#registrationForm textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+#registrationForm label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+#registrationForm button {
+    width: 100%;
+}
+
+#formMessage {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+footer {
+    background: #0b1e30;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+    font-size: 13px;
+}
+
+.empty {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 8px;
+    color: #666;
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    header {
+        justify-content: center;
+    }
+
+    header a {
+        margin: 5px;
+    }
+
+    .search-box {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .search-box button {
+        width: 100%;
+    }
+}
+
+    /* DESIGN DES CARTES AVEC PHOTOS */
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.category {
+    position: relative;
+    height: 160px;
+    padding: 0;
+    overflow: hidden;
+    border: none;
+    border-radius: 13px;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    text-align: left;
+    cursor: pointer;
+    transition: transform .3s;
+}
+
+/* PHOTOS DES 9 SPECIALITES MALICARSHOP */
+
+.category::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent, rgba(5,25,45,.9));
+}
+
+.category:hover {
+    transform: translateY(-5px);
+}
+
+.category h3 {
+    position: relative;
+    z-index: 1;
+    color: white;
+    font-size: 16px;
+    padding: 15px;
+}
+
+.category .icon {
+    display: none;
+}
+
+.category.active {
+    outline: 3px solid #f5a623;
+}
+
+@media(max-width:600px) {
+    .categories {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .category {
+        height: 135px;
+    }
+}
+/* PHOTOS DES 9 RUBRIQUES MALICARSHOP */
+
+/* === AJUSTEMENTS MALICARSHOP === */
+header { gap: 18px; }
+.logo { display:flex; align-items:center; flex:0 0 auto; }
+.logo img { display:block; width:190px; max-width:32vw; height:auto; object-fit:contain; }
+header nav { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+header a { margin-left:10px; }
+
+.hero {
+    position:relative;
+    isolation:isolate;
+    background:
+      linear-gradient(100deg, rgba(8,25,42,.88), rgba(8,35,58,.62)),
+      none
+      center 55% / cover no-repeat;
+}
+.hero h1, .hero p, .hero .search-box { position:relative; z-index:1; }
+
+.categories {
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    gap:10px !important;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:8px 3px 15px;
+    scroll-snap-type:x mandatory;
+    scrollbar-width:thin;
+    -webkit-overflow-scrolling:touch;
+    cursor:grab;
+}
+.categories:active { cursor:grabbing; }
+.category {
+    flex:0 0 185px;
+    width:185px;
+    height:112px;
+    scroll-snap-align:start;
+    border-radius:10px;
+}
+.category h3 { font-size:14px; padding:12px; }
+.category:hover { transform:translateY(-2px); }
+
+@media(max-width:600px) {
+    header { justify-content:space-between; padding:12px 4%; }
+    .logo img { width:145px; max-width:42vw; }
+    header nav { gap:2px; }
+    header a { font-size:12px; margin:3px 4px; }
+    .hero { padding:48px 5%; }
+    .categories { gap:8px !important; }
+    .category { flex-basis:155px; height:100px; }
+}
+
+
+/* IDENTITE VISUELLE PARTAGEE AVEC LA PAGE D'ACCUEIL */
+:root{--navy:#071827;--navy2:#101f2e;--gold:#e4ad36;--gold2:#f4bd42;--paper:#f4f6f8;--ink:#101820;--muted:#667085;--line:#dce2e8;--white:#fff}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.top{background:linear-gradient(110deg,#061421,#0d2030);color:#fff;padding:12px max(18px,calc((100% - 1240px)/2));border-bottom:1px solid #263747}
+.nav{max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:78px}
+.brand{display:flex;align-items:center;min-width:225px;text-decoration:none}
+.brand-mark{display:block;width:260px;max-width:100%;height:auto;max-height:72px;object-fit:contain}
+.navlinks{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.navlinks a{display:inline-flex;align-items:center;background:transparent;color:#f3f5f7;padding:11px 15px;border-radius:12px;font-weight:650;text-decoration:none;font-size:14px}
+.navlinks a.active,.navlinks a:hover{background:#263747;color:var(--gold2)}
+.hero{
+min-height:360px;
+background:
+linear-gradient(90deg,rgba(3,17,29,.96) 0%,rgba(3,17,29,.78) 42%,rgba(3,17,29,.08) 100%),
+none center center / cover no-repeat;
+background-color:#071827;
+display:flex;
+align-items:center;
+color:#fff
+}
+.garage-hero{min-height:360px;background-position:center center}
+.garage-hero .hero-inner{width:100%;max-width:1240px;margin:auto;padding:55px 24px}
+.garage-hero .hero-content{max-width:620px}
+.garage-hero .eyebrow{color:var(--gold2);font-size:.78rem;font-weight:800;letter-spacing:.14em;margin-bottom:14px}
+
+
+.garage-hero p{color:#e8edf2;font-size:1.05rem;line-height:1.7;max-width:570px;margin:0}
+.container{width:min(1240px,calc(100% - 40px));margin:42px auto}
+.section-title h2{color:var(--navy);font-size:1.65rem}
+.section-title p{color:var(--muted)}
+.search-box{max-width:780px;margin:auto;display:flex;background:#fff;padding:8px;border-radius:16px;box-shadow:0 14px 35px rgba(7,24,39,.16)}
+.search-box input{flex:1;min-width:0;padding:13px 15px;border:1px solid transparent;outline:none;font-size:15px;border-radius:10px}
+.search-box input:focus{border-color:var(--gold)}
+.search-box button{background:var(--navy);color:#fff;border:0;padding:13px 22px;border-radius:10px;font-weight:750}
+.categories{display:flex!important;flex-wrap:nowrap!important;gap:10px!important;overflow-x:auto;overflow-y:hidden;padding:8px 3px 15px;scroll-snap-type:x mandatory;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.category{flex:0 0 185px;width:185px;height:112px;scroll-snap-align:start;border-radius:14px;box-shadow:0 7px 20px rgba(7,24,39,.10)}
+.category.active{outline:3px solid var(--gold)}
+.pro-card{border-radius:16px;box-shadow:0 8px 24px rgba(7,24,39,.07);border:1px solid var(--line)}
+.pro-image{background:#e9eef2}
+.pro-content h3{color:var(--navy)}
+.tag{background:#fff4d8;color:#80590c;border-radius:20px}
+.contact-btn{background:var(--navy);border-radius:10px}
+.register{background:linear-gradient(120deg,#071827,#18354d);border-radius:20px}
+.register button{background:var(--gold);color:#101820}
+footer{background:#061421}
+@media(max-width:980px){.nav{align-items:flex-start;flex-direction:column;padding:8px 0;gap:8px}.navlinks{width:100%;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding-bottom:5px}.garage-hero{min-height:340px}}
+@media(max-width:600px){.top{padding:10px 14px}.brand{min-width:0}.brand-mark{width:215px;height:60px;max-height:60px}.navlinks{gap:3px}.navlinks a{padding:9px 10px;font-size:.9rem}.garage-hero{min-height:320px;background-position:58% center}.garage-hero .hero-inner{padding:42px 20px}.garage-hero .hero-content{max-width:100%}.garage-hero p{font-size:1rem}.container{width:calc(100% - 24px);margin:34px auto}.search-box{flex-direction:column;gap:6px;border-radius:16px;padding:12px}.search-box button{width:100%}.categories{gap:8px!important}.category{flex-basis:155px;height:100px}}
+
+
+/* Arrière-plan mécanique MalicarShop */
+.garage-hero {
+  position:relative;
+  isolation:isolate;
+  background-image:
+    linear-gradient(90deg, rgba(4,18,31,.94) 0%, rgba(4,18,31,.78) 38%, rgba(4,18,31,.18) 100%),
+    none !important;
+  background-size:cover !important;
+  background-repeat:no-repeat !important;
+  background-position:center 48% !important;
+  background-color:#071827;
+}
+.garage-hero .hero-inner,
+.garage-hero .hero-content {
+  position:relative;
+  z-index:1;
+}
+@media(max-width:600px) {
+  .garage-hero {
+    background-position:62% center !important;
+    min-height:320px;
+  }
+}
+
+
+/* Rubriques de services : grandes cartes en défilement horizontal automatique */
+.categories {
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  gap:16px !important;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:12px 5px 20px;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  scrollbar-width:thin;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+}
+.category {
+  flex:0 0 245px !important;
+  width:245px !important;
+  height:155px !important;
+  min-height:155px;
+  border-radius:16px;
+  scroll-snap-align:start;
+}
+.category h3 {
+  font-size:17px !important;
+  line-height:1.25;
+  padding:17px !important;
+  text-shadow:0 2px 5px rgba(0,0,0,.55);
+}
+.category::before {
+  background:linear-gradient(transparent 15%,rgba(5,25,45,.88)) !important;
+}
+.category.active {
+  outline:3px solid #e4ad36 !important;
+  outline-offset:1px;
+}
+@media(max-width:600px) {
+  .categories { gap:12px !important; padding-bottom:17px; }
+  .category {
+    flex-basis:210px !important;
+    width:210px !important;
+    height:140px !important;
+    min-height:140px;
+  }
+  .category h3 { font-size:16px !important; padding:14px !important; }
+}
+
+
+/* Ajustement demandé : spécialités plus imposantes, fiches pros compactes */
+.categories {
+  gap: 18px !important;
+  padding: 14px 5px 20px !important;
+}
+.category {
+  flex: 0 0 285px !important;
+  width: 285px !important;
+  height: 175px !important;
+  min-height: 175px !important;
+  border-radius: 17px !important;
+}
+.category h3 {
+  font-size: 19px !important;
+  padding: 19px !important;
+}
+.professionals {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)) !important;
+  gap: 12px !important;
+}
+.pro-card {
+  border-radius: 11px !important;
+  box-shadow: 0 4px 13px rgba(7,24,39,.07) !important;
+}
+.pro-image {
+  height: 105px !important;
+  font-size: 42px !important;
+}
+.pro-content {
+  padding: 12px !important;
+}
+.pro-content h3 {
+  font-size: 15px !important;
+  margin-bottom: 7px !important;
+}
+.pro-content p {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  margin-bottom: 7px !important;
+}
+.tag {
+  font-size: 10px !important;
+  padding: 4px 7px !important;
+  margin: 2px 2px 5px 0 !important;
+}
+.contact-btn {
+  padding: 9px !important;
+  margin-top: 8px !important;
+  font-size: 12px !important;
+}
+@media(max-width:600px) {
+  .category {
+    flex-basis: 245px !important;
+    width: 245px !important;
+    height: 155px !important;
+    min-height: 155px !important;
+  }
+  .category h3 { font-size: 17px !important; padding: 16px !important; }
+  .professionals {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+  }
+  .pro-image { height: 88px !important; font-size: 35px !important; }
+  .pro-content { padding: 9px !important; }
+  .pro-content h3 { font-size: 13px !important; }
+  .pro-content p { font-size: 11px !important; }
+  .tag { font-size: 9px !important; padding: 3px 5px !important; }
+  .contact-btn { font-size: 11px !important; padding: 8px !important; }
+}
+
+
+/* Ajustement typographique smartphone : contenu plus compact et lisible */
+@media (max-width: 600px) {
+  body {
+    font-size: 14px !important;
+    line-height: 1.45 !important;
+  }
+
+  .garage-hero {
+    min-height: 285px !important;
+  }
+  .garage-hero .hero-inner {
+    padding: 30px 18px !important;
+  }
+  .garage-hero .eyebrow {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+    letter-spacing: .09em !important;
+    margin-bottom: 9px !important;
+  }
+
+  .garage-hero p {
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+  }
+
+  .container {
+    margin: 25px auto !important;
+  }
+  .section-title {
+    margin-bottom: 16px !important;
+  }
+  .section-title h2 {
+    font-size: 23px !important;
+    line-height: 1.2 !important;
+    margin-bottom: 6px !important;
+  }
+  .section-title p {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+  }
+
+  .categories {
+    gap: 10px !important;
+    padding: 8px 2px 14px !important;
+  }
+  .category {
+    flex-basis: 205px !important;
+    width: 205px !important;
+    height: 125px !important;
+    min-height: 125px !important;
+  }
+  .category h3 {
+    font-size: 15px !important;
+    line-height: 1.2 !important;
+    padding: 12px !important;
+  }
+
+  .professionals {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .pro-image {
+    height: 78px !important;
+    font-size: 31px !important;
+  }
+  .pro-content {
+    padding: 8px !important;
+  }
+  .pro-content h3 {
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+    margin-bottom: 5px !important;
+  }
+  .pro-content p {
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+    margin-bottom: 5px !important;
+  }
+  .tag {
+    font-size: 9px !important;
+    line-height: 1.2 !important;
+    padding: 3px 5px !important;
+    margin: 2px 1px 4px 0 !important;
+  }
+  .contact-btn {
+    font-size: 10px !important;
+    padding: 7px !important;
+    margin-top: 6px !important;
+  }
+
+  .search-box input,
+  .search-box button,
+  #registrationForm input,
+  #registrationForm select,
+  #registrationForm textarea,
+  #registrationForm button {
+    font-size: 13px !important;
+  }
+  .register h2 {
+    font-size: 20px !important;
+    line-height: 1.25 !important;
+  }
+  .register p {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+  footer {
+    font-size: 11px !important;
+  }
+}
+
+
+/* RUBRIQUES : UNE GRANDE BANDE HORIZONTALE DE SERVICES */
+.categories {
+  width:100vw !important;
+  max-width:100vw !important;
+  margin-left:calc(50% - 50vw) !important;
+  box-sizing:border-box !important;
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  gap:12px !important;
+  overflow-x:auto !important;
+  overflow-y:hidden !important;
+  padding:22px 28px !important;
+  min-height:116px !important;
+  background:linear-gradient(110deg,#061827,#102d45) !important;
+  border-top:1px solid rgba(255,255,255,.08);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  scrollbar-width:none !important;
+  -webkit-overflow-scrolling:touch;
+  scroll-behavior:auto !important;
+  overscroll-behavior-x:contain;
+}
+.categories::-webkit-scrollbar { display:none !important; }
+
+.categories .category {
+  flex:0 0 auto !important;
+  width:auto !important;
+  min-width:175px !important;
+  height:68px !important;
+  min-height:68px !important;
+  box-sizing:border-box !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:10px !important;
+  padding:0 20px !important;
+  margin:0 !important;
+  border:1px solid rgba(255,255,255,.16) !important;
+  border-radius:14px !important;
+  background:#18364f !important;
+  color:#fff !important;
+  box-shadow:0 4px 12px rgba(0,0,0,.16) !important;
+  cursor:pointer;
+  white-space:nowrap !important;
+  transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease;
+}
+.categories .category .icon {
+  display:block !important;
+  font-size:25px !important;
+  line-height:1 !important;
+  padding:0 !important;
+  margin:0 !important;
+}
+.categories .category h3 {
+  color:inherit !important;
+  font-size:15px !important;
+  font-weight:650 !important;
+  line-height:1.15 !important;
+  padding:0 !important;
+  margin:0 !important;
+  text-shadow:none !important;
+}
+.categories .category:hover {
+  border-color:#f2b735 !important;
+  transform:translateY(-2px);
+}
+.categories .category.active {
+  background:#f2b735 !important;
+  color:#071827 !important;
+  border:2px solid #ffd36a !important;
+  box-shadow:0 5px 18px rgba(242,183,53,.3) !important;
+  transform:scale(1.035);
+}
+.categories .category.active h3 {
+  color:#071827 !important;
+  font-weight:850 !important;
+}
+.categories .category.active .icon { filter:none; }
+
+@media(max-width:600px) {
+  .categories {
+    min-height:94px !important;
+    padding:15px 14px !important;
+    gap:9px !important;
+  }
+  .categories .category {
+    min-width:154px !important;
+    height:60px !important;
+    min-height:60px !important;
+    gap:8px !important;
+    padding:0 13px !important;
+    border-radius:12px !important;
+  }
+  .categories .category .icon { font-size:21px !important; }
+  .categories .category h3 { font-size:13px !important; }
+}
+
+
+/* === SPÉCIALITÉS MALICARSHOP : CARROUSEL DESIGN === */
+.categories {
+  width:100vw !important;
+  max-width:100vw !important;
+  margin-left:calc(50% - 50vw) !important;
+  box-sizing:border-box !important;
+  display:flex !important;
+  flex-wrap:nowrap !important;
+  align-items:center !important;
+  gap:13px !important;
+  overflow-x:auto !important;
+  overflow-y:hidden !important;
+  padding:25px max(24px,calc((100vw - 1240px)/2)) !important;
+  min-height:190px !important;
+  background:
+    radial-gradient(ellipse at 50% -35%, rgba(36,125,190,.42), transparent 60%),
+    linear-gradient(115deg,#041629 0%,#092844 52%,#06182b 100%) !important;
+  border:1px solid rgba(111,190,238,.45) !important;
+  border-radius:20px !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 24px rgba(4,25,45,.2) !important;
+  scrollbar-width:none !important;
+  -webkit-overflow-scrolling:touch;
+  scroll-behavior:auto !important;
+  overscroll-behavior-x:contain;
+  position:relative;
+}
+.categories::-webkit-scrollbar {display:none !important}
+.categories .category {
+  position:relative !important;
+  isolation:isolate;
+  flex:0 0 158px !important;
+  width:158px !important;
+  min-width:158px !important;
+  height:132px !important;
+  min-height:132px !important;
+  box-sizing:border-box !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:11px !important;
+  padding:13px 10px !important;
+  margin:0 !important;
+  border:1px solid rgba(255,255,255,.28) !important;
+  border-radius:19px !important;
+  background:linear-gradient(145deg,#1266a4,#07375f) !important;
+  color:#fff !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.23),0 7px 15px rgba(0,0,0,.22) !important;
+  cursor:pointer;
+  white-space:normal !important;
+  text-align:center;
+  transition:transform .22s ease,filter .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.categories .category:nth-child(7n+2) {background:linear-gradient(145deg,#9461d8,#4c238f) !important}
+.categories .category:nth-child(7n+3) {background:linear-gradient(145deg,#ffc928,#e89a00) !important;color:#102338 !important}
+.categories .category:nth-child(7n+4) {background:linear-gradient(145deg,#10a9bd,#075a78) !important}
+.categories .category:nth-child(7n+5) {background:linear-gradient(145deg,#e94c4c,#a8162c) !important}
+.categories .category:nth-child(7n+6) {background:linear-gradient(145deg,#258fc5,#14517f) !important}
+.categories .category:nth-child(7n) {background:linear-gradient(145deg,#20b85b,#08713d) !important}
+.categories .category .icon {
+  display:block !important;
+  font-size:34px !important;
+  line-height:1 !important;
+  padding:0 !important;
+  margin:0 !important;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.18));
+}
+.categories .category h3 {
+  color:inherit !important;
+  font-size:14px !important;
+  font-weight:750 !important;
+  line-height:1.18 !important;
+  padding:0 !important;
+  margin:0 !important;
+  text-shadow:0 1px 2px rgba(0,0,0,.18) !important;
+}
+.categories .category::after {
+  content:"";
+  position:absolute;
+  left:36%;
+  right:36%;
+  bottom:9px;
+  height:3px;
+  border-radius:4px;
+  background:rgba(255,255,255,.62);
+  opacity:.65;
+}
+.categories .category:hover {
+  transform:translateY(-4px) !important;
+  filter:brightness(1.08);
+  border-color:rgba(255,255,255,.75) !important;
+}
+.categories .category.active {
+  background:linear-gradient(145deg,#ffda54,#f3ad00) !important;
+  color:#071827 !important;
+  border:3px solid #fff !important;
+  box-shadow:0 0 0 3px rgba(255,197,38,.35),0 9px 20px rgba(0,0,0,.28) !important;
+  transform:translateY(-4px) scale(1.035) !important;
+}
+.categories .category.active h3 {color:#071827 !important;font-weight:900 !important}
+.categories .category.active::after {background:#071827;opacity:1}
+@media(max-width:600px) {
+  .categories {
+    min-height:152px !important;
+    padding:18px 14px !important;
+    gap:10px !important;
+    border-radius:14px !important;
+  }
+  .categories .category {
+    flex-basis:126px !important;
+    width:126px !important;
+    min-width:126px !important;
+    height:112px !important;
+    min-height:112px !important;
+    gap:8px !important;
+    padding:10px 7px !important;
+    border-radius:15px !important;
+  }
+  .categories .category .icon {font-size:28px !important}
+  .categories .category h3 {font-size:12px !important}
+}
+
+
+/* GRANDE BANDE PUBLICITAIRE DES SPÉCIALITÉS MALICARSHOP */
+#specialtiesMarquee.categories {
+  width:100vw !important;
+  max-width:100vw !important;
+  margin-left:calc(50% - 50vw) !important;
+  box-sizing:border-box !important;
+  display:block !important;
+  overflow-x:auto !important;
+  overflow-y:hidden !important;
+  padding:18px 0 !important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(30,105,157,.34),transparent 62%),
+    linear-gradient(110deg,#041629,#0b2944 50%,#041629) !important;
+  border-top:1px solid rgba(224,174,58,.35);
+  border-bottom:1px solid rgba(224,174,58,.35);
+  border-radius:0 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 9px 22px rgba(4,20,35,.16) !important;
+  scrollbar-width:none !important;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  scroll-behavior:auto !important;
+  cursor:grab;
+}
+#specialtiesMarquee::-webkit-scrollbar {display:none !important}
+#specialtiesMarquee:active {cursor:grabbing}
+#specialtiesMarquee .specialty-track {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  width:max-content;
+  padding:0 18px;
+}
+#specialtiesMarquee .specialty-card {
+  flex:0 0 300px !important;
+  width:300px !important;
+  height:166px !important;
+  min-width:300px !important;
+  min-height:0 !important;
+  padding:0 !important;
+  margin:0 !important;
+  overflow:hidden;
+  display:block !important;
+  border:2px solid rgba(239,184,58,.55) !important;
+  border-radius:17px !important;
+  background:#071b2e !important;
+  box-shadow:0 7px 17px rgba(0,0,0,.26) !important;
+  cursor:pointer;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+#specialtiesMarquee .specialty-card img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+#specialtiesMarquee .specialty-card:hover {
+  transform:translateY(-3px);
+  border-color:#f2b735 !important;
+}
+#specialtiesMarquee .specialty-card.active {
+  border:4px solid #f2b735 !important;
+  box-shadow:0 0 0 3px rgba(242,183,53,.24),0 8px 20px rgba(0,0,0,.3) !important;
+  transform:scale(1.025);
+}
+#specialtiesMarquee .specialty-card.active img {
+  filter:brightness(1.08);
+}
+@media(max-width:600px) {
+  #specialtiesMarquee.categories {padding:12px 0 !important}
+  #specialtiesMarquee .specialty-track {gap:9px;padding:0 10px}
+  #specialtiesMarquee .specialty-card {
+    flex-basis:235px !important;
+    width:235px !important;
+    min-width:235px !important;
+    height:130px !important;
+    border-radius:13px !important;
+  }
+}
+
+
+/* NAVIGATION : logo et liens sur une seule ligne */
+.top { padding:7px 18px !important; }
+.top .nav {
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  flex-wrap:nowrap !important;
+  gap:14px !important;
+  min-height:64px !important;
+}
+.top .brand {
+  flex:0 1 190px !important;
+  min-width:0 !important;
+  margin:0 !important;
+}
+.top .brand-mark {
+  display:block;
+  width:175px !important;
+  max-width:100% !important;
+  height:50px !important;
+  max-height:50px !important;
+  object-fit:contain;
+}
+.top .navlinks {
+  flex:1 1 auto !important;
+  min-width:0 !important;
+  display:flex !important;
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  justify-content:flex-end !important;
+  align-items:center !important;
+  gap:4px !important;
+  overflow-x:auto !important;
+  white-space:nowrap !important;
+  scrollbar-width:none;
+}
+.top .navlinks::-webkit-scrollbar {display:none}
+.top .navlinks a {
+  flex:0 0 auto !important;
+  margin:0 !important;
+  padding:9px 11px !important;
+  font-size:13px !important;
+  white-space:nowrap !important;
+}
+
+/* BARRE DE RECHERCHE : tous les services et professionnels */
+.garage-search-wrap {
+  width:min(980px,calc(100% - 32px));
+  margin:24px auto 10px;
+}
+.garage-search {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:7px 8px 7px 16px;
+  background:#fff;
+  border:1px solid #dce3e9;
+  border-radius:14px;
+  box-shadow:0 7px 22px rgba(5,25,43,.09);
+}
+.garage-search .search-symbol {
+  color:#102b46;
+  font-size:25px;
+  line-height:1;
+}
+.garage-search input {
+  flex:1 1 auto;
+  min-width:0;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:#102b46;
+  font-size:14px;
+  padding:12px 4px;
+}
+.garage-search input::placeholder {color:#778391}
+.garage-search button {
+  flex:0 0 auto;
+  border:0;
+  border-radius:10px;
+  padding:12px 19px;
+  background:#f2b735;
+  color:#071827;
+  font-weight:800;
+  font-size:13px;
+}
+
+/* Vignettes publicitaires légèrement réduites */
+#specialtiesMarquee .specialty-track {gap:11px !important}
+#specialtiesMarquee .specialty-card {
+  flex-basis:245px !important;
+  width:245px !important;
+  min-width:245px !important;
+  height:136px !important;
+  border-radius:14px !important;
+}
+@media(max-width:980px) {
+  .top .nav {gap:8px !important}
+  .top .brand {flex:0 0 140px !important}
+  .top .brand-mark {width:140px !important;height:42px !important;max-height:42px !important}
+  .top .navlinks a {font-size:12px !important;padding:8px 8px !important}
+}
+@media(max-width:600px) {
+  .top {padding:5px 8px !important}
+  .top .nav {
+    min-height:48px !important;
+    flex-direction:row !important;
+    flex-wrap:nowrap !important;
+    gap:4px !important;
+  }
+  .top .brand {flex:0 0 94px !important}
+  .top .brand-mark {width:94px !important;height:34px !important;max-height:34px !important}
+  .top .navlinks {flex:1 1 auto !important;gap:1px !important}
+  .top .navlinks a {font-size:10px !important;padding:7px 5px !important}
+  .garage-search-wrap {width:calc(100% - 22px);margin:15px auto 7px}
+  .garage-search {gap:6px;padding:5px 6px 5px 10px;border-radius:11px}
+  .garage-search .search-symbol {font-size:21px}
+  .garage-search input {font-size:12px;padding:10px 2px}
+  .garage-search button {font-size:11px;padding:10px 11px;border-radius:8px}
+  #specialtiesMarquee.categories {padding:10px 0 !important}
+  #specialtiesMarquee .specialty-track {gap:8px !important;padding:0 9px !important}
+  #specialtiesMarquee .specialty-card {
+    flex-basis:190px !important;
+    width:190px !important;
+    min-width:190px !important;
+    height:106px !important;
+    border-radius:11px !important;
+  }
+}
+
+
+/* Visuels des spécialités : ambiance plus lumineuse et ensoleillée */
+#specialtiesMarquee .specialty-card img {
+  filter:brightness(1.08) saturate(1.06) contrast(1.02);
+}
+
+
+/* SPÉCIALITÉS : cartes plus grandes, libellés lisibles et fond travaillé */
+#categories.container {
+  width:100% !important;
+  max-width:none !important;
+  margin:30px 0 38px !important;
+  padding:24px max(18px,calc((100% - 1280px)/2)) 30px !important;
+  box-sizing:border-box !important;
+  background:
+    radial-gradient(ellipse at 15% 0%,rgba(242,183,53,.12),transparent 38%),
+    linear-gradient(180deg,#f8fafc 0%,#eaf0f5 100%) !important;
+  border-top:1px solid #e1e8ef;
+  border-bottom:1px solid #dce5ed;
+}
+#categories .section-title {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin:0 0 18px !important;
+}
+#categories .section-title h2 {
+  font-size:clamp(22px,2.4vw,30px) !important;
+  line-height:1.15;
+  margin:0 !important;
+  color:#071827 !important;
+}
+#categories .section-title p {
+  margin:0 0 0 auto !important;
+  font-size:14px !important;
+  color:#5d6b79 !important;
+}
+#specialtiesMarquee.categories {
+  width:100vw !important;
+  margin-left:calc(50% - 50vw) !important;
+  padding:18px max(18px,calc((100vw - 1280px)/2)) !important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(38,112,164,.28),transparent 62%),
+    linear-gradient(115deg,#061a2d,#0d2c48 52%,#061a2d) !important;
+  border-top:2px solid rgba(242,183,53,.72) !important;
+  border-bottom:2px solid rgba(242,183,53,.72) !important;
+  box-shadow:0 12px 26px rgba(7,24,39,.16),inset 0 1px 0 rgba(255,255,255,.1) !important;
+}
+#specialtiesMarquee .specialty-track {gap:15px !important}
+#specialtiesMarquee .specialty-card {
+  flex:0 0 300px !important;
+  width:300px !important;
+  min-width:300px !important;
+  height:170px !important;
+  border:2px solid rgba(242,183,53,.55) !important;
+  border-radius:17px !important;
+  background:#071827 !important;
+  box-shadow:0 9px 20px rgba(0,0,0,.27) !important;
+}
+#specialtiesMarquee .specialty-card img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  filter:brightness(1.04) saturate(1.04);
+}
+#specialtiesMarquee .specialty-card:hover {
+  transform:translateY(-4px);
+  border-color:#f2b735 !important;
+}
+#specialtiesMarquee .specialty-card.active {
+  border:4px solid #ffc928 !important;
+  box-shadow:0 0 0 4px rgba(242,183,53,.24),0 10px 22px rgba(0,0,0,.32) !important;
+  transform:translateY(-3px) scale(1.025);
+}
+@media(max-width:700px) {
+  #categories.container {padding:19px 0 22px !important;margin:20px 0 28px !important}
+  #categories .section-title {
+    display:block;
+    padding:0 15px;
+    margin-bottom:13px !important;
+  }
+  #categories .section-title h2 {font-size:21px !important}
+  #categories .section-title p {font-size:12px !important;margin:5px 0 0 !important}
+  #specialtiesMarquee.categories {padding:13px 0 !important}
+  #specialtiesMarquee .specialty-track {gap:10px !important;padding:0 12px !important}
+  #specialtiesMarquee .specialty-card {
+    flex-basis:245px !important;
+    width:245px !important;
+    min-width:245px !important;
+    height:140px !important;
+    border-radius:14px !important;
+  }
+}
+
+
+/* Bannière illustrée fournie : affichage complet sans couper le visuel */
+.garage-hero-art {
+  width:100%;
+  min-height:0 !important;
+  height:auto !important;
+  padding:0 !important;
+  margin:0 !important;
+  overflow:hidden;
+  background:#071827 !important;
+  line-height:0;
+}
+.garage-hero-art .garage-hero-image {
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:none;
+  object-fit:contain;
+  object-position:center;
+}
+.visually-hidden {
+  position:absolute !important;
+  width:1px !important;
+  height:1px !important;
+  padding:0 !important;
+  margin:-1px !important;
+  overflow:hidden !important;
+  clip:rect(0,0,0,0) !important;
+  white-space:nowrap !important;
+  border:0 !important;
+}
+
+
+
+/* Bannière harmonisée avec la typographie de l’accueil */
+.garage-hero-art{position:relative!important;min-height:410px!important;display:flex!important;align-items:center!important;line-height:normal!important;isolation:isolate}
+.garage-hero-art .garage-hero-image{position:absolute!important;inset:0 auto 0 0!important;width:110%!important;height:100%!important;object-fit:cover!important;object-position:center!important;transform:translateX(6%)!important;z-index:-2}
+.garage-hero-art::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071b35 0%,#071b35 22%,rgba(7,27,53,.98) 34%,rgba(7,27,53,.84) 43%,rgba(7,27,53,.18) 64%,transparent 78%)}
+.garage-hero-copy{position:relative;z-index:2;text-align:left;width:min(48%,590px);margin:0 0 0 max(24px,calc((100vw - 1240px)/2));padding:36px 10px;color:white;font-family:Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+.garage-hero-copy h1{font-size:clamp(27px,3.1vw,47px);line-height:1.13;font-weight:800;letter-spacing:-.035em;margin:0 0 16px;color:#fff}
+.garage-hero-copy p{font-size:clamp(15px,1.45vw,21px);line-height:1.55;font-weight:500;margin:0;color:#f3f6fb}
+@media(max-width:700px){.garage-hero-art{min-height:260px!important}.garage-hero-art .garage-hero-image{width:125%!important;transform:translateX(12%)!important;object-position:center!important}.garage-hero-art::before{background:linear-gradient(90deg,#071b35 0%,rgba(7,27,53,.98) 31%,rgba(7,27,53,.84) 48%,rgba(7,27,53,.14) 78%)}.garage-hero-copy{width:56%;margin-left:14px;padding:22px 0}.garage-hero-copy h1{font-size:clamp(20px,5vw,28px);margin-bottom:10px}.garage-hero-copy p{font-size:clamp(11px,2.65vw,14px);line-height:1.4}}
+
+/* MalicarShop — finition visuelle harmonisée avec l'accueil */
+:root{--mcs-gold:#f4bd42;--mcs-navy:#071827;--mcs-ink:#10253b}
+.garage-hero-art{border-bottom:5px solid var(--mcs-gold);overflow:hidden}
+.garage-hero-copy{border-left:4px solid var(--mcs-gold);padding-left:23px!important;text-shadow:0 2px 12px rgba(0,0,0,.28)}
+.garage-hero-copy h1{color:#fff!important;letter-spacing:-.025em!important}
+.garage-hero-copy h1::after{content:"";display:block;width:76px;height:5px;margin-top:17px;border-radius:10px;background:linear-gradient(90deg,#ffce52,#d99b19)}
+.garage-hero-copy p{color:#f8f9fc!important}
+.container>.section-title h2,.section-title h2{position:relative;display:inline-block;font-weight:800!important;letter-spacing:-.025em;color:var(--mcs-ink)!important;padding-bottom:12px}
+.section-title h2::after{content:"";position:absolute;left:0;bottom:0;width:65px;height:4px;border-radius:4px;background:var(--mcs-gold)}
+.search-box{border:1px solid rgba(244,189,66,.45)!important;border-radius:15px!important;box-shadow:0 12px 32px rgba(7,24,39,.12)!important;overflow:hidden}
+.search-box button{background:linear-gradient(120deg,#ffcf57,#e7a925)!important;color:#0a2035!important;border-radius:10px!important;font-weight:800!important;transition:transform .2s,filter .2s}
+.search-box button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.category{border:1px solid rgba(244,189,66,.24)!important;box-shadow:0 7px 20px rgba(7,24,39,.13);transition:transform .2s,box-shadow .2s!important}
+.category:hover,.category.active{box-shadow:0 10px 28px rgba(7,24,39,.24),0 0 0 2px var(--mcs-gold)!important}
+.category h3{font-weight:750!important;text-shadow:0 2px 8px rgba(0,0,0,.65)}
+.pro-card{border:1px solid #e4e9ef!important;border-radius:15px!important;box-shadow:0 8px 24px rgba(7,24,39,.06);transition:transform .2s,box-shadow .2s}
+.pro-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(7,24,39,.12)}
+.contact-btn{background:linear-gradient(110deg,#0a243c,#153e5a)!important;border-radius:10px!important;font-weight:700!important}
+.contact-btn:hover{background:#dca52e!important;color:#071827!important}
+.register{background:linear-gradient(125deg,#071827,#123b5b)!important;border:1px solid rgba(244,189,66,.3);box-shadow:0 12px 35px rgba(7,24,39,.13)}
+.register button{background:linear-gradient(120deg,#ffcf57,#e7a925)!important;border-radius:10px!important}
+@media(max-width:700px){.garage-hero-copy{border-left:3px solid var(--mcs-gold);padding-left:11px!important}.garage-hero-copy h1::after{width:43px;height:3px;margin-top:9px}.category{box-shadow:0 4px 12px rgba(7,24,39,.1)}}
+
+/* Structure et états interactifs du formulaire professionnel. */
+[hidden], .registration-details:not([open]) #registrationForm { display: none !important; }
+
+.registration-details > summary {
+  display: inline-flex;
+  min-height: 44px;
+  padding: 12px 18px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: linear-gradient(120deg, #ffcf57, #e7a925);
+  color: #071827;
+  cursor: pointer;
+  font-weight: 750;
+}
+
+.registration-details > summary::marker { content: ""; }
+
+.registration-details[open] #registrationForm { display: block; }
+
+#registrationForm label, #registrationForm input, #registrationForm select, #registrationForm textarea {
+  display: block;
+}
+
+#registrationForm input, #registrationForm select, #registrationForm textarea { min-height: 44px; }
+
+#registrationForm button + button { margin-top: 8px; }
+
+#registrationForm fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+
+.garage-search:focus-within { outline: 2px solid #916819; outline-offset: 2px; }
+
+.top .navlinks a:focus-visible, .specialty-card:focus-visible {
+  outline: 3px solid #ffda7c;
+  outline-offset: -4px;
+}
+
+#specialtiesMarquee.categories { scroll-snap-type: x proximity; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
