@@ -100,7 +100,7 @@ color:#101820
 min-height:360px;
 background:
 linear-gradient(90deg,rgba(3,17,29,.96) 0%,rgba(3,17,29,.78) 42%,rgba(3,17,29,.08) 100%),
-url('hero-malicarshop-choisie.png') center center / cover no-repeat;
+url('hero-malicarshop-accueil-final.png') center center / cover no-repeat;
 background-color:#071827;
 display:flex;
 align-items:center;
@@ -1149,7 +1149,10 @@ main{padding:0 12px 35px}
 .hero{
   background-size:cover !important;
   background-repeat:no-repeat !important;
-  background-position:54% center !important;
+  background-position:54% center, right center !important;
+}
+@media(min-width:2000px){
+  .hero{background-position:54% center, right 38% !important}
 }
 @media(max-width:600px){
   .hero{background-position:57% center !important;background-size:cover !important}
@@ -1166,7 +1169,7 @@ main{padding:0 12px 35px}
     align-items: center !important;
     overflow: hidden !important;
     background-size: auto 100% !important;
-    background-position: 67% center !important;
+    background-position: 67% center, right center !important;
     background-repeat: no-repeat !important;
   }
   .hero-inner {
@@ -1237,7 +1240,7 @@ main{padding:0 12px 35px}
   main { padding-left: 12px !important; padding-right: 12px !important; }
 }
 @media screen and (max-width: 380px) {
-  .hero { min-height: 300px !important; height: 300px !important; background-position: 69% center !important; }
+  .hero { min-height: 300px !important; height: 300px !important; background-position: 69% center, right center !important; }
   .hero-content { width: 76% !important; }
   .hero h1 { font-size: 1.48rem !important; }
   .hero p { font-size: .76rem !important; }
