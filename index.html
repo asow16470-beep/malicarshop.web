@@ -23,13 +23,15 @@
         <img src="logo-malicarshop.webp" alt="MalicarShop" width="1000" height="333">
       </a>
       <nav class="navlinks" aria-label="Navigation principale">
-        <a href="#accueil">Accueil</a>
+        <a href="#accueil" aria-current="location">Accueil</a>
         <a href="#vehicules">Véhicules</a>
         <a href="#services">Services</a>
         <a href="#carte-acteurs">Carte</a>
         <a href="#conseils">Conseils</a>
+        <button type="button" class="profile-nav" id="profileOpen" aria-label="Mon profil" aria-haspopup="dialog">
+          <span aria-hidden="true">👤</span>
+        </button>
       </nav>
-      <button type="button" class="profile-nav" id="profileOpen" aria-haspopup="dialog">Mon profil</button>
     </div>
   </header>
 
@@ -37,7 +39,8 @@
     <section class="hero" id="accueil">
       <div class="hero-inner">
         <div class="hero-content">
-          <h1>Trouvez la voiture qui vous <span>ressemble.</span></h1>
+          <div class="eyebrow">Votre route commence ici</div>
+          <h1>Trouvez la voiture qui<br>vous <span>ressemble.</span></h1>
           <p>Découvrez des véhicules, comparez les annonces et explorez les services automobiles au Mali.</p>
           <a class="btn gold" href="#vehicules">Explorer les annonces <span aria-hidden="true">→</span></a>
         </div>
@@ -45,27 +48,27 @@
     </section>
 
     <div class="shell">
-      <form class="search-panel" id="vehicleSearch" aria-label="Recherche de véhicules">
-        <div class="category-tabs" id="categoryTabs" role="group" aria-label="Type de véhicule">
-          <button type="button" aria-pressed="true" data-type="Voitures"><span aria-hidden="true">🚘</span> Voitures</button>
-          <button type="button" aria-pressed="false" data-type="Utilitaires"><span aria-hidden="true">🚚</span> Utilitaires</button>
-          <button type="button" aria-pressed="false" data-type="Motos"><span aria-hidden="true">🏍️</span> Motos</button>
-        </div>
-        <div class="search-fields">
-          <label>Marque <input name="marque" placeholder="Ex. Toyota"></label>
-          <label>Modèle <input name="modele" placeholder="Ex. Corolla"></label>
-          <label>Année <input name="annee" type="number" min="1900" max="2100" inputmode="numeric" placeholder="Ex. 2022"></label>
-          <label>Prix maximum (FCFA) <input name="prix" type="number" min="0" inputmode="numeric" placeholder="Ex. 8 000 000"></label>
-          <label>Ville
-            <select name="ville">
-              <option value="">Partout au Mali</option>
+      <form class="vehicle-search" id="vehicleSearch" aria-label="Recherche de véhicules">
+        <div class="search-panel">
+          <div class="category-tabs" id="categoryTabs" role="group" aria-label="Type de véhicule">
+            <button type="button" aria-pressed="true" data-type="Voitures"><span aria-hidden="true">🚘</span> Voitures</button>
+            <button type="button" aria-pressed="false" data-type="Utilitaires"><span aria-hidden="true">🚚</span> Utilitaires</button>
+            <button type="button" aria-pressed="false" data-type="Motos"><span aria-hidden="true">🏍️</span> Motos</button>
+          </div>
+          <div class="search-fields">
+            <input name="marque" placeholder="Marque" aria-label="Marque">
+            <input name="modele" placeholder="Modèle" aria-label="Modèle">
+            <input name="prix" type="number" min="0" inputmode="numeric" placeholder="Prix maximum (FCFA)" aria-label="Prix maximum (FCFA)">
+            <select name="ville" aria-label="Ville">
+              <option value="">Localisation</option>
               <option>Bamako</option><option>Kati</option><option>Sikasso</option><option>Ségou</option><option>Mopti</option>
               <option>Autre ville au Mali</option>
             </select>
-          </label>
+          </div>
+          <button class="btn dark search-submit" type="submit"><span aria-hidden="true">⌕</span> Rechercher</button>
         </div>
-        <div class="search-actions">
-          <button class="btn dark" type="submit">Rechercher</button>
+        <div class="search-options">
+          <label>Année <input name="annee" type="number" min="1900" max="2100" inputmode="numeric" placeholder="Toutes"></label>
           <button class="btn light" type="button" id="resetSearch">Réinitialiser</button>
         </div>
       </form>
@@ -76,7 +79,7 @@
             <h2 id="vehicleHeading" tabindex="-1">Véhicules à découvrir</h2>
             <p>Catalogue de démonstration. Les exemples sont fictifs et vos annonces d’essai restent sur cet appareil.</p>
           </div>
-          <button class="btn light" type="button" id="sellMid" aria-haspopup="dialog">Déposer une annonce</button>
+          <button class="btn light" type="button" id="sellMid" aria-haspopup="dialog"><span aria-hidden="true">＋</span> Déposer une annonce</button>
         </div>
         <noscript><p class="notice">Activez JavaScript pour consulter le catalogue de démonstration et les favoris.</p></noscript>
         <div class="filters" id="filters" role="group" aria-label="Catégorie de véhicule"></div>
@@ -88,52 +91,77 @@
       <section id="services" class="page-section services" aria-labelledby="servicesHeading">
         <div class="section-head">
           <div>
-            <h2 id="servicesHeading">Services automobiles</h2>
-            <p>Explorez les services de l’écosystème automobile malien.</p>
+            <h2 id="servicesHeading">Bien plus que des véhicules</h2>
+            <p>Tous les services de l’écosystème automobile malien.</p>
           </div>
         </div>
         <div class="services-marquee">
-          <a class="service" href="#carte-location">
-            <img src="service-location.webp" alt="" width="508" height="412" loading="lazy">
-            <div class="service-content"><h3>Location</h3><p>Voir cette catégorie sur la carte.</p></div>
-          </a>
-          <a class="service" href="garages.html">
-            <img src="service-garage.webp" alt="" width="506" height="412" loading="lazy">
-            <div class="service-content"><h3>Garages et mécanique</h3><p>Explorer les spécialités d’entretien et de réparation.</p></div>
-          </a>
-          <a class="service" href="pieces-detachees.html">
-            <img src="service-pieces.webp" alt="" width="508" height="412" loading="lazy">
-            <div class="service-content"><h3>Pièces détachées</h3><p>Parcourir les pièces et accessoires par catégorie.</p></div>
-          </a>
-          <a class="service" href="#carte-assurance">
-            <img src="service-assurance.webp" alt="" width="765" height="350" loading="lazy">
-            <div class="service-content"><h3>Assurance auto</h3><p>Voir cette catégorie sur la carte.</p></div>
-          </a>
-          <a class="service" href="#carte-transport">
-            <img src="service-transport.webp" alt="" width="764" height="350" loading="lazy">
-            <div class="service-content"><h3>Transport automobile</h3><p>Voir cette catégorie sur la carte.</p></div>
-          </a>
+          <div class="services-track">
+            <a class="service" href="#carte-location">
+              <img src="service-location.webp" alt="" width="508" height="412" loading="lazy">
+              <div class="service-content">
+                <span class="service-icon" aria-hidden="true">🔑</span>
+                <h3>Location</h3>
+                <p>Location de voitures, motos, utilitaires, camions, minibus et engins de chantier.</p>
+              </div>
+            </a>
+            <a class="service" href="garages.html">
+              <img src="service-garage.webp" alt="" width="506" height="412" loading="lazy">
+              <div class="service-content">
+                <span class="service-icon" aria-hidden="true">🔧</span>
+                <h3>Garages &amp; mécanique</h3>
+                <p>Explorez les spécialités d’entretien et de réparation.</p>
+              </div>
+            </a>
+            <a class="service" href="pieces-detachees.html">
+              <img src="service-pieces.webp" alt="" width="508" height="412" loading="lazy">
+              <div class="service-content">
+                <span class="service-icon" aria-hidden="true">⚙️</span>
+                <h3>Pièces détachées</h3>
+                <p>Recherchez des pièces et accessoires adaptés à votre véhicule.</p>
+              </div>
+            </a>
+            <a class="service" href="#carte-assurance">
+              <img src="service-assurance.webp" alt="" width="765" height="350" loading="lazy">
+              <div class="service-content">
+                <span class="service-icon" aria-hidden="true">🛡️</span>
+                <h3>Assurance auto</h3>
+                <p>Retrouvez la catégorie des assureurs sur la carte.</p>
+              </div>
+            </a>
+            <a class="service" href="#carte-transport">
+              <img src="service-transport.webp" alt="" width="764" height="350" loading="lazy">
+              <div class="service-content">
+                <span class="service-icon" aria-hidden="true">🚚</span>
+                <h3>Transport automobile</h3>
+                <p>Convoyage et livraison de véhicules.</p>
+              </div>
+            </a>
+          </div>
         </div>
       </section>
 
-      <section id="carte-acteurs" class="page-section" aria-labelledby="mapHeading">
+      <section id="carte-acteurs" class="page-section map-section" aria-labelledby="mapHeading">
         <div class="section-head">
           <div>
-            <h2 id="mapHeading">Carte automobile du Mali</h2>
+            <div class="map-kicker">L’écosystème automobile du Mali</div>
+            <h2 id="mapHeading">Explorez les acteurs près de chez vous</h2>
             <p>Recherchez une ville au Mali. Les professionnels apparaîtront après validation de leurs fiches.</p>
           </div>
         </div>
         <div class="map-panel">
           <div class="map-toolbar">
             <form id="mapSearch" class="map-search" aria-label="Recherche cartographique">
+              <span aria-hidden="true">⌕</span>
               <label class="visually-hidden" for="mapSearchInput">Ville, quartier ou adresse au Mali</label>
               <input id="mapSearchInput" type="search" placeholder="Ville, quartier ou adresse…" disabled>
               <button class="btn dark" id="mapSearchButton" type="submit" disabled>Rechercher</button>
             </form>
-            <button class="btn light" type="button" id="mapLocateButton" disabled>Ma position</button>
+            <button class="btn light map-locate" type="button" id="mapLocateButton" disabled><span aria-hidden="true">◎</span> Ma position</button>
           </div>
 
-          <div class="map-filters" role="group" aria-label="Catégorie de professionnels">
+          <p class="map-filter-heading" id="mapFilterHeading">Explorer par catégorie</p>
+          <div class="map-filters" role="group" aria-labelledby="mapFilterHeading">
             <button class="chip" type="button" aria-pressed="true" data-map-filter="all">Tous</button>
             <button class="chip" type="button" aria-pressed="false" data-map-filter="concessionnaire">Véhicules</button>
             <button class="chip" type="button" aria-pressed="false" data-map-filter="garage">Garages</button>
@@ -143,8 +171,14 @@
             <button class="chip" type="button" aria-pressed="false" id="carte-transport" data-map-filter="transport">Transport</button>
             <button class="chip" type="button" aria-pressed="false" data-map-filter="lavage">Lavage</button>
           </div>
+          <div class="map-canvas-wrap" hidden>
+            <div id="malicarMap" aria-label="Carte interactive du Mali"></div>
+            <div class="map-legend">
+              <span><span class="legend-dot" aria-hidden="true"></span> Professionnels référencés</span>
+              <strong>Mali</strong>
+            </div>
+          </div>
           <p id="mapActorStatus" class="result-count" role="status">Aucun professionnel vérifié référencé pour le moment.</p>
-          <div id="malicarMap" aria-label="Carte interactive du Mali" hidden></div>
           <p id="mapTileError" class="notice" role="status" hidden>Le fond de carte est indisponible. Le lien vers OpenStreetMap reste accessible.</p>
           <p id="mapStatus" class="result-count" role="status"></p>
           <a id="mapFallback" href="https://www.openstreetmap.org/#map=5/17.0/-3.5">Ouvrir la carte du Mali sur OpenStreetMap</a>
@@ -152,7 +186,12 @@
       </section>
 
       <section id="conseils" class="page-section" aria-labelledby="conseilsHeading">
-        <div class="section-head"><h2 id="conseilsHeading">Conseils automobiles</h2></div>
+        <div class="section-head">
+          <div>
+            <h2 id="conseilsHeading">Conseils automobiles</h2>
+            <p>Des informations pratiques pour acheter, vendre et entretenir votre véhicule.</p>
+          </div>
+        </div>
         <div class="advice">
           <article><h3>Acheter un véhicule</h3><p>Vérifiez les documents et le numéro de châssis, puis essayez le véhicule avant de vous engager.</p></article>
           <article><h3>Vendre un véhicule</h3><p>Indiquez l’année, le kilométrage et les défauts connus. Préparez des photos récentes sous plusieurs angles.</p></article>

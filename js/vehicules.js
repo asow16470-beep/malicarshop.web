@@ -31,6 +31,20 @@
   let search = new FormData(form);
   let openVehicle = null;
 
+  const navigation = [...document.querySelectorAll('.navlinks a')];
+  function highlightNavigation() {
+    const destination = location.hash.startsWith('#carte-') ? '#carte-acteurs' : location.hash || '#accueil';
+    for (const link of navigation) {
+      if (link.hash === destination) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    }
+  }
+  window.addEventListener('hashchange', highlightNavigation);
+  highlightNavigation();
+
   const title = vehicle => vehicle.brand + ' ' + vehicle.model;
   const locationAndYear = vehicle => [vehicle.year, vehicle.city, vehicle.category].join(' · ');
   const price = vehicle => formatPrice.format(vehicle.price) + ' FCFA';

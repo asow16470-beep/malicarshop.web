@@ -7,94 +7,130 @@ body {
 h1, h2, h3 { line-height: 1.2; }
 
 .top, .footer {
-  background: linear-gradient(110deg, #061421, #102537);
+  background: linear-gradient(110deg, #061421, #0d2030);
   color: #fff;
 }
 
+.top { padding: 12px 18px; border-bottom: 1px solid #263747; }
+
 .nav {
   max-width: 1240px;
+  min-height: 78px;
   margin: auto;
-  padding: 12px 20px;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 22px;
 }
 
-.brand { display: block; width: clamp(136px, 20vw, 240px); }
+.brand { display: block; flex: 0 0 260px; width: 260px; }
 
-.brand img { display: block; width: 100%; height: auto; }
+.brand img { display: block; width: 100%; height: auto; max-height: 72px; object-fit: contain; object-position: left; }
 
-.navlinks { display: flex; flex-wrap: wrap; justify-content: end; gap: 4px; }
+.navlinks { display: flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: 8px; }
 
 .navlinks a, .profile-nav {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: 8px 15px;
+  border-radius: 12px;
   color: #fff;
-  font-size: .95rem;
+  font-size: 1rem;
   font-weight: 650;
   text-decoration: none;
 }
 
-.navlinks a:hover, .navlinks a:focus-visible { background: #263747; }
+.navlinks a:is([aria-current], :hover, :focus-visible) { background: #263747; color: var(--gold); }
 
-.profile-nav { background: #263747; border: 1px solid #ad8534; color: #ffdc8d; }
+.profile-nav {
+  min-width: 44px;
+  padding-inline: 10px;
+  background: #e4ad3621;
+  border: 1px solid #ad8534;
+}
 
 .hero {
   display: grid;
   align-items: center;
-  min-height: 450px;
+  min-height: 360px;
   color: #fff;
   background:
-    linear-gradient(90deg, rgba(3, 17, 29, .96), rgba(3, 17, 29, .68) 52%, rgba(3, 17, 29, .05)),
-    #071827 url("../hero-malicarshop-accueil-final.webp") 62% center / cover no-repeat;
+    linear-gradient(90deg, #03111df5, #03111dc7 42%, #03111d14),
+    #071827 url("../hero-malicarshop-accueil-final.webp") 54% center / cover no-repeat;
 }
 
-.hero-inner { width: min(100%, 1240px); margin: auto; padding: 56px 28px 82px; }
+.hero-inner { width: min(100%, 1240px); margin: auto; padding: 58px 28px; }
 
-.hero-content { max-width: 525px; }
+.hero-content { max-width: 570px; }
 
-.hero h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.04em; }
+.hero h1 { margin: 16px 0; font-size: clamp(2.35rem, 5vw, 4.2rem); line-height: 1.02; letter-spacing: -.05em; }
 
-.hero h1 span, .footer strong { color: var(--gold); }
+.hero h1 span, .eyebrow, .footer strong { color: var(--gold); }
 
-.hero p { max-width: 440px; margin: 16px 0 22px; color: #e4edf3; }
+.eyebrow {
+  font-size: .9rem;
+  font-weight: 850;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
 
-.hero .btn { gap: 8px; }
+.hero p { max-width: 510px; margin: 0 0 24px; color: #e4edf3; font-size: 1.08rem; line-height: 1.55; }
 
-.shell { max-width: 1240px; padding: 0 20px 52px; margin: auto; }
+.hero .btn { gap: 8px; min-height: 48px; border-radius: 12px; background: #e4ad36; }
+
+.shell { max-width: 1240px; padding: 0 22px 52px; margin: auto; }
+
+.vehicle-search { position: relative; margin: -48px auto 0; }
 
 .search-panel {
-  position: relative;
-  margin: -32px auto 0;
-  padding: 18px;
+  padding: 20px 22px 22px;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 16px;
-  box-shadow: 0 12px 28px #07182724;
+  border-radius: 24px;
+  box-shadow: 0 18px 40px #07182729;
 }
 
-.category-tabs, .search-actions, .filters, .map-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.category-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
 }
 
-.category-tabs button, .chip {
-  padding: 8px 12px;
+.category-tabs button {
+  min-width: 0;
+  min-height: 72px;
+  padding: 7px 3px;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  background: #edf0f3;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 850;
+}
+
+.category-tabs button[aria-pressed="true"] {
+  border-color: #e4ad36;
+  background: var(--navy);
+  color: var(--gold);
+  box-shadow: 0 4px 0 #e4ad36;
+}
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.chip {
+  padding: 8px 13px;
   min-height: 44px;
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 999px;
   color: var(--navy);
-  background: #f3f6f9;
+  background: #fff;
   font-weight: 700;
 }
 
-.category-tabs button[aria-pressed="true"], .chip[aria-pressed="true"] {
+.chip[aria-pressed="true"] {
   background: var(--navy);
   color: #ffdc8d;
   border-color: var(--navy);
@@ -102,31 +138,51 @@ h1, h2, h3 { line-height: 1.2; }
 
 .search-fields {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
-  margin: 14px 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
 }
 
-.search-fields label { display: grid; align-content: end; gap: 4px; font-size: .9rem; font-weight: 650; }
-
-.search-fields :is(input, select), .map-search input {
+.search-fields :is(input, select), .search-options input, .map-search input {
   width: 100%;
   min-width: 0;
   min-height: 44px;
-  padding: 8px 10px;
+  padding: 8px 14px;
   background: #fff;
   color: var(--ink);
-  border: 1px solid #aebdca;
-  border-radius: 9px;
+  border: 1px solid #c5d0da;
+  border-radius: 12px;
 }
 
+.search-fields :is(input, select) { min-height: 50px; }
+
+.search-submit { width: 100%; min-height: 54px; margin-top: 16px; gap: 9px; font-size: 1.05rem; }
+
+.search-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: end;
+  gap: 8px;
+  padding-top: 9px;
+}
+
+.search-options label { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .88rem; }
+
+.search-options input { width: 5.8rem; padding-inline: 8px; }
+
+.search-options .btn { font-size: .88rem; }
+
 .page-section { margin-top: 48px; scroll-margin-top: 12px; }
+
+#vehicules { margin-top: 18px; }
 
 .section-head { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 18px; }
 
 .section-head h2 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.9rem); letter-spacing: -.025em; }
 
 .section-head p { margin: 6px 0 0; color: var(--muted); }
+
+#sellMid { gap: 5px; min-height: 50px; }
 
 .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 
@@ -165,30 +221,38 @@ h1, h2, h3 { line-height: 1.2; }
 .details { margin-top: auto; width: 100%; }
 
 .services {
-  padding: 22px;
-  border-radius: 21px;
+  padding: 30px 22px 26px;
+  border: 1px solid #be8b385c;
+  border-radius: 28px;
   color: #fff;
-  background: radial-gradient(ellipse at 90% 10%, #224665, #0b2236 62%, #071827);
+  background:
+    radial-gradient(circle at 96% 0%, #264667, transparent 44%),
+    radial-gradient(circle at 0% 100%, #192e47, transparent 34%),
+    linear-gradient(135deg, #101c2c, #122c43);
 }
 
 .services .section-head p { color: #e4edf3; }
 
 .services-marquee {
-  display: flex;
-  gap: 12px;
   overflow-x: auto;
-  padding: 5px 5px 14px;
+  padding: 14px 10px 20px;
+  border-radius: 20px;
+  background: #ffffff0f;
   scroll-snap-type: x proximity;
-  scroll-padding-inline: 5px;
+  scroll-padding-inline: 10px;
   scrollbar-color: #e4ad36 #253e53;
 }
 
+.services-track { display: flex; gap: 16px; width: max-content; }
+
 .service {
+  position: relative;
   display: flex;
-  flex: 1 0 195px;
+  flex: 0 0 275px;
   flex-direction: column;
+  min-height: 340px;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 22px;
   border-top: 4px solid var(--gold);
   color: var(--ink);
   background: #fff;
@@ -198,23 +262,96 @@ h1, h2, h3 { line-height: 1.2; }
 
 .service:hover h3, .service:focus-visible h3 { text-decoration: underline; }
 
-.service img { display: block; width: 100%; height: 132px; object-fit: cover; }
+.service img { display: block; width: 100%; height: 158px; object-fit: cover; }
 
-.service-content { padding: 12px; }
+.service-content { padding: 0 18px 54px; }
 
-.service h3 { margin: 0 0 7px; font-size: 1rem; }
+.service-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 8px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f8d77e, #e4ad36);
+  box-shadow: 0 5px 14px #0718272e;
+  font-size: 1.4rem;
+}
 
-.service p { margin: 0; color: var(--muted); font-size: .88rem; }
+.service h3 { margin: 0 0 7px; font-size: 1.08rem; }
 
-.map-panel, .advice article { padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.service p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+.service::after {
+  content: "›" / "";
+  position: absolute;
+  right: 15px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.map-kicker { margin-bottom: 7px; color: #78540f; font-size: .72rem; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+
+.map-panel, .advice article { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+
+.map-panel { border-radius: 22px; box-shadow: 0 16px 40px #07182719; }
 
 .map-toolbar, .map-search { display: flex; gap: 8px; }
 
-.map-search { flex: 1; min-width: 0; }
+.map-search {
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  padding: 4px 5px 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: #f8fafc;
+}
 
-.map-filters { margin-top: 14px; }
+.map-search > span { color: var(--muted); font-size: 1.3rem; }
 
-#malicarMap { height: clamp(290px, 48vw, 430px); border-radius: 12px; background: #e8eef1; }
+.map-search input { padding-inline: 4px; border-color: transparent; background: transparent; }
+
+.map-locate.btn { gap: 6px; border-color: #e3b13c; color: #654600; background: #fff9e9; }
+
+.map-filter-heading { margin: 14px 0 7px; font-size: .85rem; font-weight: 800; }
+
+.map-filters { display: flex; gap: 8px; overflow-x: auto; padding: 4px 4px 12px; scrollbar-width: thin; }
+
+.map-filters .chip { flex: 0 0 auto; background: #f7f9fb; font-size: .82rem; }
+
+.map-filters .chip[aria-pressed="true"] { background: var(--gold); color: var(--navy); border-color: #d9a32b; }
+
+.map-canvas-wrap { position: relative; overflow: hidden; border: 1px solid #d7e0e7; border-radius: 16px; }
+
+#malicarMap { height: clamp(310px, 48vw, 430px); background: #e8eef1; z-index: 0; }
+
+.map-legend {
+  position: absolute;
+  bottom: 9px;
+  left: 9px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: #405064;
+  font-size: .65rem;
+  pointer-events: none;
+}
+
+.legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #e4ad36; }
 
 #mapFallback { display: inline-block; padding: 6px 0; color: #1c4e74; }
 
@@ -247,48 +384,78 @@ h1, h2, h3 { line-height: 1.2; }
 
 #savedVehicles ul { display: grid; gap: 8px; padding-left: 22px; }
 
-@media (max-width: 900px) {
-  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .search-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-@media (max-width: 760px) {
-  .nav { grid-template-columns: 1fr auto; padding: 10px 12px; gap: 6px; }
-  .navlinks { grid-row: 2; grid-column: 1 / -1; justify-content: start; }
-  .navlinks a { font-size: .88rem; padding-inline: 8px; }
+@media (max-width: 980px) {
+  .nav { min-height: 54px; padding-inline: 8px; gap: 7px; }
+  .brand { flex-basis: 76px; width: 76px; }
+  .navlinks { flex: 1; justify-content: space-between; gap: 2px; }
+  .navlinks a, .profile-nav { font-size: .72rem; padding-inline: 6px; border-radius: 8px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { min-height: 340px; }
 }
 
 @media (max-width: 600px) {
+  .top { padding: 8px 12px; }
   .shell { padding: 0 12px 32px; }
   .hero {
-    min-height: 335px;
-    background-image: linear-gradient(90deg, #03111def, #03111d85 75%), url("../hero-malicarshop-accueil-final.webp");
-    background-position: 66% center;
+    min-height: 320px;
+    background-size: cover, auto 100%;
+    background-position: center, 67% center;
   }
-  .hero-inner { padding: 32px 16px 58px; }
-  .hero-content { max-width: 345px; }
-  .search-panel { margin-top: -24px; padding: 12px; }
-  .search-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .category-tabs button, .search-actions .btn { flex: 1 1 auto; }
+  .hero-inner { padding: 26px 16px; }
+  .hero-content { width: 74%; max-width: 300px; }
+  .eyebrow { font-size: .68rem; line-height: 1.25; letter-spacing: .09em; }
+  .hero h1 { margin: 10px 0; font-size: clamp(1.55rem, 6.4vw, 2rem); line-height: 1.08; letter-spacing: -.035em; }
+  .hero p { margin-bottom: 15px; font-size: .82rem; line-height: 1.38; }
+  .hero .btn { min-height: 44px; padding: 8px 12px; font-size: .82rem; }
+  .vehicle-search { margin: -22px 12px 0; }
+  .search-panel { padding: 10px; border-radius: 18px; }
+  .category-tabs { gap: 6px; }
+  .category-tabs button { min-height: 48px; border-radius: 13px; font-size: .76rem; }
+  .search-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .search-fields :is(input, select) { min-height: 44px; padding: 0 10px; font-size: .78rem; }
+  .search-submit { margin-top: 12px; }
   .page-section { margin-top: 32px; }
   .section-head { flex-direction: column; }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .grid { gap: 8px; }
   .card-body { padding: 9px; }
-  .services { padding: 14px; }
-  .service { flex-basis: min(76vw, 235px); }
-  .map-toolbar { flex-wrap: wrap; }
-  .map-search { flex-basis: 100%; }
-  .map-panel { padding: 12px; }
+  .services { padding: 14px 7px 11px; border-radius: 19px; }
+  .services-marquee { padding: 7px 4px 10px; border-radius: 15px; }
+  .services-track { gap: 8px; }
+  .service { flex-basis: 160px; min-height: 245px; border-radius: 14px; }
+  .service img { height: 90px; }
+  .service-content { padding: 0 9px 40px; }
+  .service-icon { width: 36px; height: 36px; margin: -18px 0 5px; font-size: .95rem; }
+  .service h3 { margin-bottom: 4px; font-size: .82rem; }
+  .service p { font-size: .72rem; line-height: 1.4; }
+  .service::after { width: 23px; height: 23px; right: 8px; bottom: 8px; }
+  .map-toolbar { flex-direction: column; align-items: start; }
+  .map-search { width: 100%; }
+  .map-search :is(input, button), .map-locate.btn { font-size: .8rem; }
+  .map-panel { padding: 10px; border-radius: 17px; }
   .advice { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 450px) {
-  .navlinks { gap: 2px; }
-  .navlinks a { padding-inline: 6px; font-size: .82rem; }
-  .category-tabs button {
-    flex: 1 1 0;
-    min-width: 0;
-    padding-inline: 4px;
-    font-size: .85rem;
-  }
+@media (max-width: 470px) {
+  .top { padding-inline: 8px; }
+  .nav { padding-inline: 0; gap: 5px; }
+  .navlinks { gap: 1px; }
+  .navlinks a, .profile-nav { padding-inline: 4px; font-size: .68rem; }
+  .profile-nav { min-width: 32px; }
+}
+
+@media (max-width: 380px) {
+  .brand { flex-basis: 66px; width: 66px; }
+  .navlinks a { padding-inline: 3px; font-size: .62rem; }
+  .hero { min-height: 300px; background-position: center, 69% center; }
+  .hero-content { width: 76%; }
+  .hero h1 { font-size: 1.48rem; }
+  .hero p, .hero .btn { font-size: .76rem; }
+  .category-tabs button { font-size: .68rem; }
+  .service { flex-basis: 148px; min-height: 232px; }
+  .service img { height: 82px; }
+}
+
+@media (max-width: 340px) {
+  .brand { flex-basis: 64px; width: 64px; }
+  .navlinks a { padding-inline: 0; }
 }

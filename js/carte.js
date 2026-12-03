@@ -36,7 +36,7 @@
     return;
   }
 
-  mapElement.hidden = false;
+  mapElement.parentElement.hidden = false;
   const map = L.map(mapElement, {scrollWheelZoom: false}).setView([17, -3.5], 5);
   const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
