@@ -98,9 +98,6 @@ color:#101820
 
 .hero{
 min-height:360px;
-background:
-linear-gradient(90deg,rgba(3,17,29,.96) 0%,rgba(3,17,29,.78) 42%,rgba(3,17,29,.08) 100%),
-url('hero-malicarshop-choisie.png') center center / cover no-repeat;
 background-color:#071827;
 display:flex;
 align-items:center;
@@ -538,8 +535,7 @@ font-size:.9rem
 }
 
 .hero{
-min-height:320px;
-background-position:58% center
+min-height:320px
 }
 
 .hero-inner{padding:42px 20px}
@@ -825,20 +821,6 @@ main{padding:0 12px 35px}
 #services::before,#services::after{border-color:rgba(228,173,54,.30)}
 
 
-/* Bannière : proportions naturelles et image haute qualité */
-.hero{
-  background-size:cover !important;
-  background-repeat:no-repeat !important;
-  background-position:54% center !important;
-}
-@media(max-width:600px){
-  .hero{
-    background-size:auto 100% !important;
-    background-position:62% center !important;
-  }
-}
-
-
 /* Nouveau logo officiel MalicarShop */
 .brand{
   display:flex;
@@ -869,7 +851,7 @@ main{padding:0 12px 35px}
   .navlinks{gap:2px}
   .navlinks button{padding:7px 8px;font-size:.78rem;border-radius:9px}
   .profile-nav{min-width:34px;min-height:34px;padding:6px!important}
-  .hero{min-height:265px;background-position:62% center}
+  .hero{min-height:265px}
   .hero-inner{padding:28px 15px}
   .hero h1{font-size:clamp(1.8rem,7.2vw,2.35rem);line-height:1.06;margin:10px 0}
   .hero .eyebrow{font-size:.72rem;letter-spacing:.12em}
@@ -1150,18 +1132,6 @@ main{padding:0 12px 35px}
 }
 
 
-/* Nouvelle photo HD de la bannière d'accueil */
-.hero{
-  background-size:cover !important;
-  background-repeat:no-repeat !important;
-  background-position:54% center !important;
-}
-@media(max-width:600px){
-  .hero{background-position:57% center !important;background-size:cover !important}
-}
-
-
-
 /* CORRECTION RESPONSIVE MOBILE — bannière d’accueil MalicarShop */
 @media screen and (max-width: 600px) {
   .hero {
@@ -1170,9 +1140,6 @@ main{padding:0 12px 35px}
     display: flex !important;
     align-items: center !important;
     overflow: hidden !important;
-    background-size: auto 100% !important;
-    background-position: 67% center !important;
-    background-repeat: no-repeat !important;
   }
   .hero-inner {
     width: 100% !important;
@@ -1182,7 +1149,6 @@ main{padding:0 12px 35px}
     z-index: 1 !important;
   }
   .hero-content {
-    width: 74% !important;
     max-width: 300px !important;
   }
   .hero .eyebrow {
@@ -1242,8 +1208,7 @@ main{padding:0 12px 35px}
   main { padding-left: 12px !important; padding-right: 12px !important; }
 }
 @media screen and (max-width: 380px) {
-  .hero { min-height: 300px !important; height: 300px !important; background-position: 69% center !important; }
-  .hero-content { width: 76% !important; }
+  .hero { min-height: 300px !important; height: 300px !important; }
   .hero h1 { font-size: 1.48rem !important; }
   .hero p { font-size: .76rem !important; }
   .hero .btn { font-size: .76rem !important; padding: 9px 10px !important; }
@@ -1259,6 +1224,7 @@ main{padding:0 12px 35px}
 
 
 <link rel="stylesheet" href="css/site-header.css">
+<link rel="stylesheet" href="css/mascot-hero.css">
 </head>
 
 <body>
@@ -1279,11 +1245,12 @@ main{padding:0 12px 35px}
   </div>
 </header>
 
-<section class="hero" id="accueil">
+<section class="hero mascot-hero mascot-hero--home" id="accueil">
+<img class="mascot-hero__image" src="hero-malicarshop-accueil-final.png" width="1672" height="941" alt="Mascotte hippopotame de MalicarShop devant des véhicules" fetchpriority="high">
 <div class="hero-inner">
 <div class="hero-content">
 <div class="eyebrow">Votre route commence ici</div>
-<h1>Trouvez la voiture qui<br>vous <span>ressemble.</span></h1>
+<h1>Trouvez la voiture qui vous <span>ressemble.</span></h1>
 <p>Découvrez des véhicules, comparez les annonces et connectez-vous aux professionnels de l’automobile au Mali.</p>
 <button class="btn gold" data-scroll="vehicules">Explorer les annonces&nbsp; →</button>
 </div>

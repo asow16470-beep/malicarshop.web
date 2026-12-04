@@ -1,0 +1,52 @@
+.mascot-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.mascot-hero__image {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(var(--mascot-width), 1440px);
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--mascot-position);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--mascot-fade));
+  mask-image: linear-gradient(90deg, transparent, #000 var(--mascot-fade));
+  z-index: -1;
+  pointer-events: none;
+}
+
+.mascot-hero--home {
+  --mascot-width: 70%;
+  --mascot-position: right 46%;
+  --mascot-fade: 38%;
+}
+
+.mascot-hero--home .hero-content {
+  width: 59%;
+  max-width: 620px;
+}
+
+.mascot-hero--home h1 {
+  text-wrap: balance;
+}
+
+.mascot-hero--garage {
+  --mascot-width: 65%;
+  --mascot-position: 57% top;
+  --mascot-fade: 25%;
+}
+
+@media (max-width: 700px) {
+  .mascot-hero--home {
+    --mascot-width: 52%;
+    --mascot-position: right center;
+    --mascot-fade: 27%;
+  }
+
+  .mascot-hero--garage {
+    --mascot-width: 59%;
+    --mascot-fade: 23%;
+  }
+}

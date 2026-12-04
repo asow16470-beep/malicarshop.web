@@ -1346,14 +1346,6 @@ footer{background:#061421}
   background:#071827 !important;
   line-height:0;
 }
-.garage-hero-art .garage-hero-image {
-  display:block;
-  width:100%;
-  height:auto;
-  max-height:none;
-  object-fit:contain;
-  object-position:center;
-}
 .visually-hidden {
   position:absolute !important;
   width:1px !important;
@@ -1370,12 +1362,10 @@ footer{background:#061421}
 <style>
 /* Bannière harmonisée avec la typographie de l’accueil */
 .garage-hero-art{position:relative!important;min-height:410px!important;display:flex!important;align-items:center!important;line-height:normal!important;isolation:isolate}
-.garage-hero-art .garage-hero-image{position:absolute!important;inset:0 auto 0 0!important;width:110%!important;height:100%!important;object-fit:cover!important;object-position:center!important;transform:translateX(6%)!important;z-index:-2}
-.garage-hero-art::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071b35 0%,#071b35 22%,rgba(7,27,53,.98) 34%,rgba(7,27,53,.84) 43%,rgba(7,27,53,.18) 64%,transparent 78%)}
 .garage-hero-copy{position:relative;z-index:2;text-align:left;width:min(48%,590px);margin:0 0 0 max(24px,calc((100vw - 1240px)/2));padding:36px 10px;color:white;font-family:Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
 .garage-hero-copy h2{font-size:clamp(27px,3.1vw,47px);line-height:1.13;font-weight:800;letter-spacing:-.035em;margin:0 0 16px;color:#fff}
 .garage-hero-copy p{font-size:clamp(15px,1.45vw,21px);line-height:1.55;font-weight:500;margin:0;color:#f3f6fb}
-@media(max-width:700px){.garage-hero-art{min-height:260px!important}.garage-hero-art .garage-hero-image{width:125%!important;transform:translateX(12%)!important;object-position:center!important}.garage-hero-art::before{background:linear-gradient(90deg,#071b35 0%,rgba(7,27,53,.98) 31%,rgba(7,27,53,.84) 48%,rgba(7,27,53,.14) 78%)}.garage-hero-copy{width:56%;margin-left:14px;padding:22px 0}.garage-hero-copy h2{font-size:clamp(20px,5vw,28px);margin-bottom:10px}.garage-hero-copy p{font-size:clamp(11px,2.65vw,14px);line-height:1.4}}
+@media(max-width:700px){.garage-hero-art{min-height:260px!important}.garage-hero-copy{width:52%;margin-left:14px;padding:22px 0}.garage-hero-copy h2{font-size:clamp(20px,5vw,28px);margin-bottom:10px}.garage-hero-copy p{font-size:clamp(11px,2.65vw,14px);line-height:1.4}}
 
 /* MalicarShop — finition visuelle harmonisée avec l'accueil */
 :root{--mcs-gold:#f4bd42;--mcs-navy:#071827;--mcs-ink:#10253b}
@@ -1402,6 +1392,7 @@ footer{background:#061421}
 
 </style>
 <link rel="stylesheet" href="css/site-header.css">
+<link rel="stylesheet" href="css/mascot-hero.css">
 </head>
 <body>
 <header class="site-header">
@@ -1419,8 +1410,8 @@ footer{background:#061421}
     <a class="site-header__profile" href="index.html#profil" aria-label="Espace professionnel" title="Espace professionnel">👤</a>
   </div>
 </header>
-<section aria-label="Garages et mécanique MalicarShop" class="hero garage-hero garage-hero-art">
-<img alt="Mascotte hippopotame mécanicien dans un garage automobile" class="garage-hero-image" src="mascotte-garage.png"/>
+<section aria-label="Garages et mécanique MalicarShop" class="hero garage-hero garage-hero-art mascot-hero mascot-hero--garage">
+<img class="mascot-hero__image" src="mascotte-garage.png" width="1672" height="941" alt="Mascotte hippopotame mécanicien dans un garage automobile" fetchpriority="high">
 <h1 class="visually-hidden">Garages et mécanique MalicarShop</h1><div class="garage-hero-copy"><h2>Garages &amp; Mécanique</h2><p>Confiez l’entretien, la réparation et le diagnostic de votre véhicule à des garages fiables et professionnels.</p></div>
 </section>
 <section aria-label="Recherche de garages et spécialités" class="garage-search-wrap">
