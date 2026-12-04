@@ -1250,27 +1250,26 @@ main{padding:0 12px 35px}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 
+
+<link rel="stylesheet" href="css/site-header.css">
 </head>
 
 <body>
 
-<header class="top">
-<div class="nav">
-
-<a class="brand" href="#accueil" aria-label="MalicarShop accueil">
-<img src="logo-malicarshop.webp" class="brand-mark" alt="MalicarShop">
-</a>
-
-<nav class="navlinks" aria-label="Navigation">
-<button class="active" data-scroll="accueil">Accueil</button>
-<button data-scroll="vehicules">Véhicules</button>
-<button data-scroll="services">Services</button>
-<button data-scroll="carte-acteurs">Carte</button>
-<button data-scroll="conseils">Conseils</button>
-<button type="button" class="profile-nav" id="profileOpen" aria-label="Mon profil" title="Mon profil">👤</button>
-</nav>
-
-</div>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__brand" href="#accueil" aria-label="MalicarShop, accueil">
+      <img src="logo-malicarshop.webp" alt="MalicarShop">
+    </a>
+    <nav class="site-header__nav" aria-label="Navigation principale">
+      <a href="#accueil" aria-current="location">Accueil</a>
+      <a href="#vehicules">Véhicules</a>
+      <a href="#services">Services</a>
+      <a href="#carte-acteurs">Carte</a>
+      <a href="#conseils">Conseils</a>
+    </nav>
+    <a class="site-header__profile" href="#profil" id="profileOpen" aria-haspopup="dialog" aria-label="Espace professionnel" title="Espace professionnel">👤</a>
+  </div>
 </header>
 
 <section class="hero" id="accueil">
@@ -1724,19 +1723,11 @@ function openSell(){
 document.getElementById("sellModal").classList.add("open");
 }
 
-document.querySelectorAll("[data-scroll]").forEach(b=>
-b.addEventListener("click",()=>{
-
-document.querySelectorAll(".navlinks button").forEach(x=>x.classList.remove("active"));
-
-const target=b.dataset.scroll;
-
-document.getElementById(target)?.scrollIntoView({behavior:"smooth"});
-
-b.classList.add("active");
-
-})
-);
+document.querySelectorAll("[data-scroll]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.getElementById(button.dataset.scroll)?.scrollIntoView({behavior:"smooth"});
+  });
+});
 
 document.getElementById("sellTop")?.addEventListener("click",openSell);
 document.getElementById("sellMid").addEventListener("click",openSell);
@@ -1956,5 +1947,6 @@ render();
 })();
 
 </script>
+<script defer src="js/site-header.js"></script>
 </body>
 </html>

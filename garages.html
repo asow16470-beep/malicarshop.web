@@ -1400,20 +1400,24 @@ footer{background:#061421}
 .register button{background:linear-gradient(120deg,#ffcf57,#e7a925)!important;border-radius:10px!important}
 @media(max-width:700px){.garage-hero-copy{border-left:3px solid var(--mcs-gold);padding-left:11px!important}.garage-hero-copy h2::after{width:43px;height:3px;margin-top:9px}.category{box-shadow:0 4px 12px rgba(7,24,39,.1)}}
 
-</style></head>
+</style>
+<link rel="stylesheet" href="css/site-header.css">
+</head>
 <body>
-<header class="top">
-<div class="nav">
-<a aria-label="MalicarShop accueil" class="brand" href="index.html">
-<img alt="MalicarShop" class="brand-mark" src="logo-malicarshop.png"/>
-</a>
-<nav aria-label="Navigation" class="navlinks">
-<a href="index.html">Accueil</a>
-<a href="index.html#vehicules">Véhicules</a>
-<a class="active" href="#categories">Services</a>
-<a href="index.html#conseils">Conseils</a>
-</nav>
-</div>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__brand" href="index.html#accueil" aria-label="MalicarShop, accueil">
+      <img src="logo-malicarshop.webp" alt="MalicarShop">
+    </a>
+    <nav class="site-header__nav" aria-label="Navigation principale">
+      <a href="index.html#accueil">Accueil</a>
+      <a href="index.html#vehicules">Véhicules</a>
+      <a href="index.html#services" aria-current="true">Services</a>
+      <a href="index.html#carte-acteurs">Carte</a>
+      <a href="index.html#conseils">Conseils</a>
+    </nav>
+    <a class="site-header__profile" href="index.html#profil" aria-label="Espace professionnel" title="Espace professionnel">👤</a>
+  </div>
 </header>
 <section aria-label="Garages et mécanique MalicarShop" class="hero garage-hero garage-hero-art">
 <img alt="Mascotte hippopotame mécanicien dans un garage automobile" class="garage-hero-image" src="mascotte-garage.png"/>

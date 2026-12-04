@@ -74,7 +74,23 @@ dialog{background:#fff;color:#102438;border-color:#d9e2ea}
 .booking-panel .market-link strong{font-size:13px;line-height:1.25;color:inherit}.booking-panel .market-link .mode-icon{width:23px;height:23px;color:inherit}.booking-panel .market-link.current{background:#071827;color:#f4bd42;border-color:#e4ad36;box-shadow:none}.booking-panel .market-link:hover{border-color:#e4ad36}
 .booking-more{margin-top:10px;border-top:1px solid #e4e9ef;padding-top:9px}.booking-more summary{cursor:pointer;color:#20435e;font-size:13px;font-weight:700;padding:3px 0}.booking-more .extra-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:9px}.booking-more label{font-size:12px;min-width:0}.booking-more input,.booking-more select{width:100%;min-width:0;min-height:42px}.booking-panel .search-submit{margin-top:12px}.booking-panel .cal-summary{margin-top:7px}.booking-panel .booking-fields input[hidden]{display:none}
 @media(max-width:600px){.booking-panel{padding:12px}.booking-panel .category-tabs{margin-bottom:10px}.booking-panel .market-link{min-height:43px;padding:6px 4px;gap:4px}.booking-panel .market-link strong{font-size:12px}.booking-panel .market-link .mode-icon{width:20px;height:20px}.booking-more .extra-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.booking-more .extra-fields label:last-child{grid-column:1/-1}}
-</style></head><body><header class="top"><div class="nav"><a aria-label="MalicarShop accueil" class="brand" href="index.html"><img alt="MalicarShop" class="brand-mark" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'" src="malicarshop-logo.png.jpg"/><span style="display:none">Malicar<b>Shop</b></span></a><nav aria-label="Navigation" class="navlinks" id="mainNav"><a href="index.html#accueil">Accueil</a><a href="index.html#vehicules">Véhicules</a><a class="active" href="index.html#services">Services</a><a href="index.html#carte-acteurs">Carte</a><a href="index.html#conseils">Conseils</a><a aria-label="Mon profil" class="profile-nav" href="#profil" onclick="document.getElementById('mcsProfile').showModal();return false" title="Mon profil">👤</a></nav></div></header>
+</style>
+<link rel="stylesheet" href="css/site-header.css">
+</head><body><header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__brand" href="index.html#accueil" aria-label="MalicarShop, accueil">
+      <img src="logo-malicarshop.webp" alt="MalicarShop">
+    </a>
+    <nav class="site-header__nav" aria-label="Navigation principale">
+      <a href="index.html#accueil">Accueil</a>
+      <a href="index.html#vehicules">Véhicules</a>
+      <a href="index.html#services" aria-current="true">Services</a>
+      <a href="index.html#carte-acteurs">Carte</a>
+      <a href="index.html#conseils">Conseils</a>
+    </nav>
+    <a class="site-header__profile" href="index.html#profil" aria-label="Espace professionnel" title="Espace professionnel">👤</a>
+  </div>
+</header>
 <section class="hero"><div class="hero-inner"><div class="hero-content"><h1>Location de <span>véhicules</span></h1><div class="hero-message"><strong>Le bon véhicule, <span>au bon moment.</span></strong><p>Louez une voiture, un utilitaire ou une moto partout au Mali.</p></div></div></div></section>
 <main class="container">
 <form aria-label="Recherche de véhicules à louer" class="booking-panel" id="searchForm" role="search">
@@ -95,7 +111,7 @@ dialog{background:#fff;color:#102438;border-color:#d9e2ea}
 <section class="results" id="annonces"><h2 id="resultTitle">Offres de location</h2><p id="resultText" role="status"></p><div class="offer-grid" id="grid"></div></section></div>
 <section class="seller"><div><h2>Vous proposez des véhicules à louer ?</h2><p>Préparez votre annonce de location sur MalicarShop.</p></div><button class="btn gold" id="openPublish" type="button">Déposer une annonce →</button></section>
 <details class="publish" id="publishPanel"><summary>＋ Déposer une annonce de location</summary><p class="notice">Brouillon enregistré sur cet appareil uniquement. La mise en ligne publique nécessite une connexion au catalogue MalicarShop.</p><form id="publishForm"><div class="fields"><label>Catégorie<select name="category" required=""><option>Utilitaires</option><option>Voitures</option><option>Motos</option></select></label><label>Marque / modèle<input maxlength="100" name="title" placeholder="Toyota Land Cruiser…" required=""/></label><label>Mode de location<select name="mode"><option value="avec">Avec chauffeur / opérateur</option><option value="sans">Sans chauffeur / opérateur</option></select></label><label>Tarif (FCFA)<input max="1000000000" min="1" name="price" required="" type="number"/></label><label>Tarif par<select name="unit"><option>jour</option><option>heure</option><option>semaine</option><option>mois</option></select></label><label>Localisation<input maxlength="80" name="city" required=""/></label><label>Nom du loueur / agence<input maxlength="80" name="owner" required=""/></label><label>Téléphone / WhatsApp<input name="phone" pattern="[+0-9 ()-]{8,22}" placeholder="+223 …" required="" type="tel"/></label><label class="wide">Conditions et description<textarea maxlength="1000" name="description" placeholder="Disponibilité, caution, kilométrage, conditions…" required=""></textarea></label><label class="wide">Photo (facultative)<input accept="image/jpeg,image/png,image/webp" name="photo" type="file"/></label></div><div class="actions"><button class="btn gold" type="submit">Enregistrer le brouillon</button></div><p class="draft-status" id="draftStatus" role="status"></p></form></details>
-</main><footer>MalicarShop · Le marché automobile du Mali</footer><dialog id="mcsProfile"><h3>Mon espace MalicarShop</h3><p>La connexion et la création de comptes ne sont pas encore activées.</p><form method="dialog"><button>Fermer</button></form></dialog><script>
+</main><footer>MalicarShop · Le marché automobile du Mali</footer><script>
 const $=id=>document.getElementById(id), tiles=[...document.querySelectorAll('.category-tabs button')], modes=[...document.querySelectorAll('.market-link')];
 const key='mcs_location_drafts_v1';let offers=[], mode='', category='';
 try{const data=JSON.parse(localStorage.getItem(key)||'[]');if(Array.isArray(data))offers=data.filter(x=>x&&typeof x==='object'&&typeof x.title==='string');}catch(e){}
