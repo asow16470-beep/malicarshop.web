@@ -87,37 +87,50 @@
 
 @media (max-width: 760px) {
   .site-header__inner {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "brand profile"
-      "navigation navigation";
-    gap: 2px 10px;
-    padding: 7px 12px;
-  }
-
-  .site-header__brand {
-    justify-self: start;
+    gap: clamp(3px, 1vw, 9px);
+    padding: 4px clamp(6px, 2vw, 14px);
   }
 
   .site-header__brand img {
-    width: 166px;
-    height: 46px;
+    width: clamp(62px, 19vw, 125px);
+    height: 36px;
   }
 
   .site-header__nav {
     justify-content: space-between;
-    gap: 2px;
+    flex-wrap: nowrap;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
   .site-header__nav a {
-    padding-inline: clamp(5px, 1.7vw, 12px);
-    font-size: .82rem;
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 4px clamp(2px, .85vw, 7px);
+    border-radius: 8px;
+    font-size: clamp(.625rem, 2.85vw, .875rem);
+  }
+
+  .site-header__nav a:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .site-header .site-header__profile {
+    min-width: 34px;
+    min-height: 38px;
+    padding: 4px 7px;
+    border-radius: 8px;
+    font-size: .875rem;
   }
 }
 
 @media (max-width: 360px) {
-  .site-header__nav a {
+  .site-header__inner {
     padding-inline: 4px;
-    font-size: .76rem;
+  }
+
+  .site-header__nav a {
+    padding-inline: 1px;
   }
 }
