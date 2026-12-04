@@ -361,6 +361,7 @@ gap:16px;
 animation:none
 }
 .service{
+text-decoration:none;
 flex:0 0 260px;
 min-height:174px;
 background:linear-gradient(145deg,#ffffff 0%,#f8fafc 100%);
@@ -713,6 +714,10 @@ main{padding:0 12px 35px}
   border-color:var(--gold);
   box-shadow:0 16px 32px rgba(7,24,39,.18);
   outline:none;
+}
+.service:focus-visible{
+  outline:3px solid var(--gold);
+  outline-offset:-3px;
 }
 @media(max-width:600px){
   .services-marquee{padding:13px 6px 18px;border-radius:19px}
@@ -1351,31 +1356,36 @@ placeholder="Prix maximum (FCFA)" aria-label="Prix maximum en FCFA">
 
 <div class="services-marquee" aria-label="Services MalicarShop">
 <div class="services-track">
-<article class="service" tabindex="0">
+<a class="service" href="location-recherche-unique.html">
 <img class="service-image" src="service-location.webp" alt="Véhicule proposé à la location">
 <div class="service-content"><div class="service-icon">🔑</div><h3>Location</h3>
 <p>Location de voitures, motos, utilitaires, camions, minibus et engins de chantier.</p></div>
-</article>
-<article class="service" tabindex="0" onclick="window.location.href='garages.html'">
+</a>
+<a class="service" href="garages.html">
 <img class="service-image" src="service-garage.webp" alt="Mécanicien réparant un véhicule">
 <div class="service-content"><div class="service-icon">🔧</div><h3>Garages & mécanique</h3>
 <p>Trouvez des professionnels pour l’entretien et la réparation.</p></div>
-</article>
-<article class="service" tabindex="0" onclick="window.location.href='pieces-detachees.html'">
+</a>
+<a class="service" href="pieces-detachees.html">
 <img class="service-image" src="service-pieces.webp" alt="Pièces détachées automobiles">
 <div class="service-content"><div class="service-icon">⚙️</div><h3>Pièces détachées</h3>
 <p>Recherchez des pièces et accessoires adaptés à votre véhicule.</p></div>
-</article>
-<article class="service" tabindex="0">
+</a>
+<a class="service" href="assurance-auto-formulaire-modernise.html">
 <img class="service-image" src="service-assurance.webp" alt="Conseil en assurance automobile">
 <div class="service-content"><div class="service-icon">🛡️</div><h3>Assurance auto</h3>
 <p>Découvrez des offres et contactez des assureurs partenaires.</p></div>
-</article>
-<article class="service" tabindex="0">
+</a>
+<a class="service" href="depannage-carte-compacte-1.html">
+<img class="service-image" src="depannage-remorquage.jpg" alt="Véhicule de dépannage et de remorquage">
+<div class="service-content"><div class="service-icon">🛠️</div><h3>Dépannage &amp; assistance</h3>
+<p>Trouvez un professionnel pour le dépannage et le remorquage de votre véhicule.</p></div>
+</a>
+<a class="service" href="#carte-acteurs">
 <img class="service-image" src="service-transport.webp" alt="Transport de véhicules sur camion porte-voitures">
 <div class="service-content"><div class="service-icon">🚚</div><h3>Transport automobile</h3>
-<p>Mise en relation pour convoyage et livraison de véhicules.</p></div>
-</article>
+<p>Retrouvez les professionnels du convoyage et de la livraison sur la carte.</p></div>
+</a>
 </div>
 </section>
 
