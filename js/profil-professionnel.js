@@ -101,21 +101,21 @@
 
     showStatus('Chargement de ton profil…');
     try {
-      const {data, error} = await api.from('professional_applications')
-        .select('business_name,specialty,city,latitude,longitude,status').maybeSingle();
+      const {data, error} = await api.rpc('get_my_professional_application');
       if (change !== accountChange) return;
       if (error) throw error;
+      const [application] = data;
       form.hidden = false;
       showEditorMap();
-      if (data) {
-        form.elements.business_name.value = data.business_name;
-        form.elements.specialty.value = data.specialty;
-        form.elements.city.value = data.city;
-        setPoint(data.latitude, data.longitude, 15);
+      if (application) {
+        form.elements.business_name.value = application.business_name;
+        form.elements.specialty.value = application.specialty;
+        form.elements.city.value = application.city;
+        setPoint(application.latitude, application.longitude, 15);
       }
       draftReady = true;
       save.disabled = false;
-      showStatus(data ? statusText(data.status) : '');
+      showStatus(application ? statusText(application.status) : '');
     } catch {
       if (change !== accountChange) return;
       form.hidden = false;
