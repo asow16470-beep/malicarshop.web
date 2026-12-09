@@ -421,3 +421,36 @@
   .mcs-page--home .service { transition: none; }
   .mcs-page--home a.service:hover { transform: none; }
 }
+
+.mcs-page .mcs-page-info {
+  box-sizing: border-box;
+  margin-block: clamp(24px, 4vw, 40px) 0;
+  padding: clamp(15px, 2.5vw, 24px);
+  border: 1px solid var(--mcs-line);
+  border-inline-start: 3px solid var(--mcs-gold-dark);
+  border-radius: 12px;
+  background: var(--mcs-surface);
+  color: var(--mcs-ink);
+}
+
+.mcs-page > .mcs-page-info {
+  width: min(calc(100% - var(--mcs-gutter) * 2), calc(var(--mcs-width) - var(--mcs-gutter) * 2));
+  margin-inline: auto;
+  margin-block-end: clamp(20px, 4vw, 36px);
+}
+
+.mcs-page .mcs-page-info h2 {
+  margin: 0 0 6px;
+  color: var(--mcs-ink);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.mcs-page .mcs-page-info p {
+  max-width: 74ch;
+  margin: 0;
+  color: var(--mcs-muted);
+  font-size: .94rem;
+  line-height: 1.6;
+}
