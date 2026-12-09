@@ -162,7 +162,7 @@ footer { padding: 18px; border-top: 1px solid var(--line); color: var(--muted); 
       <a href="index.html#carte-acteurs">Carte</a>
       <a href="index.html#conseils">Conseils</a>
     </nav>
-    <a class="site-header__profile" href="index.html#profil" aria-label="Espace professionnel" title="Espace professionnel">👤</a>
+    <a class="site-header__profile" href="espace-professionnel.html?activite=depannage" aria-label="Espace professionnel" title="Espace professionnel">👤</a>
   </div>
 </header>
 <section class="hero">
@@ -218,7 +218,7 @@ footer { padding: 18px; border-top: 1px solid var(--line); color: var(--muted); 
 
       <div class="actions">
         <button class="btn gold" type="submit">Préparer le message</button>
-        <a class="btn secondary" id="findHelp" href="https://www.google.com/maps/search/?api=1&amp;query=D%C3%A9pannage+automobile+pr%C3%A8s+de+moi" target="_blank" rel="noopener noreferrer">Trouver un dépanneur sur Google Maps</a>
+        <a class="btn secondary" id="findHelp" href="offres-professionnelles.html?specialite=depannage">Voir les dépanneurs MalicarShop</a>
       </div>
       <p id="requestStatus" role="status"></p>
     </form>
@@ -229,7 +229,7 @@ footer { padding: 18px; border-top: 1px solid var(--line); color: var(--muted); 
     <label for="requestText">Demande de dépannage</label>
     <textarea id="requestText" rows="5" readonly></textarea>
     <div class="actions">
-      <a class="btn gold" id="whatsapp" target="_blank" rel="noopener noreferrer">Ouvrir WhatsApp</a>
+      <button class="btn gold" id="shareRequest" type="button">Partager le message</button>
       <button class="btn secondary" id="copyRequest" type="button">Copier le message</button>
     </div>
     <p id="copyStatus" role="status"></p>
@@ -237,16 +237,11 @@ footer { padding: 18px; border-top: 1px solid var(--line); color: var(--muted); 
 
   <section class="roadside-card provider" aria-labelledby="professionalTitle">
     <h2 id="professionalTitle">Vous êtes dépanneur ?</h2>
-    <p>Préparez une fiche de vos services sur cet appareil.</p>
-    <button class="btn secondary" id="openPublish" type="button" aria-haspopup="dialog">Préparer ma fiche</button>
+    <p>Publiez vos prestations de dépannage depuis votre espace professionnel après validation.</p>
+    <a class="btn secondary" href="espace-professionnel.html?activite=depannage">Proposer mes services</a>
   </section>
 </main>
 <footer>MalicarShop · Le marché automobile du Mali</footer>
-<dialog id="publishDialog" aria-labelledby="providerFormTitle">
-  <h2 id="providerFormTitle">Proposer mes services</h2>
-  <form id="publishForm"><div class="fields"><label>Nom du professionnel<input maxlength="100" name="owner" required=""/></label><label>Service proposé<select name="service" required=""><option>Remorquage</option><option>Panne mécanique</option><option>Batterie</option><option>Crevaison</option><option>Panne de carburant</option><option>Ouverture de véhicule</option><option>Assistance accident</option><option>Enlisement</option></select></label><label>Ville / quartier<input maxlength="100" name="city" required=""/></label><label>Téléphone / WhatsApp<input name="phone" pattern="[+0-9 ()\-]{8,22}" placeholder="+223 …" required="" type="tel"/></label><label>Disponibilité<select name="availability"><option value="immediate">Intervention immédiate (à confirmer)</option><option value="24h">Service 24h/24 déclaré</option><option value="rdv">Sur rendez-vous</option></select></label><label>Tarif indicatif (FCFA)<input max="100000000" min="0" name="price" placeholder="Facultatif" type="number"/></label><label class="wide">Description et zone d'intervention<textarea maxlength="1000" name="description" required=""></textarea></label></div><div class="actions"><button class="btn gold" type="submit">Enregistrer le brouillon</button></div><p class="status" id="draftStatus" role="status"></p></form>
-  <form method="dialog" class="actions"><button class="btn secondary">Fermer</button></form>
-</dialog>
 
 <script>
 'use strict';
@@ -268,19 +263,16 @@ let map;
 let marker;
 let mapRequested = false;
 
-function searchURL(query) {
-  return 'https://www.google.com/maps/search/?' + new URLSearchParams({api: '1', query});
-}
-
-function updateSearchLink() {
-  const place = landmark.value.trim();
-  $('findHelp').href = searchURL(place ? 'Dépannage automobile ' + place + ' Mali' : 'Dépannage automobile près de moi');
+function positionURL(locationPoint) {
+  const url = new URL('index.html', location.href);
+  url.search = new URLSearchParams({lat: locationPoint[0], lng: locationPoint[1]});
+  url.hash = 'carte-acteurs';
+  return url.href;
 }
 
 function clearPreview() {
   summary.hidden = true;
   requestText.value = '';
-  $('whatsapp').removeAttribute('href');
   requestStatus.textContent = '';
   copyStatus.textContent = '';
 }
@@ -389,7 +381,6 @@ mapPanel.addEventListener('toggle', () => {
 
 form.addEventListener('input', () => {
   clearPreview();
-  updateSearchLink();
 });
 
 form.addEventListener('submit', event => {
@@ -407,13 +398,12 @@ form.addEventListener('submit', event => {
     'Bonjour, j’ai besoin d’un dépannage automobile.',
     service && 'Panne : ' + service,
     place && 'Repère : ' + place,
-    point && 'Position : ' + searchURL(point.join(',')),
+    point && 'Position : ' + positionURL(point),
     vehicle && 'Précision : ' + vehicle,
     'Pouvez-vous intervenir ?'
   ].filter(Boolean).join('\n');
 
   requestText.value = text;
-  $('whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(text);
   copyStatus.textContent = '';
   requestStatus.textContent = '';
   summary.hidden = false;
@@ -436,23 +426,15 @@ $('copyRequest').addEventListener('click', async () => {
   copyStatus.textContent = 'Le message est sélectionné. Choisissez Copier dans le menu de votre appareil.';
 });
 
-const providerDialog = $('publishDialog');
-$('openPublish').addEventListener('click', () => providerDialog.showModal());
-$('publishForm').addEventListener('submit', event => {
-  event.preventDefault();
-  const draftStatus = $('draftStatus');
+$('shareRequest').addEventListener('click', async () => {
+  if (!navigator.share) {
+    $('copyRequest').click();
+    return;
+  }
   try {
-    const key = 'mcs_depannage_drafts_v1';
-    const existing = JSON.parse(localStorage.getItem(key) || '[]');
-    const drafts = Array.isArray(existing) ? existing : [];
-    const draft = Object.fromEntries(new FormData(event.target));
-    draft.id = globalThis.crypto?.randomUUID?.() || String(Date.now());
-    draft.vehicle = 'Tous les véhicules';
-    localStorage.setItem(key, JSON.stringify([draft, ...drafts]));
-    event.target.reset();
-    draftStatus.textContent = 'Brouillon enregistré sur cet appareil.';
+    await navigator.share({title: 'Demande de dépannage', text: requestText.value});
   } catch (error) {
-    draftStatus.textContent = 'Impossible d’enregistrer le brouillon sur cet appareil.';
+    if (error.name !== 'AbortError') $('copyRequest').click();
   }
 });
 </script>

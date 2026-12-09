@@ -1,13 +1,21 @@
-# malicarshop.web
-Plateforme automobile au Mali : véhicules, pièces détachées, garages et services automobiles.
+# MalicarShop
 
-## Profils professionnels
+Plateforme automobile au Mali pour les véhicules, les pièces et les services.
 
-Les acteurs du secteur automobile se connectent par lien e-mail et enregistrent le nom de leur établissement, leur spécialité et leur position. La carte publique affiche les fiches validées. Une modification des informations publiques remet la fiche en attente.
+## Espace professionnel
 
-1. Appliquer la migration dans `supabase/migrations/` au projet Supabase.
-2. Renseigner l’URL du projet et sa clé **publiable** dans `js/professionnels-config.js`. Les clés d’administration restent côté serveur.
-3. Activer l’authentification par e-mail et ajouter l’URL de l’accueil aux redirections autorisées dans Supabase.
-4. Après vérification d’un établissement, passer sa fiche à `approved` dans la table `professional_applications` depuis le tableau de bord Supabase. Les visiteurs ne reçoivent que le nom de l’établissement, la spécialité, la ville et la position.
+La page `espace-professionnel.html` permet aux acteurs de créer un compte, de placer leur établissement sur la carte et de déposer ou retirer leurs offres. Les véhicules, pièces et services utilisent les catégories proposées à leur métier.
 
-Sans connexion Supabase, l’accueil permet de vérifier le placement sur la carte sans envoyer de fiche.
+### Connexion
+
+Le projet Supabase utilise une clé publiable côté navigateur. Dans les paramètres Auth, configurez l’envoi des e-mails et autorisez l’URL publique d’`espace-professionnel.html` ainsi que la même URL avec `?connexion=recuperation`. Ces redirections servent à confirmer l’adresse et à réinitialiser le mot de passe.
+
+### Validation des profils et offres
+
+1. Vérifier l’activité de l’établissement à partir du profil en attente dans `malicarshop_private.professional_applications`, puis le passer à `approved`.
+2. Examiner l’offre dans `public.listings`, puis passer son état à `published`. Les offres générales apparaissent dans `offres-professionnelles.html` et les pièces dans `pieces-detachees.html`.
+3. Renseigner les compatibilités de pièces dans `malicarshop_private.part_listing_fitments` après vérification. Chaque entrée associe une année et une motorisation à une source.
+
+Une offre modifiée retourne en validation. Une offre retirée reste disponible dans le tableau de bord pour une nouvelle soumission. Les images ajoutées sont destinées au catalogue public.
+
+Les migrations du catalogue et de l’espace professionnel complètent les tables `public.listings` et `malicarshop_private.professional_applications` du projet MalicarShop.

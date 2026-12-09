@@ -1234,7 +1234,7 @@ main{padding:0 12px 35px}
       <a href="#carte-acteurs">Carte</a>
       <a href="#conseils">Conseils</a>
     </nav>
-    <a class="site-header__profile" href="#profil" id="profileOpen" aria-haspopup="dialog" aria-label="Espace professionnel" title="Espace professionnel">👤</a>
+    <a class="site-header__profile" href="espace-professionnel.html" id="profileOpen" aria-label="Espace professionnel" title="Espace professionnel">👤</a>
   </div>
 </header>
 
@@ -1479,77 +1479,9 @@ placeholder="Prix maximum (FCFA)" aria-label="Prix maximum en FCFA">
 </div>
 
 
-<div class="modal-backdrop" id="profileModal">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
-    <div class="modal-head">
-      <h2 id="profileTitle">Mon espace MalicarShop</h2>
-      <button class="close" data-close="profileModal" aria-label="Fermer">✕</button>
-    </div>
-
-    <div class="profile-tabs">
-      <button type="button" class="active" id="loginTab">Se connecter</button>
-      <button type="button" id="registerTab">Créer un compte</button>
-    </div>
-
-    <form id="loginForm">
-      <div class="field">
-        <label for="loginPhone">Téléphone ou adresse e-mail</label>
-        <input id="loginPhone" required autocomplete="username" placeholder="Votre téléphone ou e-mail">
-      </div>
-      <div class="field">
-        <label for="loginPassword">Mot de passe</label>
-        <input id="loginPassword" required type="password" autocomplete="current-password" placeholder="Votre mot de passe">
-      </div>
-      <button class="btn dark profile-submit" type="submit">Se connecter</button>
-    </form>
-
-    <form id="registerForm" class="hidden">
-      <div class="field">
-        <label for="profileName">Nom complet</label>
-        <input id="profileName" required autocomplete="name" placeholder="Votre nom et prénom">
-      </div>
-      <div class="field">
-        <label for="profilePhone">Téléphone</label>
-        <input id="profilePhone" required type="tel" autocomplete="tel" placeholder="+223 ...">
-      </div>
-      <div class="field">
-        <label for="profileEmail">Adresse e-mail</label>
-        <input id="profileEmail" type="email" autocomplete="email" placeholder="exemple@email.com">
-      </div>
-      <div class="field">
-        <label for="registerPassword">Créer un mot de passe</label>
-        <input id="registerPassword" required minlength="6" type="password" autocomplete="new-password" placeholder="6 caractères minimum">
-      </div>
-      <button class="btn dark profile-submit" type="submit">Créer mon compte</button>
-    </form>
-    <p class="profile-note">L'espace profil est ajouté à l'interface. La création de comptes et la connexion réelles nécessitent encore l'activation de l'authentification Supabase.</p>
-  </div>
-</div>
-
 <script>
 
-const profileModal=document.getElementById("profileModal");
-document.getElementById("profileOpen").addEventListener("click",()=>{
-  profileModal.classList.add("open");
-});
-function showProfileTab(tab){
-  const login=tab==="login";
-  document.getElementById("loginForm").classList.toggle("hidden",!login);
-  document.getElementById("registerForm").classList.toggle("hidden",login);
-  document.getElementById("loginTab").classList.toggle("active",login);
-  document.getElementById("registerTab").classList.toggle("active",!login);
-}
-document.getElementById("loginTab").addEventListener("click",()=>showProfileTab("login"));
-document.getElementById("registerTab").addEventListener("click",()=>showProfileTab("register"));
-document.getElementById("loginForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  alert("L'authentification sera disponible après la connexion de Supabase.");
-});
-document.getElementById("registerForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  alert("La création de compte sera disponible après la connexion de Supabase.");
-});
-
+if (location.hash === '#profil') location.replace('espace-professionnel.html');
 
 const cars=[];
 

@@ -1241,7 +1241,7 @@ main{padding:0 12px 35px}
       <a href="#carte-acteurs">Carte</a>
       <a href="#conseils">Conseils</a>
     </nav>
-    <a class="site-header__profile" href="#profil" id="profileOpen" aria-haspopup="dialog" data-professional-open aria-label="Espace professionnel" title="Espace professionnel">👤</a>
+    <a class="site-header__profile" href="espace-professionnel.html" id="profileOpen" aria-label="Espace professionnel" title="Espace professionnel">👤</a>
   </div>
 </header>
 
@@ -1361,9 +1361,8 @@ placeholder="Prix maximum (FCFA)" aria-label="Prix maximum en FCFA">
     <span class="map-kicker">L'ÉCOSYSTÈME AUTOMOBILE DU MALI</span>
     <h2>Explorez les acteurs près de chez vous</h2>
     <p>Localisez les garages, vendeurs de pièces, agences et autres professionnels.</p>
-    <button class="btn light professional-access" type="button" aria-haspopup="dialog" data-professional-open>
-      Espace professionnel
-    </button>
+    <a class="btn light professional-access" href="espace-professionnel.html">Espace professionnel</a>
+    <a class="btn light professional-access" href="offres-professionnelles.html">Voir les offres des professionnels</a>
   </div>
 
   <div class="map-panel">
@@ -1386,6 +1385,7 @@ placeholder="Prix maximum (FCFA)" aria-label="Prix maximum en FCFA">
       <button type="button" class="map-filter" data-map-filter="location" aria-pressed="false">Location</button>
       <button type="button" class="map-filter" data-map-filter="transport" aria-pressed="false">Transport</button>
       <button type="button" class="map-filter" data-map-filter="lavage" aria-pressed="false">Lavage</button>
+      <button type="button" class="map-filter" data-map-filter="depannage" aria-pressed="false">Dépannage</button>
     </div>
 
     <div class="map-canvas-wrap">
@@ -1397,7 +1397,7 @@ placeholder="Prix maximum (FCFA)" aria-label="Prix maximum en FCFA">
     </div>
     <p class="map-status" id="mapActorsStatus" role="status">Les établissements apparaîtront ici après validation de leur profil.</p>
     <p class="map-status" id="mapStatus" role="status" hidden></p>
-    <a class="professional-map-fallback" id="mapFallback" href="https://www.openstreetmap.org/#map=5/17.0/-3.5" hidden>Ouvrir la carte du Mali sur OpenStreetMap</a>
+    <a class="professional-map-fallback" id="mapFallback" href="offres-professionnelles.html" hidden>Voir les offres sur MalicarShop</a>
   </div>
 </section>
 
@@ -1493,61 +1493,6 @@ placeholder="Prix maximum (FCFA)" aria-label="Prix maximum en FCFA">
 </div>
 </div>
 
-
-<dialog class="professional-dialog" id="profileModal" aria-labelledby="profileTitle">
-  <div class="modal-head">
-    <h2 id="profileTitle">Espace professionnel</h2>
-    <button type="button" class="close" id="closeProfile" aria-label="Fermer" autofocus>✕</button>
-  </div>
-  <p>Réservé aux acteurs du secteur automobile. La carte affiche les établissements validés.</p>
-  <p class="professional-note" id="professionalPreviewNote" hidden>Le service professionnel reste à connecter. Tu peux essayer le formulaire et le repère sans envoyer de demande.</p>
-  <p class="professional-note" id="professionalStatus" role="status" hidden></p>
-  <form id="professionalAuth" hidden>
-    <div class="field">
-      <label for="professionalEmail">Adresse e-mail professionnelle</label>
-      <input id="professionalEmail" name="email" type="email" autocomplete="email" required>
-    </div>
-    <label class="professional-check">
-      <input type="checkbox" required>
-      <span>J’exerce une activité dans le secteur automobile.</span>
-    </label>
-    <button class="btn dark professional-submit" type="submit">Recevoir un lien de connexion</button>
-  </form>
-  <form id="professionalForm" hidden>
-    <div class="field">
-      <label for="professionalBusinessName">Nom de l’établissement</label>
-      <input id="professionalBusinessName" name="business_name" autocomplete="organization" required minlength="2" maxlength="100">
-    </div>
-    <div class="field">
-      <label for="professionalSpecialty">Spécialité</label>
-      <select id="professionalSpecialty" name="specialty" required>
-        <option value="">Choisir une spécialité</option>
-      </select>
-    </div>
-    <div class="field">
-      <label for="professionalCity">Ville ou commune</label>
-      <input id="professionalCity" name="city" autocomplete="address-level2" required minlength="2" maxlength="80">
-    </div>
-    <div class="field">
-      <strong>Position de l’établissement</strong>
-      <p class="professional-location">Sur place, utilise la géolocalisation. Tu peux aussi déplacer le repère sur la carte.</p>
-      <div class="professional-actions">
-        <button type="button" class="btn light" id="professionalLocate">Utiliser ma position</button>
-        <button type="button" class="btn light" id="professionalMapCenter" disabled>Placer le repère au centre</button>
-      </div>
-      <div class="professional-pin-map" id="professionalPinMap" role="region" aria-label="Carte pour placer le repère de l’établissement" hidden></div>
-      <p class="professional-location" id="professionalLocation" role="status">Aucune position sélectionnée.</p>
-    </div>
-    <label class="professional-check">
-      <input type="checkbox" name="consent" required>
-      <span>J’autorise l’affichage public de la position de mon établissement après validation.</span>
-    </label>
-    <button class="btn dark professional-submit" id="professionalSave" type="submit" disabled>Envoyer mon profil pour validation</button>
-    <div class="professional-actions">
-      <button class="btn light" type="button" id="professionalLogout" hidden>Se déconnecter</button>
-    </div>
-  </form>
-</dialog>
 
 <script>
 
@@ -1828,7 +1773,6 @@ render();
  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
 <script defer src="js/professionnels-config.js"></script>
 <script defer src="js/professionnels-api.js"></script>
-<script defer src="js/profil-professionnel.js"></script>
 <script defer src="js/carte-professionnels.js"></script>
 <script defer src="js/site-header.js"></script>
 </body>

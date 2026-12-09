@@ -1,24 +1,10 @@
+import { categoryLabels, categoriesForVehicle, conditions, availability } from './catalogue-pieces.js';
+
 const catalogUrl = 'https://amwcxhlvkaxkwupozzbe.supabase.co';
 const publishableKey = 'sb_publishable_LezGTgT8-sW1nZwm16mEtQ_n_a2r7g-';
 const pageSize = 24;
 
-const categoryLabels = {
-  moteur: 'Moteur',
-  transmission: 'Transmission',
-  freinage: 'Freinage',
-  suspension: 'Suspension et direction',
-  electricite: 'Électricité et électronique',
-  carrosserie: 'Carrosserie',
-  eclairage: 'Éclairage',
-  pneus: 'Pneus et jantes',
-  climatisation: 'Climatisation',
-  echappement: 'Échappement',
-  accessoires: 'Accessoires',
-  entretien: 'Entretien et consommables'
-};
 const vehicleSearchTerms = { voiture: 'voiture', moto: 'moto', utilitaire: 'utilitaire' };
-const conditions = { neuf: 'Neuf', occasion: 'Occasion', reconditionne: 'Reconditionné' };
-const availability = { en_stock: 'En stock', sur_commande: 'Sur commande', indisponible: 'Indisponible' };
 const priceFormat = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 });
 
 const byId = id => document.getElementById(id);
@@ -120,9 +106,7 @@ function syncCategorySelection() {
 
 function refreshCategories() {
   const previous = fields.category.value;
-  const available = Object.entries(categoryLabels).filter(([key]) =>
-    fields.vehicle.value !== 'moto' || key !== 'climatisation'
-  );
+  const available = categoriesForVehicle(fields.vehicle.value);
   fields.category.replaceChildren(new Option('Toutes', ''));
   strip.replaceChildren();
   for (const [key, label] of [['', 'Toutes'], ...available]) {
