@@ -239,12 +239,6 @@ footer { padding: 20px; border-top: 1px solid var(--line); color: var(--muted); 
           <label>Tarif maximum (FCFA)<input id="budget" min="0" type="number"></label>
           <label>Heure de départ<input id="departTime" type="time"></label>
           <label>Heure de retour<input id="returnTime" type="time"></label>
-          <label>Tarif par
-            <select id="unit">
-              <option value="">Toutes les unités</option>
-              <option>jour</option><option>heure</option><option>semaine</option><option>mois</option>
-            </select>
-          </label>
           <label>Trier par
             <select id="sort">
               <option value="recent">Plus récentes</option>
@@ -263,131 +257,27 @@ footer { padding: 20px; border-top: 1px solid var(--line); color: var(--muted); 
     </form>
   </section>
 
-  <section class="rental-card" id="annonces" aria-labelledby="resultTitle" tabindex="-1">
-    <h2 id="resultTitle">Brouillons de location</h2>
-    <p id="bookingPeriod" hidden></p>
-    <p id="resultText" role="status">Vos brouillons enregistrés sur cet appareil s’affichent ici.</p>
-    <div class="offer-grid" id="grid"></div>
-  </section>
 
-<section id="professionnels-inscrits" class="mcs-service-resultats" data-annonces-service="location" data-vide="Aucun loueur validé disponible pour le moment." aria-labelledby="professionnels-inscrits-titre" hidden>
+<section id="professionnels-inscrits" class="mcs-service-resultats rental-card" tabindex="-1" data-annonces-service="location" data-vide="Aucun loueur validé disponible pour le moment." aria-labelledby="professionnels-inscrits-titre" hidden>
   <h2 id="professionnels-inscrits-titre">Loueurs inscrits</h2>
+  <p id="bookingPeriod" hidden></p>
   <p class="mcs-service-resultats__etat" role="status"></p>
   <div class="mcs-service-annonces"></div>
   <button class="mcs-service-appel" type="button" hidden>Voir plus d’annonces</button>
 </section>
 
-  <section class="rental-card" aria-label="Dépôt d’une annonce">
-    <button class="btn gold" id="openPublish" type="button" aria-controls="publishPanel" aria-expanded="false">Déposer une annonce</button>
-    <div id="publishPanel" hidden>
-      <p class="notice">Le brouillon est enregistré sur cet appareil.</p>
-      <form id="publishForm"><div class="fields"><label>Catégorie<select name="category" required=""><option>Utilitaires</option><option>Voitures</option><option>Motos</option></select></label><label>Marque / modèle<input maxlength="100" name="title" placeholder="Toyota Land Cruiser…" required=""/></label><label>Mode de location<select name="mode"><option value="avec">Avec chauffeur / opérateur</option><option value="sans">Sans chauffeur / opérateur</option></select></label><label>Tarif (FCFA)<input max="1000000000" min="1" name="price" required="" type="number"/></label><label>Tarif par<select name="unit"><option>jour</option><option>heure</option><option>semaine</option><option>mois</option></select></label><label>Localisation<input maxlength="80" name="city" required=""/></label><label>Nom du loueur / agence<input maxlength="80" name="owner" required=""/></label><label>Téléphone / WhatsApp<input name="phone" pattern="[+0-9 ()-]{8,22}" placeholder="+223 …" required="" type="tel"/></label><label class="wide">Conditions et description<textarea maxlength="1000" name="description" placeholder="Disponibilité, caution, kilométrage, conditions…" required=""></textarea></label><label class="wide">Photo (facultative)<input accept="image/jpeg,image/png,image/webp" name="photo" type="file"/></label></div><div class="actions"><button class="btn gold" type="submit">Enregistrer le brouillon</button></div><p class="draft-status" id="draftStatus" role="status"></p></form>
-    </div>
-  </section>
 </main>
-<footer class="mcs-footer">
-  <nav class="mcs-footer__nav" aria-label="Accès à l’espace professionnel">
-    <a href="espace-professionnel.html?connexion=inscription">Créer mon compte professionnel</a>
-    <a href="espace-professionnel.html?vue=profil">Gérer mon profil</a>
-    <a href="espace-professionnel.html?vue=publier">Publier une annonce</a>
-    <a href="espace-professionnel.html?vue=annonces&amp;etat=publiees">Gérer mes annonces publiées</a>
-    <a href="espace-professionnel.html?vue=carte">Me placer sur la carte</a>
-  </nav>
-</footer>
 
 <script>
 'use strict';
 
 const $ = id => document.getElementById(id);
 const searchForm = $('searchForm');
-const category = $('rentalCategory');
-const mode = $('rentalMode');
 const depart = $('departDate');
 const retour = $('returnDate');
-const results = $('annonces');
+const results = $('professionnels-inscrits');
 const period = $('bookingPeriod');
 const bookingStatus = $('bookingStatus');
-const grid = $('grid');
-const key = 'mcs_location_drafts_v1';
-let offers = [];
-
-try {
-  const drafts = JSON.parse(localStorage.getItem(key) || '[]');
-  if (Array.isArray(drafts)) offers = drafts.filter(draft => draft && typeof draft.title === 'string');
-} catch (error) {
-  // The search still works when local storage is unavailable.
-}
-
-function save(drafts) {
-  try {
-    localStorage.setItem(key, JSON.stringify(drafts));
-    offers = drafts;
-    return true;
-  } catch (error) {
-    return false;
-  }
-}
-
-const norm = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-const group = value => ['Camions', 'Minibus', 'Engins de chantier', 'Utilitaires'].includes(value) ? 'Utilitaires' : value;
-const amount = value => Number(value).toLocaleString('fr-FR') + ' FCFA';
-
-function el(tag, text, className) {
-  const node = document.createElement(tag);
-  if (text !== undefined) node.textContent = text;
-  if (className) node.className = className;
-  return node;
-}
-
-function render() {
-  const city = norm($('city').value);
-  const budget = $('budget').value;
-  const unit = $('unit').value;
-  const list = offers.filter(offer =>
-    (!mode.value || offer.mode === mode.value)
-    && (!category.value || group(offer.category) === category.value)
-    && (!city || norm(offer.city + ' ' + offer.owner).includes(city))
-    && (!unit || offer.unit === unit)
-    && (budget === '' || offer.price <= Number(budget))
-  );
-  const sort = $('sort').value;
-  list.sort((a, b) => sort === 'asc' ? a.price - b.price : sort === 'desc' ? b.price - a.price : b.created - a.created);
-  $('resultText').textContent = list.length
-    ? `${list.length} brouillon${list.length === 1 ? '' : 's'} sur cet appareil.`
-    : 'Aucun brouillon correspondant sur cet appareil.';
-  grid.replaceChildren();
-
-  for (const offer of list) {
-    const card = el('article', undefined, 'offer');
-    if (typeof offer.photo === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(offer.photo)) {
-      const image = el('img');
-      image.src = offer.photo;
-      image.alt = offer.title;
-      card.append(image);
-    }
-    card.append(
-      el('span', offer.category, 'tag'),
-      el('h3', offer.title),
-      el('strong', amount(offer.price) + ' / ' + offer.unit),
-      el('p', offer.city + ' · ' + offer.owner),
-      el('p', offer.description),
-      el('p', 'Contact : ' + offer.phone)
-    );
-
-    const actions = el('div', undefined, 'actions');
-    const remove = el('button', 'Supprimer', 'btn secondary');
-    remove.type = 'button';
-    remove.addEventListener('click', () => {
-      if (!confirm('Supprimer ce brouillon ?')) return;
-      if (save(offers.filter(draft => draft.id !== offer.id))) render();
-      else alert('Impossible de modifier le stockage local.');
-    });
-    actions.append(remove);
-    card.append(actions);
-    grid.append(card);
-  }
-}
-
 const localISO = date => [
   date.getFullYear(),
   String(date.getMonth() + 1).padStart(2, '0'),
@@ -429,7 +319,10 @@ searchForm.addEventListener('submit', event => {
   period.textContent = 'Du ' + dateLabel(depart.value) + ' au ' + dateLabel(retour.value) + '. Disponibilité à confirmer auprès du loueur.';
   period.hidden = false;
   bookingStatus.textContent = '';
-  render();
+  results.dispatchEvent(new CustomEvent('location:recherche', { detail: {
+    city: $('city').value.trim(), vehicle: $('rentalCategory').value, chauffeur: $('rentalMode').value,
+    budget: $('budget').value, sort: $('sort').value
+  }}));
   results.focus({preventScroll: true});
   results.scrollIntoView({block: 'start'});
 });
@@ -439,67 +332,9 @@ searchForm.addEventListener('reset', () => setTimeout(() => {
   period.hidden = true;
   depart.dispatchEvent(new Event('change'));
   retour.dispatchEvent(new Event('change'));
-  render();
+  results.dispatchEvent(new CustomEvent('location:recherche'));
 }, 0));
 
-const publishButton = $('openPublish');
-const publishPanel = $('publishPanel');
-const publishForm = $('publishForm');
-let prepareRentalDraft = true;
-
-publishButton.addEventListener('click', () => {
-  const opening = publishPanel.hidden;
-  publishPanel.hidden = !opening;
-  publishButton.setAttribute('aria-expanded', String(opening));
-  if (!opening) return;
-
-  if (prepareRentalDraft) {
-    if (category.value) publishForm.elements.category.value = category.value;
-    if (mode.value) publishForm.elements.mode.value = mode.value;
-    prepareRentalDraft = false;
-  }
-  publishPanel.scrollIntoView({block: 'start'});
-});
-
-function readPhoto(file){return new Promise((resolve,reject)=>{if(!file||!file.size)return resolve('');if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>8000000)return reject(new Error('Choisissez une photo JPG, PNG ou WebP de moins de 8 Mo.'));const r=new FileReader();r.onerror=()=>reject(new Error('Impossible de lire la photo.'));r.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('Photo illisible.'));img.onload=()=>{const ratio=Math.min(1,900/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*ratio));canvas.height=Math.max(1,Math.round(img.height*ratio));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',.78))};img.src=r.result};r.readAsDataURL(file)})}
-
-publishForm.addEventListener('submit', async event => {
-  event.preventDefault();
-  const button = publishForm.querySelector('button[type="submit"]');
-  const status = $('draftStatus');
-  const data = new FormData(publishForm);
-  button.disabled = true;
-
-  try {
-    const phone = String(data.get('phone')).trim();
-    if (phone.replace(/\D/g, '').length < 8) throw new Error('Indiquez un numéro de téléphone valide.');
-    const photo = await readPhoto(data.get('photo'));
-    const offer = {
-      ...Object.fromEntries(data),
-      photo,
-      price: Number(data.get('price')),
-      id: globalThis.crypto?.randomUUID?.() || String(Date.now()) + Math.random(),
-      created: Date.now()
-    };
-    if (!save([offer, ...offers])) throw new Error('Le stockage local est indisponible ou plein.');
-
-    status.textContent = 'Brouillon enregistré sur cet appareil.';
-    publishForm.reset();
-    prepareRentalDraft = true;
-    category.value = offer.category;
-    mode.value = offer.mode;
-    $('city').value = '';
-    $('budget').value = '';
-    $('unit').value = '';
-    render();
-  } catch (error) {
-    status.textContent = error.message;
-  } finally {
-    button.disabled = false;
-  }
-});
-
-render();
 </script><dialog aria-labelledby="calTitle" id="rentalCalendar"><div class="cal-top"><h2 id="calTitle">Date de départ</h2><button aria-label="Fermer le calendrier" id="calClose" type="button">×</button></div><div class="cal-nav"><button aria-label="Mois précédent" id="calPrev" type="button">‹</button><strong aria-live="polite" id="calMonth"></strong><button aria-label="Mois suivant" id="calNext" type="button">›</button></div><div aria-hidden="true" class="cal-week"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div><div class="cal-grid" id="calDays"></div><p class="cal-help" id="calHelp"></p></dialog><script>
 (()=>{
 const get=id=>document.getElementById(id), dialog=get('rentalCalendar');

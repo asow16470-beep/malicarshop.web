@@ -53,6 +53,10 @@
       </div>
       <button type="button" class="pro-button" id="sign-out">Se déconnecter</button>
     </div>
+    <div class="pro-actions pro-dashboard-actions">
+      <button class="pro-button pro-primary" type="button" id="add-offer" aria-controls="offer-editor">Publier une annonce</button>
+      <button class="pro-button" type="button" id="locate-profile" aria-controls="profile">Me placer sur la carte</button>
+    </div>
     <section id="profile" class="pro-panel" aria-labelledby="profile-title">
       <h2 id="profile-title">Mon établissement</h2>
       <p id="profile-state" class="pro-message" role="status">Chargement du profil…</p>
@@ -99,7 +103,6 @@
           <h2 id="offers-title" tabindex="-1">Mes annonces</h2>
           <p id="offers-help" class="pro-muted">Vos annonces deviennent visibles après validation.</p>
         </div>
-        <button class="pro-button pro-primary" type="button" id="add-offer">Publier une annonce</button>
       </div>
       <label class="pro-field pro-offer-filter">État des annonces
         <select id="offers-filter">
@@ -112,6 +115,11 @@
       </label>
       <p id="offers-status" class="pro-message" role="status" hidden></p>
       <div id="offer-list" class="pro-grid"></div>
+      <div id="local-draft-tools" class="pro-actions" hidden>
+        <p class="pro-muted">Brouillons enregistrés sur cet appareil</p>
+        <button class="pro-button" type="button" id="download-parts-drafts" hidden>Exporter les brouillons de pièces</button>
+        <button class="pro-button" type="button" id="download-rental-drafts" hidden>Exporter les brouillons de location</button>
+      </div>
       <div id="offer-pages" class="pro-actions" hidden>
         <button type="button" class="pro-button" id="offers-back">Annonces précédentes</button>
         <button type="button" class="pro-button" id="offers-next">Annonces suivantes</button>
@@ -151,15 +159,6 @@
     </section>
   </div>
 </main>
-<footer class="mcs-footer">
-  <nav class="mcs-footer__nav" aria-label="Accès à l’espace professionnel">
-    <a href="espace-professionnel.html?connexion=inscription">Créer mon compte professionnel</a>
-    <a href="espace-professionnel.html?vue=profil">Gérer mon profil</a>
-    <a href="espace-professionnel.html?vue=publier">Publier une annonce</a>
-    <a href="espace-professionnel.html?vue=annonces&amp;etat=publiees">Gérer mes annonces publiées</a>
-    <a href="espace-professionnel.html?vue=carte">Me placer sur la carte</a>
-  </nav>
-</footer>
 <script src="js/professionnels-config.js"></script>
 <script src="js/professionnels-api.js"></script>
 <script type="module" src="js/espace-professionnel.js"></script>

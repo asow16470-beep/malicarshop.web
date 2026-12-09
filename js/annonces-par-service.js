@@ -66,6 +66,30 @@ function matchesVehicle(offer) {
     && (!city || String(offer.city || '').toLowerCase() === city);
 }
 
+function rentalOffers(rows, filters) {
+  const normalize = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const types = {
+    Voitures: /\b(voiture|voitures|berline|berlines|suv|4x4)\b/,
+    Utilitaires: /\b(utilitaire|utilitaires|camion|camions|fourgon|fourgons|minibus|pick-up)\b/,
+    Motos: /\b(moto|motos|scooter|scooters)\b/
+  };
+  const type = types[filters.vehicle];
+  const city = normalize(filters.city);
+  const available = rows.filter(offer => {
+    const vehicle = normalize([offer.title, offer.brand, offer.model, offer.description].join(' '));
+    const where = normalize([offer.city, offer.seller_name].join(' '));
+    return (!city || where.includes(city))
+      && (filters.budget === '' || (Number(offer.price) > 0 && Number(offer.price) <= Number(filters.budget)))
+      && (!type || type.test(vehicle))
+      && (!filters.chauffeur || vehicle.includes(filters.chauffeur + ' chauffeur'));
+  });
+  if (filters.sort === 'asc' || filters.sort === 'desc') {
+    const direction = filters.sort === 'asc' ? 1 : -1;
+    available.sort((a, b) => direction * (Number(a.price) - Number(b.price)));
+  }
+  return available;
+}
+
 function mount(section) {
   const status = section.querySelector('[role="status"]');
   const cards = section.querySelector('.mcs-service-annonces');
@@ -78,11 +102,13 @@ function mount(section) {
   let offset = 0;
   let hasMore = false;
   let active = null;
+  let rentalSearch = null;
 
   function show() {
-    const visible = isVehicleList ? data.filter(matchesVehicle) : data;
+    let visible = isVehicleList ? data.filter(matchesVehicle) : data;
+    if (rentalSearch) visible = rentalOffers(visible, rentalSearch);
     cards.replaceChildren(...visible.map(offerCard));
-    status.textContent = visible.length ? '' : section.dataset.vide;
+    status.textContent = visible.length ? '' : rentalSearch ? 'Aucune annonce de location ne correspond à ces critères.' : section.dataset.vide;
     status.hidden = Boolean(visible.length);
     section.hidden = !forced && !visible.length && !(hasMore && data.length);
     more.hidden = !hasMore;
@@ -127,6 +153,17 @@ function mount(section) {
   }
 
   more.addEventListener('click', load);
+  if (specialty === 'location') {
+    section.addEventListener('location:recherche', event => {
+      rentalSearch = event.detail || null;
+      forced = location.hash === '#' + section.id || Boolean(rentalSearch);
+      if (active && !offset) {
+        section.hidden = !forced;
+      } else {
+        show();
+      }
+    });
+  }
   if (isVehicleList) {
     document.querySelector('#searchBtn')?.addEventListener('click', show);
     document.getElementById('categoryTabs')?.addEventListener('click', show);
