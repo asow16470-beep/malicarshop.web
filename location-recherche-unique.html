@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#071827" name="theme-color"/><meta content="MalicarShop : location de voitures, motos, utilitaires, camions, minibus et engins de chantier au Mali." name="description"/><title>Location de véhicules | MalicarShop</title><style>
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta name="theme-color" content="#091a2a"><meta content="MalicarShop : location de voitures, motos, utilitaires, camions, minibus et engins de chantier au Mali." name="description"/><title>Location de véhicules | MalicarShop</title><style>
 :root {
   color-scheme: light;
   --navy: #071827;
@@ -191,7 +191,8 @@ footer { padding: 20px; border-top: 1px solid var(--line); color: var(--muted); 
 }
 </style>
 <link rel="stylesheet" href="css/site-header.css">
-</head><body><header class="site-header">
+  <link rel="stylesheet" href="css/identite-malicarshop.css">
+</head><body class="mcs-page mcs-page--service mcs-page--rental"><header class="site-header">
   <div class="site-header__inner">
     <a class="site-header__brand" href="index.html#accueil" aria-label="MalicarShop, accueil">
       <img src="logo-malicarshop.webp" alt="MalicarShop">
@@ -203,7 +204,7 @@ footer { padding: 20px; border-top: 1px solid var(--line); color: var(--muted); 
       <a href="index.html#carte-acteurs">Carte</a>
       <a href="index.html#conseils">Conseils</a>
     </nav>
-    <a class="site-header__profile" href="index.html#profil" aria-label="Espace professionnel" title="Espace professionnel">👤</a>
+    <a class="site-header__profile" href="index.html#profil" aria-label="Espace professionnel" title="Espace professionnel"><span class="site-header__profile-icon" aria-hidden="true"></span><span class="site-header__profile-label">Espace pro</span></a>
   </div>
 </header>
 <section class="hero"><div class="hero-inner"><div class="hero-content"><h1>Location de <span>véhicules</span></h1><div class="hero-message"><strong>Le bon véhicule, <span>au bon moment.</span></strong><p>Louez une voiture, un utilitaire ou une moto partout au Mali.</p></div></div></div></section>
@@ -277,7 +278,19 @@ footer { padding: 20px; border-top: 1px solid var(--line); color: var(--muted); 
     </div>
   </section>
 </main>
-<footer>MalicarShop · Le marché automobile du Mali</footer>
+<footer class="mcs-footer">
+  <div class="mcs-footer__inner">
+    <div class="mcs-footer__brand">
+      <a href="index.html#accueil" aria-label="MalicarShop, accueil"><img src="logo-malicarshop.webp" alt="MalicarShop" width="128" height="43" loading="lazy"></a>
+      <span>Le marché automobile du Mali</span>
+    </div>
+    <nav class="mcs-footer__nav" aria-label="Liens de pied de page">
+      <a href="index.html#services">Services</a>
+      <a href="offres-professionnelles.html">Offres</a>
+      <a href="espace-professionnel.html">Espace professionnel</a>
+    </nav>
+  </div>
+</footer>
 
 <script>
 'use strict';

@@ -1,0 +1,393 @@
+@font-face {
+  font-family: Manrope;
+  src: url("../fonts/manrope-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --mcs-font: Manrope, system-ui, sans-serif;
+  --mcs-ink: #11263a;
+  --mcs-navy: #0b2338;
+  --mcs-gold: #fac45c;
+  --mcs-gold-dark: #c68d20;
+  --mcs-muted: #4c6174;
+  --mcs-line: #d9e4ec;
+  --mcs-surface: #f4f7fa;
+  --mcs-radius: 16px;
+  --mcs-width: 1248px;
+  --mcs-gutter: clamp(14px, 4vw, 32px);
+}
+
+.mcs-page {
+  font-family: var(--mcs-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.mcs-page :is(input, select, textarea, button) {
+  font-family: inherit;
+}
+
+.mcs-page :is(h1, h2, h3) {
+  font-family: var(--mcs-font);
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.mcs-page :is(.hero, .pro-hero) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 1px solid #324658;
+  background-color: #0b1e30;
+}
+
+.mcs-page :is(.hero, .pro-hero)::before {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  left: max(var(--mcs-gutter), calc((100% - var(--mcs-width)) / 2 + var(--mcs-gutter)));
+  width: clamp(55px, 9vw, 132px);
+  height: 4px;
+  pointer-events: none;
+  background: linear-gradient(105deg, var(--mcs-gold) 0 75%, #e8a733 75% 96%, transparent 96%);
+  content: "";
+}
+
+.mcs-page :is(.hero, .pro-hero) h1 {
+  color: #fff;
+  line-height: 1.13;
+  letter-spacing: -.035em;
+}
+
+.mcs-page :is(.hero, .pro-hero) h1 span,
+.mcs-page .hero-message strong span {
+  color: #ffd16d;
+}
+
+.mcs-page .hero-message {
+  border-color: var(--mcs-gold);
+}
+
+.mcs-page--service .hero {
+  min-height: clamp(226px, 22vw, 287px);
+}
+
+.mcs-page--service .hero-inner {
+  max-width: var(--mcs-width);
+  min-height: inherit;
+  padding-inline: var(--mcs-gutter);
+}
+
+.mcs-page--service .hero h1 {
+  margin-bottom: .42em;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+}
+
+.mcs-page--service .hero-content {
+  max-width: 550px;
+}
+
+.mcs-page--service .hero p {
+  color: #e3eaf1;
+}
+
+.mcs-page--roadside .hero::after {
+  background-position: right 12%;
+}
+
+.mcs-page--pro .pro-hero {
+  min-height: clamp(181px, 19vw, 242px);
+  display: grid;
+  align-items: center;
+  color: #fff;
+  background: #0b1e30;
+}
+
+.mcs-page--pro .pro-hero::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 38%;
+  background: linear-gradient(90deg, #0b1e30, #0b1e30a8 25%, transparent 64%),
+    var(--mcs-banner, url("../mascotte-garage.png")) right 16% / cover no-repeat;
+  content: "";
+}
+
+.mcs-page--offres {
+  --mcs-banner: url("../hero-malicarshop-accueil-final.png");
+}
+
+.mcs-page--offres .pro-hero::after {
+  background-position: right 51%;
+}
+
+.mcs-page--pro .pro-hero .pro-width {
+  width: min(calc(100% - var(--mcs-gutter) * 2), calc(var(--mcs-width) - var(--mcs-gutter) * 2));
+}
+
+.mcs-page--pro .pro-hero h1 {
+  max-width: 14em;
+  margin-bottom: 8px;
+  font-size: clamp(2rem, 4vw, 3.15rem);
+}
+
+.mcs-page--pro .pro-hero p {
+  max-width: 57%;
+  color: #e3eaf1;
+}
+
+.mcs-page--home .hero h1 {
+  font-weight: 800;
+  letter-spacing: -.05em;
+}
+
+.mcs-page--home .hero-content > :is(.kicker, .eyebrow) {
+  color: #ffd16d;
+}
+
+/* Surfaces partagées par la recherche, les résultats et les formulaires. */
+.mcs-page :is(.insurance-card, .roadside-card, .rental-card, .parts-panel, .pro-panel, .search-panel, .map-panel, .garage-search) {
+  border: 1px solid var(--mcs-line);
+  border-radius: var(--mcs-radius);
+  box-shadow: 0 9px 26px #0c264b0a, 0 2px 4px #0c264b04;
+}
+
+.mcs-page :is(.insurance-card, .roadside-card, .rental-card, .parts-panel, .pro-panel) {
+  background: linear-gradient(180deg, #fff, #fbfcfd);
+}
+
+.mcs-page :is(.parts-card, .pro-card, .offer, .guide, .car-card) {
+  border-color: var(--mcs-line);
+  border-radius: 13px;
+  box-shadow: 0 6px 18px #0c264b0a;
+}
+
+.mcs-page :is(main.container, main.parts, main.pro-main) {
+  padding-top: clamp(17px, 2.8vw, 32px);
+}
+
+.mcs-page :is(.section-head, .map-heading, .parts-categories, .categories, .professionnels, .pro-panel, .parts-panel, .rental-card, .insurance-card, .roadside-card) h2,
+.mcs-page--pro #results-title {
+  color: var(--mcs-ink);
+  line-height: 1.25;
+  letter-spacing: -.024em;
+}
+
+.mcs-page :is(.parts-panel, .rental-card, .insurance-card, .roadside-card, .pro-panel) h2 {
+  font-size: clamp(1.14rem, 1.95vw, 1.52rem);
+}
+
+.mcs-page :is(.parts-panel, .rental-card, .insurance-card, .roadside-card, .pro-panel, .parts-categories) h2::after,
+.mcs-page--home #services .section-head h2::after,
+.mcs-page--pro #results-title::after {
+  display: block;
+  width: 30px;
+  height: 3px;
+  margin-top: 7px;
+  border-radius: 1px;
+  background: linear-gradient(105deg, var(--mcs-gold-dark) 0 89%, transparent 89%);
+  content: "";
+}
+
+.mcs-page :is(.parts-field, .pro-field, .fields, .search-fields, .rental-grid, .insurance-grid, .road-fields) :is(input, select, textarea):not(:disabled, [type="checkbox"], [type="radio"], [type="file"]) {
+  border-color: #a9bece;
+  border-radius: 8px;
+  color: var(--mcs-ink);
+  background-color: #fff;
+}
+
+.mcs-page :is(input, select, textarea):focus-visible,
+.mcs-page :is(button, a):focus-visible {
+  outline: 2px solid #97600d;
+  outline-offset: 3px;
+}
+
+.mcs-page .site-header a:focus-visible,
+.mcs-page .mcs-footer a:focus-visible {
+  outline: 2px solid #ffd577;
+  outline-offset: -2px;
+}
+
+.mcs-page :is(.btn.gold, .parts-primary, .pro-primary) {
+  border: 1px solid #d5a141;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ffcf73, #f2b94f);
+  color: #102234;
+  font-weight: 800;
+}
+
+.mcs-page :is(.btn.gold, .parts-primary, .pro-primary):hover:not(:disabled) {
+  background: #ffcf73;
+  border-color: #ba8528;
+}
+
+.mcs-page :is(.parts-button, .pro-button, .btn.secondary, .btn.light):not(.parts-primary, .pro-primary) {
+  border-radius: 8px;
+  font-weight: 750;
+}
+
+.mcs-page :is(.parts-switch, .pro-tabs) {
+  border-color: var(--mcs-line);
+  background: var(--mcs-surface);
+}
+
+.mcs-page :is(.parts-switch, .pro-tabs, .parts-strip) button[aria-pressed="true"] {
+  border-color: var(--mcs-navy);
+  background: var(--mcs-navy);
+  color: #fff;
+}
+
+.mcs-page--pro .pro-auth {
+  max-width: 480px;
+  margin-top: -8px;
+}
+
+.mcs-page--pro .pro-auth .pro-primary {
+  margin-top: 3px;
+}
+
+.mcs-page--home #services .section-head h2::after {
+  background: linear-gradient(105deg, var(--mcs-gold) 0 89%, transparent 89%);
+}
+
+.mcs-page--home .service {
+  border-color: var(--mcs-line);
+  border-radius: var(--mcs-radius);
+  transition: box-shadow .18s ease, transform .18s ease;
+}
+
+.mcs-page--home .service::after {
+  background-color: transparent;
+}
+
+@media (min-width: 900px) {
+  .mcs-page--home #services .services-marquee {
+    overflow: visible;
+    padding: 4px 0 2px;
+    background: none;
+  }
+
+  .mcs-page--home #services .services-track {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: auto;
+    gap: 13px;
+  }
+
+  .mcs-page--home #services .service {
+    min-height: 0;
+    height: auto;
+  }
+}
+
+@media (hover: hover) {
+  .mcs-page--home a.service:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 27px #0c264b17;
+  }
+}
+
+.mcs-page .mcs-footer {
+  box-sizing: border-box;
+  margin: clamp(20px, 4vw, 42px) 0 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid #284255;
+  background: #0a1c2d;
+  color: #d9e5ee;
+  text-align: left;
+}
+
+.mcs-footer__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 28px;
+  align-items: center;
+  max-width: var(--mcs-width);
+  margin-inline: auto;
+  padding: 21px var(--mcs-gutter);
+}
+
+.mcs-footer__brand {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.mcs-footer__brand a { justify-self: start; }
+.mcs-footer__brand img { display: block; width: 128px; height: auto; }
+.mcs-footer__brand span { font-size: .83rem; }
+.mcs-footer__nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.mcs-footer__nav a {
+  min-height: 41px;
+  display: inline-flex;
+  align-items: center;
+  color: #e4edf5;
+  text-decoration: none;
+  font-size: .83rem;
+  font-weight: 750;
+}
+.mcs-footer__nav a:hover { color: #ffd577; }
+.mcs-footer__notice {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 13px;
+  border-top: 1px solid #354b60;
+  color: #cedce7;
+  font-size: .8rem;
+}
+
+@media (max-width: 700px) {
+  .mcs-page--service .hero {
+    min-height: 207px;
+  }
+
+  .mcs-page--service .hero h1 {
+    font-size: clamp(1.5rem, 5.8vw, 2.4rem);
+  }
+
+  .mcs-page--service .hero-inner {
+    padding-inline: var(--mcs-gutter);
+  }
+
+  .mcs-page--service .hero p {
+    font-size: clamp(.7rem, 2.9vw, .82rem);
+  }
+
+  .mcs-page--pro .pro-hero {
+    min-height: 174px;
+  }
+
+  .mcs-page--pro .pro-hero h1 {
+    max-width: 60%;
+    font-size: clamp(1.38rem, 5.9vw, 2.3rem);
+  }
+
+  .mcs-page--pro .pro-hero p {
+    max-width: 60%;
+    font-size: .86rem;
+  }
+
+  .mcs-page--pro .pro-hero::after {
+    inset-inline-start: 42%;
+  }
+
+  .mcs-footer__inner {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding-block: 17px;
+  }
+}
+
+@media (max-width: 360px) {
+  .mcs-page--service .hero h1 { font-size: 1.32rem; }
+  .mcs-page--pro .pro-hero h1 { font-size: 1.28rem; }
+  .mcs-footer__nav { gap: 2px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mcs-page--home .service { transition: none; }
+  .mcs-page--home a.service:hover { transform: none; }
+}

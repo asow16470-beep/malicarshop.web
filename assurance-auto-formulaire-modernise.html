@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#071827" name="theme-color"/><meta content="Préparez votre demande de devis d’assurance automobile au Mali avec MalicarShop." name="description"/><title>Assurance auto | MalicarShop</title><style>
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta name="theme-color" content="#091a2a"><meta content="Préparez votre demande de devis d’assurance automobile au Mali avec MalicarShop." name="description"/><title>Assurance auto | MalicarShop</title><style>
 :root {
   color-scheme: light;
   --navy: #071827;
@@ -279,7 +279,8 @@ footer p { margin: 5px 0 0; font-size: 11px; }
 }
 </style>
 <link rel="stylesheet" href="css/site-header.css">
-</head><body><header class="site-header">
+  <link rel="stylesheet" href="css/identite-malicarshop.css">
+</head><body class="mcs-page mcs-page--service mcs-page--insurance"><header class="site-header">
   <div class="site-header__inner">
     <a class="site-header__brand" href="index.html#accueil" aria-label="MalicarShop, accueil">
       <img src="logo-malicarshop.webp" alt="MalicarShop">
@@ -291,7 +292,7 @@ footer p { margin: 5px 0 0; font-size: 11px; }
       <a href="index.html#carte-acteurs">Carte</a>
       <a href="index.html#conseils">Conseils</a>
     </nav>
-    <a class="site-header__profile" href="index.html#profil" aria-label="Espace professionnel" title="Espace professionnel">👤</a>
+    <a class="site-header__profile" href="index.html#profil" aria-label="Espace professionnel" title="Espace professionnel"><span class="site-header__profile-icon" aria-hidden="true"></span><span class="site-header__profile-label">Espace pro</span></a>
   </div>
 </header>
 <section class="hero">
@@ -419,7 +420,19 @@ footer p { margin: 5px 0 0; font-size: 11px; }
     <button class="btn gold" id="partnerOpen" type="button" aria-haspopup="dialog">Devenir partenaire</button>
   </section>
 </main>
-<footer><strong>Malicar<span>Shop</span></strong><p>Le marché automobile du Mali</p></footer>
+<footer class="mcs-footer">
+  <div class="mcs-footer__inner">
+    <div class="mcs-footer__brand">
+      <a href="index.html#accueil" aria-label="MalicarShop, accueil"><img src="logo-malicarshop.webp" alt="MalicarShop" width="128" height="43" loading="lazy"></a>
+      <span>Le marché automobile du Mali</span>
+    </div>
+    <nav class="mcs-footer__nav" aria-label="Liens de pied de page">
+      <a href="index.html#services">Services</a>
+      <a href="offres-professionnelles.html">Offres</a>
+      <a href="espace-professionnel.html">Espace professionnel</a>
+    </nav>
+  </div>
+</footer>
 
 <dialog id="partnerDialog" aria-labelledby="partnerFormTitle">
   <form id="partnerForm">
