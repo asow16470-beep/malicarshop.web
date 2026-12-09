@@ -32,6 +32,14 @@
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(map);
   const markers = L.layerGroup().addTo(map);
+  const sharedPosition = new URL(location.href).searchParams;
+  const latitude = sharedPosition.get('lat');
+  const longitude = sharedPosition.get('lng');
+  if (latitude && longitude && Math.abs(Number(latitude)) <= 90 && Math.abs(Number(longitude)) <= 180) {
+    const point = [Number(latitude), Number(longitude)];
+    L.marker(point, {title: 'Position partagée', alt: 'Position partagée'}).addTo(map).bindPopup('Position partagée').openPopup();
+    map.setView(point, 16);
+  }
 
   function applyFilter() {
     if (!everyoneLoaded) return;
@@ -50,7 +58,11 @@
     title.textContent = actor.business_name;
     const details = document.createElement('p');
     details.textContent = specialties[actor.specialty] + ' · ' + actor.city;
-    popup.append(title, details);
+    const offers = document.createElement('a');
+    offers.href = actor.specialty === 'pieces' ? 'pieces-detachees.html'
+      : 'offres-professionnelles.html?' + new URLSearchParams({ specialite: actor.specialty, q: actor.business_name });
+    offers.textContent = 'Voir les offres';
+    popup.append(title, details, offers);
     return {
       type: actor.specialty,
       marker: L.marker([actor.latitude, actor.longitude], {title: actor.business_name, alt: actor.business_name}).bindPopup(popup)

@@ -10,7 +10,8 @@
     assurance: 'Assurance automobile',
     location: 'Location de véhicules',
     transport: 'Transport automobile',
-    lavage: 'Lavage automobile'
+    lavage: 'Lavage automobile',
+    depannage: 'Dépannage et remorquage'
   };
   let connection;
 

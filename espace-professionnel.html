@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071827">
+  <title>Espace professionnel · MalicarShop</title>
+  <link rel="stylesheet" href="css/site-header.css">
+  <link rel="stylesheet" href="css/espace-professionnel.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__brand" href="index.html" aria-label="MalicarShop, accueil"><img src="logo-malicarshop.webp" alt="MalicarShop"></a>
+    <nav class="site-header__nav" aria-label="Navigation principale">
+      <a href="index.html#services">Services</a>
+      <a href="offres-professionnelles.html">Offres</a>
+    </nav>
+    <a class="site-header__profile" href="espace-professionnel.html" aria-label="Espace professionnel" aria-current="page">👤</a>
+  </div>
+</header>
+<section class="pro-hero">
+  <div class="pro-width">
+    <h1>Espace professionnel</h1>
+    <p>Gérez votre établissement, vos produits et vos services sur MalicarShop.</p>
+  </div>
+</section>
+<main class="pro-width pro-main">
+  <p class="pro-message" id="connection-status" role="status">Connexion à MalicarShop…</p>
+  <section class="pro-panel pro-auth" id="login" aria-labelledby="auth-title" hidden>
+    <h2 id="auth-title">Se connecter</h2>
+    <form id="auth-form">
+      <label class="pro-field">Adresse e-mail<input name="email" type="email" autocomplete="email" required></label>
+      <label class="pro-field" id="password-field">Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>
+      <button type="submit" class="pro-button pro-primary" id="auth-submit">Se connecter</button>
+    </form>
+    <div class="pro-actions">
+      <button class="pro-link" type="button" data-auth="signup">Créer un compte</button>
+      <button class="pro-link" type="button" data-auth="forgot">Mot de passe oublié</button>
+      <button class="pro-link" type="button" data-auth="login" hidden>Retour à la connexion</button>
+    </div>
+    <p id="auth-feedback" class="pro-message" role="status" hidden></p>
+  </section>
+  <div id="dashboard" hidden>
+    <div class="pro-dashboard-bar">
+      <div class="pro-tabs" role="group" aria-label="Tableau de bord">
+        <button type="button" data-panel="profile" aria-pressed="true" aria-controls="profile">Mon profil</button>
+        <button type="button" data-panel="offers" aria-pressed="false" aria-controls="offers">Mes offres</button>
+      </div>
+      <button type="button" class="pro-button" id="sign-out">Se déconnecter</button>
+    </div>
+    <section id="profile" class="pro-panel" aria-labelledby="profile-title">
+      <h2 id="profile-title">Mon établissement</h2>
+      <p id="profile-state" class="pro-message" role="status">Chargement du profil…</p>
+      <form id="profile-form">
+        <div class="pro-fields pro-fields-three">
+          <label class="pro-field">Nom de l’établissement<input name="business_name" minlength="2" maxlength="100" autocomplete="organization" required></label>
+          <label class="pro-field">Activité principale<select name="specialty" required><option value="">Choisir une activité</option></select></label>
+          <label class="pro-field">Ville<input name="city" minlength="2" maxlength="80" autocomplete="address-level2" required></label>
+        </div>
+        <fieldset class="pro-location">
+          <legend>Position de l’établissement</legend>
+          <div class="pro-actions">
+            <button class="pro-button" type="button" id="gps">Utiliser ma position</button>
+            <button class="pro-button" type="button" id="show-pin-map" aria-controls="pin-map" aria-expanded="false">Placer sur la carte</button>
+          </div>
+          <p id="gps-status" class="pro-muted" role="status"></p>
+          <div id="pin-map" class="pro-map" aria-label="Carte de l’emplacement de l’établissement" hidden></div>
+          <details id="manual-gps">
+            <summary>Saisir les coordonnées</summary>
+            <div class="pro-fields">
+              <label class="pro-field">Latitude<input name="latitude" type="number" step="any" min="-90" max="90" inputmode="decimal"></label>
+              <label class="pro-field">Longitude<input name="longitude" type="number" step="any" min="-180" max="180" inputmode="decimal"></label>
+            </div>
+          </details>
+        </fieldset>
+        <label class="pro-check"><input name="consent" type="checkbox" required> J’autorise l’affichage de la position de mon établissement après validation de mon profil.</label>
+        <button class="pro-button pro-primary" type="submit">Enregistrer mon profil</button>
+        <p id="profile-feedback" class="pro-message" role="status" hidden></p>
+      </form>
+    </section>
+
+    <section id="offers" class="pro-panel" aria-labelledby="offers-title" hidden>
+      <div class="pro-row">
+        <div>
+          <h2 id="offers-title">Mes produits et services</h2>
+          <p id="offers-help" class="pro-muted">Les offres deviennent visibles une fois validées.</p>
+        </div>
+        <button class="pro-button pro-primary" type="button" id="add-offer">Ajouter une offre</button>
+      </div>
+      <p id="offers-status" class="pro-message" role="status" hidden></p>
+      <div id="offer-list" class="pro-grid"></div>
+      <div id="offer-pages" class="pro-actions" hidden>
+        <button type="button" class="pro-button" id="offers-back">Offres précédentes</button>
+        <button type="button" class="pro-button" id="offers-next">Offres suivantes</button>
+      </div>
+    </section>
+
+    <section id="offer-editor" class="pro-panel" aria-labelledby="editor-title" hidden>
+      <h2 id="editor-title" tabindex="-1">Ajouter une offre</h2>
+      <form id="offer-form">
+        <div class="pro-fields">
+          <label class="pro-field">Type d’offre<select name="category" required></select></label>
+          <label class="pro-field"><span id="offer-name-label">Nom de l’offre</span><input name="title" minlength="3" maxlength="100" required></label>
+          <label class="pro-field" id="price-field"><span id="offer-price-label">Prix (FCFA)</span><input name="price" type="number" min="0" max="9999999999999.99" step="0.01" inputmode="decimal"><small id="price-hint" class="pro-muted"></small></label>
+          <label class="pro-field">Téléphone professionnel<input name="phone" type="tel" autocomplete="tel" maxlength="25" placeholder="+223 …" required></label>
+        </div>
+        <label class="pro-field">Description<textarea name="description" rows="4" maxlength="1200"></textarea></label>
+        <div class="pro-fields pro-fields-three" id="vehicle-fields" hidden>
+          <label class="pro-field">Marque<input name="brand" maxlength="80"></label>
+          <label class="pro-field">Modèle<input name="model" maxlength="80"></label>
+          <label class="pro-field">Année<input name="year" type="number" min="1886" max="2200" inputmode="numeric"></label>
+        </div>
+        <div id="part-fields" class="pro-fields pro-fields-three" hidden>
+          <label class="pro-field">Marché<select name="market"><option value="local">Marché local</option><option value="international">Marché international</option></select></label>
+          <label class="pro-field">Type de véhicule<select name="vehicle_type"><option value="voiture">Voitures</option><option value="moto">Motos</option><option value="utilitaire">Utilitaires</option></select></label>
+          <label class="pro-field">Catégorie de pièce<select name="part_category"></select></label>
+          <label class="pro-field">Référence constructeur (OEM)<input name="oem_reference" maxlength="100"></label>
+          <label class="pro-field">État<select name="item_condition"></select></label>
+          <label class="pro-field">Disponibilité<select name="availability"></select></label>
+        </div>
+        <label class="pro-field">Photo pour l’annonce<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"><small id="photo-hint" class="pro-muted">JPEG, PNG ou WebP, 5 Mo maximum.</small></label>
+        <div class="pro-actions">
+          <button class="pro-button pro-primary" type="submit">Soumettre pour validation</button>
+          <button class="pro-button" type="button" id="cancel-offer">Annuler</button>
+        </div>
+        <p id="editor-feedback" class="pro-message" role="status" hidden></p>
+      </form>
+    </section>
+  </div>
+</main>
+<footer class="pro-footer">MalicarShop · Le marché automobile du Mali</footer>
+<script src="js/professionnels-config.js"></script>
+<script src="js/professionnels-api.js"></script>
+<script type="module" src="js/espace-professionnel.js"></script>
+</body>
+</html>

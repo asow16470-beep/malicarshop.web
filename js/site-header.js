@@ -4,12 +4,14 @@
   const navigationLinks = Array.from(document.querySelectorAll('.site-header__nav a'));
   const profileLink = document.getElementById('profileOpen');
 
-  profileLink.addEventListener('click', event => event.preventDefault());
-
   function syncHeader() {
     const { hash } = window.location;
-    if (hash === '#profil') {
-      profileLink.click();
+    const auth = new URLSearchParams(hash.slice(1));
+    const authReturn = auth.has('access_token') && ['signup', 'recovery'].includes(auth.get('type'));
+    if (profileLink && (hash === '#profil' || authReturn)) {
+      const destination = new URL(profileLink.href);
+      if (authReturn) destination.hash = hash;
+      location.replace(destination);
       return;
     }
 
