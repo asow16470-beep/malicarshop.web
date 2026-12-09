@@ -1,0 +1,74 @@
+.admin-home {
+  grid-area: profile;
+}
+.admin-account {
+  justify-content: flex-end;
+  margin-bottom: 14px;
+}
+.admin-queue fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.admin-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+}
+.admin-queue .pro-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr));
+}
+.admin-queue .pro-card {
+  align-content: start;
+}
+.admin-queue .pro-card h3 {
+  font-size: 1.1rem;
+}
+.admin-detail {
+  display: grid;
+  grid-template-columns: minmax(80px, auto) minmax(0, 1fr);
+  gap: 4px 10px;
+  margin: 0;
+}
+.admin-detail dt {
+  color: var(--pro-muted);
+}
+.admin-detail dd {
+  margin: 0;
+}
+.admin-badge {
+  justify-self: start;
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: #f8eed6;
+  color: #533a0b;
+  font-size: .86rem;
+  font-weight: 650;
+}
+.admin-badge[data-status="approved"], .admin-badge[data-status="published"] {
+  background: #e6f4eb;
+  color: #1b5135;
+}
+.admin-badge[data-status="rejected"] {
+  background: #fcebe9;
+  color: #842d24;
+}
+.admin-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .admin-filters {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .admin-home {
+    font-size: .85rem;
+  }
+}
