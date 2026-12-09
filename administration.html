@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091a2a">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; connect-src 'self' https://amwcxhlvkaxkwupozzbe.supabase.co; img-src 'self' https://amwcxhlvkaxkwupozzbe.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Administration · MalicarShop</title>
+  <link rel="stylesheet" href="css/site-header.css">
+  <link rel="stylesheet" href="css/espace-professionnel.css">
+  <link rel="stylesheet" href="css/identite-malicarshop.css">
+  <link rel="stylesheet" href="css/administration.css">
+</head>
+<body class="mcs-page mcs-page--pro">
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__brand" href="index.html" aria-label="MalicarShop, accueil"><img src="logo-malicarshop.webp" alt="MalicarShop"></a>
+    <a class="pro-button admin-home" href="index.html">Retour au site</a>
+  </div>
+</header>
+<section class="pro-hero">
+  <div class="pro-width">
+    <h1>Administration</h1>
+    <p>Validez les professionnels et leurs annonces.</p>
+  </div>
+</section>
+<main class="pro-width pro-main">
+  <p id="admin-status" class="pro-message" role="status">Vérification de la connexion…</p>
+  <section class="pro-panel pro-auth" id="admin-login" aria-labelledby="admin-login-title" hidden>
+    <h2 id="admin-login-title">Connexion administrateur</h2>
+    <form id="admin-login-form" method="post">
+      <label class="pro-field">Adresse e-mail<input name="email" type="email" autocomplete="username" required></label>
+      <label class="pro-field">Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="pro-button pro-primary" type="submit">Se connecter</button>
+    </form>
+    <div class="pro-actions">
+      <a class="pro-link" href="espace-professionnel.html?connexion=inscription#login">Première connexion</a>
+      <a class="pro-link" href="espace-professionnel.html#login">Mot de passe oublié</a>
+    </div>
+    <p id="admin-login-feedback" class="pro-message" role="status" hidden></p>
+  </section>
+  <div class="pro-actions admin-account" id="admin-account" hidden>
+    <button class="pro-button" type="button" id="admin-sign-out">Se déconnecter</button>
+  </div>
+  <section class="pro-panel admin-queue" id="admin-dashboard" aria-labelledby="admin-queue-title" hidden>
+    <h2 id="admin-queue-title">Modération</h2>
+    <fieldset id="admin-controls">
+      <legend class="admin-visually-hidden">Filtres et actions de modération</legend>
+      <div class="admin-filters">
+        <div class="pro-field">
+          <label for="admin-section">Rubrique</label>
+          <select id="admin-section">
+            <option value="profiles">Profils professionnels</option>
+            <option value="listings">Annonces professionnelles</option>
+          </select>
+        </div>
+        <div class="pro-field">
+          <label for="admin-filter">Statut</label>
+          <select id="admin-filter"></select>
+        </div>
+        <button class="pro-button" id="admin-reload" type="button">Actualiser</button>
+      </div>
+      <p id="admin-queue-status" class="pro-message" role="status" hidden></p>
+      <div id="admin-items" class="pro-grid" aria-busy="false"></div>
+      <div class="pro-actions" id="admin-pages" hidden>
+        <button class="pro-button" id="admin-previous" type="button">Page précédente</button>
+        <button class="pro-button" id="admin-next" type="button">Page suivante</button>
+      </div>
+    </fieldset>
+  </section>
+  <noscript><p class="pro-message">Activez JavaScript pour vous connecter.</p></noscript>
+</main>
+<script src="js/professionnels-config.js"></script>
+<script src="js/professionnels-api.js"></script>
+<script type="module" src="js/administration.js"></script>
+</body>
+</html>
