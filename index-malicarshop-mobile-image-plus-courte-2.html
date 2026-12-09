@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071827">
+<meta name="theme-color" content="#091a2a">
 <meta name="description" content="MalicarShop — Le marché automobile du Mali. Voitures, utilitaires, motos et services automobiles.">
 <title>MalicarShop — Le marché automobile du Mali</title>
 
@@ -1218,9 +1218,10 @@ main{padding:0 12px 35px}
 
 <link rel="stylesheet" href="css/site-header.css">
 <link rel="stylesheet" href="css/mascot-hero.css">
+  <link rel="stylesheet" href="css/identite-malicarshop.css">
 </head>
 
-<body>
+<body class="mcs-page mcs-page--home">
 
 <header class="site-header">
   <div class="site-header__inner">
@@ -1234,7 +1235,7 @@ main{padding:0 12px 35px}
       <a href="#carte-acteurs">Carte</a>
       <a href="#conseils">Conseils</a>
     </nav>
-    <a class="site-header__profile" href="espace-professionnel.html" id="profileOpen" aria-label="Espace professionnel" title="Espace professionnel">👤</a>
+    <a class="site-header__profile" href="espace-professionnel.html" id="profileOpen" aria-label="Espace professionnel" title="Espace professionnel"><span class="site-header__profile-icon" aria-hidden="true"></span><span class="site-header__profile-label">Espace pro</span></a>
   </div>
 </header>
 
@@ -1397,9 +1398,19 @@ placeholder="Prix maximum (FCFA)" aria-label="Prix maximum en FCFA">
 
 </main>
 
-<footer>
-<strong>MalicarShop</strong> · Le marché automobile du Mali<br>
-<span style="display:inline-block;margin-top:8px">Les annonces publiées sur MalicarShop sont présentées sous la responsabilité de leurs auteurs.</span>
+<footer class="mcs-footer">
+  <div class="mcs-footer__inner">
+    <div class="mcs-footer__brand">
+      <a href="index.html#accueil" aria-label="MalicarShop, accueil"><img src="logo-malicarshop.webp" alt="MalicarShop" width="128" height="43" loading="lazy"></a>
+      <span>Le marché automobile du Mali</span>
+    </div>
+    <nav class="mcs-footer__nav" aria-label="Liens de pied de page">
+      <a href="index.html#services">Services</a>
+      <a href="offres-professionnelles.html">Offres</a>
+      <a href="espace-professionnel.html">Espace professionnel</a>
+    </nav>
+    <p class="mcs-footer__notice">Les annonces publiées sur MalicarShop sont présentées sous la responsabilité de leurs auteurs.</p>
+  </div>
 </footer>
 
 <div class="modal-backdrop" id="sellModal">

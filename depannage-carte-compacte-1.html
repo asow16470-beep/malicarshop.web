@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071827"><title>Dépannage & assistance | MalicarShop</title><style>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#091a2a"><title>Dépannage & assistance | MalicarShop</title><style>
 :root {
   color-scheme: light;
   --navy: #071827;
@@ -150,7 +150,8 @@ footer { padding: 18px; border-top: 1px solid var(--line); color: var(--muted); 
 }
 </style>
 <link rel="stylesheet" href="css/site-header.css">
-</head><body><header class="site-header">
+  <link rel="stylesheet" href="css/identite-malicarshop.css">
+</head><body class="mcs-page mcs-page--service mcs-page--roadside"><header class="site-header">
   <div class="site-header__inner">
     <a class="site-header__brand" href="index.html#accueil" aria-label="MalicarShop, accueil">
       <img src="logo-malicarshop.webp" alt="MalicarShop">
@@ -162,7 +163,7 @@ footer { padding: 18px; border-top: 1px solid var(--line); color: var(--muted); 
       <a href="index.html#carte-acteurs">Carte</a>
       <a href="index.html#conseils">Conseils</a>
     </nav>
-    <a class="site-header__profile" href="espace-professionnel.html?activite=depannage" aria-label="Espace professionnel" title="Espace professionnel">👤</a>
+    <a class="site-header__profile" href="espace-professionnel.html?activite=depannage" aria-label="Espace professionnel" title="Espace professionnel"><span class="site-header__profile-icon" aria-hidden="true"></span><span class="site-header__profile-label">Espace pro</span></a>
   </div>
 </header>
 <section class="hero">
@@ -241,7 +242,19 @@ footer { padding: 18px; border-top: 1px solid var(--line); color: var(--muted); 
     <a class="btn secondary" href="espace-professionnel.html?activite=depannage">Proposer mes services</a>
   </section>
 </main>
-<footer>MalicarShop · Le marché automobile du Mali</footer>
+<footer class="mcs-footer">
+  <div class="mcs-footer__inner">
+    <div class="mcs-footer__brand">
+      <a href="index.html#accueil" aria-label="MalicarShop, accueil"><img src="logo-malicarshop.webp" alt="MalicarShop" width="128" height="43" loading="lazy"></a>
+      <span>Le marché automobile du Mali</span>
+    </div>
+    <nav class="mcs-footer__nav" aria-label="Liens de pied de page">
+      <a href="index.html#services">Services</a>
+      <a href="offres-professionnelles.html">Offres</a>
+      <a href="espace-professionnel.html">Espace professionnel</a>
+    </nav>
+  </div>
+</footer>
 
 <script>
 'use strict';

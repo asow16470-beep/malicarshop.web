@@ -1393,8 +1393,10 @@ footer{background:#061421}
 </style>
 <link rel="stylesheet" href="css/site-header.css">
 <link rel="stylesheet" href="css/mascot-hero.css">
+  <meta name="theme-color" content="#091a2a">
+  <link rel="stylesheet" href="css/identite-malicarshop.css">
 </head>
-<body>
+<body class="mcs-page mcs-page--garage">
 <header class="site-header">
   <div class="site-header__inner">
     <a class="site-header__brand" href="index.html#accueil" aria-label="MalicarShop, accueil">
@@ -1407,7 +1409,7 @@ footer{background:#061421}
       <a href="index.html#carte-acteurs">Carte</a>
       <a href="index.html#conseils">Conseils</a>
     </nav>
-    <a class="site-header__profile" href="index.html#profil" aria-label="Espace professionnel" title="Espace professionnel">👤</a>
+    <a class="site-header__profile" href="index.html#profil" aria-label="Espace professionnel" title="Espace professionnel"><span class="site-header__profile-icon" aria-hidden="true"></span><span class="site-header__profile-label">Espace pro</span></a>
   </div>
 </header>
 <section aria-label="Garages et mécanique MalicarShop" class="hero garage-hero garage-hero-art mascot-hero mascot-hero--garage">
@@ -1513,9 +1515,19 @@ footer{background:#061421}
 </form>
 </div>
 </section>
-<footer>
-<p>© 2026 MALICARSHOP - Le marché automobile du Mali.</p>
-<p>Votre partenaire pour tous vos besoins automobiles.</p>
+<footer class="mcs-footer">
+  <div class="mcs-footer__inner">
+    <div class="mcs-footer__brand">
+      <a href="index.html#accueil" aria-label="MalicarShop, accueil"><img src="logo-malicarshop.webp" alt="MalicarShop" width="128" height="43" loading="lazy"></a>
+      <span>Le marché automobile du Mali</span>
+    </div>
+    <nav class="mcs-footer__nav" aria-label="Liens de pied de page">
+      <a href="index.html#services">Services</a>
+      <a href="offres-professionnelles.html">Offres</a>
+      <a href="espace-professionnel.html">Espace professionnel</a>
+    </nav>
+    <p class="mcs-footer__notice">© 2026 MalicarShop. Votre partenaire pour tous vos besoins automobiles.</p>
+  </div>
 </footer>
 <script>
 const CONFIG = {
