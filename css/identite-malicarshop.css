@@ -261,24 +261,69 @@
   background-color: transparent;
 }
 
+/* Les cartes glissent dans une liste horizontale sur tous les écrans. */
+.mcs-page--home #services .section-head {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+
+.mcs-services-fleches {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.mcs-services-fleches button {
+  min-width: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #f1bb51;
+  border-radius: 9px;
+  background: var(--mcs-gold);
+  color: var(--mcs-navy);
+  font: 800 1.55rem/1 var(--mcs-font);
+  cursor: pointer;
+}
+
+.mcs-services-fleches button:disabled {
+  border-color: #9cb0c1;
+  background: #243a4b;
+  color: #a4b6c5;
+  cursor: default;
+}
+
+.mcs-page--home #services .services-marquee {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-inline: 8px;
+  scroll-padding-inline: 8px;
+  touch-action: auto;
+  scroll-snap-type: x mandatory;
+  cursor: grab;
+}
+
+.mcs-page--home #services .services-track {
+  display: flex;
+  width: max-content;
+  padding-inline: 0;
+}
+
+.mcs-page--home #services .services-marquee.is-dragging {
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.mcs-page--home #services .is-dragging .service { cursor: grabbing; }
+
 @media (min-width: 900px) {
-  .mcs-page--home #services .services-marquee {
-    overflow: visible;
-    padding: 4px 0 2px;
-    background: none;
-  }
-
-  .mcs-page--home #services .services-track {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    width: auto;
-    gap: 13px;
-  }
-
-  .mcs-page--home #services .service {
-    min-height: 0;
-    height: auto;
-  }
+  .mcs-page--home #services .service { flex: 0 0 clamp(260px, 24vw, 326px); }
 }
 
 @media (hover: hover) {
@@ -370,8 +415,7 @@
 .mcs-service-appel:hover { background: #ffce76; }
 .mcs-service-resultats > button { margin-top: 10px; }
 
-#vehicules:has([data-vehicules] .mcs-service-annonce) #empty,
-#professionnels:has([data-annonces-service] .mcs-service-annonce) #noResults {
+#vehicules:has([data-vehicules] .mcs-service-annonce) #empty {
   display: none !important;
 }
 
@@ -453,4 +497,64 @@
   color: var(--mcs-muted);
   font-size: .94rem;
   line-height: 1.6;
+}
+
+
+.mcs-page .mcs-annuaire { padding-block: 8px; }
+.mcs-annuaire.container { margin-inline: auto; }
+
+.mcs-specialiste__detail { color: var(--mcs-muted); }
+
+.mcs-specialiste__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: 4px;
+}
+
+.mcs-specialiste__carte {
+  border-color: var(--mcs-line);
+  background: #fff;
+}
+
+.mcs-page--specialite { margin: 0; line-height: 1.5; color: var(--mcs-ink); background: #fff; }
+.mcs-page .mcs-service-hero { color: #fff; }
+
+.mcs-service-hero__inner,
+.mcs-service-page {
+  box-sizing: border-box;
+  width: min(100% - var(--mcs-gutter) * 2, var(--mcs-width) - var(--mcs-gutter) * 2);
+  margin-inline: auto;
+}
+
+.mcs-service-hero__inner {
+  min-height: 239px;
+  display: grid;
+  align-content: center;
+  padding-block: 25px;
+}
+
+.mcs-service-hero__inner h1,
+.mcs-service-hero__inner p { max-width: min(52%, 540px); margin-block: 0; }
+.mcs-service-hero__inner h1 { font-size: clamp(1.55rem, 4vw, 3.2rem); }
+.mcs-service-hero__inner p { margin-top: 8px; color: #dce8f2; }
+
+.mcs-service-hero__image {
+  position: absolute;
+  z-index: -1;
+  width: 58%;
+  height: 100%;
+  top: 0;
+  right: 0;
+  object-fit: cover;
+  object-position: right 32%;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 56%);
+}
+
+.mcs-service-page { padding-bottom: 33px; }
+
+@media (max-width: 700px) {
+  .mcs-service-hero__inner { min-height: 174px; }
+  .mcs-service-hero__inner p { font-size: .87rem; }
+  .mcs-service-hero__image { object-position: right 42%; }
 }

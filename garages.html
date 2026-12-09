@@ -1440,39 +1440,38 @@ footer{background:#061421}
 </div>
 <div aria-label="Bandeau défilant des spécialités automobiles" class="categories" id="specialtiesMarquee">
 <div class="specialty-track">
-<button aria-label="Afficher les professionnels : Mécanique générale" class="category specialty-card" data-category="Mécanique générale" onclick="filterCategory('Mécanique générale',this)" type="button">
+<button aria-label="Afficher les professionnels : Mécanique générale" class="category specialty-card" data-category="Mécanique générale" aria-pressed="false" onclick="filterCategory('Mécanique générale',this)" type="button">
 <img alt="Mécanique générale" loading="eager" src="mecanique-generale.webp"/>
 </button>
-<button aria-label="Afficher les professionnels : Pneumatique" class="category specialty-card" data-category="Pneumatiques" onclick="filterCategory('Pneumatiques',this)" type="button">
+<button aria-label="Afficher les professionnels : Pneumatique" class="category specialty-card" data-category="Pneumatiques" aria-pressed="false" onclick="filterCategory('Pneumatiques',this)" type="button">
 <img alt="Pneumatique" loading="eager" src="pneumatique.webp"/>
 </button>
-<button aria-label="Afficher les professionnels : Vidange" class="category specialty-card" data-category="Vidange" onclick="filterCategory('Vidange',this)" type="button">
+<button aria-label="Afficher les professionnels : Vidange" class="category specialty-card" data-category="Vidange" aria-pressed="false" onclick="filterCategory('Vidange',this)" type="button">
 <img alt="Vidange" loading="eager" src="vidange.webp"/>
 </button>
-<button aria-label="Afficher les professionnels : Électricité" class="category specialty-card" data-category="Électricité automobile" onclick="filterCategory('Électricité automobile',this)" type="button">
+<button aria-label="Afficher les professionnels : Électricité" class="category specialty-card" data-category="Électricité automobile" aria-pressed="false" onclick="filterCategory('Électricité automobile',this)" type="button">
 <img alt="Électricité" loading="eager" src="electricite.webp"/>
 </button>
-<button aria-label="Afficher les professionnels : Climatisation" class="category specialty-card" data-category="Climatisation" onclick="filterCategory('Climatisation',this)" type="button">
+<button aria-label="Afficher les professionnels : Climatisation" class="category specialty-card" data-category="Climatisation" aria-pressed="false" onclick="filterCategory('Climatisation',this)" type="button">
 <img alt="Climatisation" loading="eager" src="climatisation.webp"/>
 </button>
-<button aria-label="Afficher les professionnels : Carrosserie" class="category specialty-card" data-category="Carrosserie" onclick="filterCategory('Carrosserie',this)" type="button">
+<button aria-label="Afficher les professionnels : Carrosserie" class="category specialty-card" data-category="Carrosserie" aria-pressed="false" onclick="filterCategory('Carrosserie',this)" type="button">
 <img alt="Carrosserie" loading="eager" src="carrosserie.webp"/>
 </button>
-<button aria-label="Afficher les professionnels : Lavage" class="category specialty-card" data-category="Lavage" onclick="filterCategory('Lavage',this)" type="button">
+<button aria-label="Afficher les professionnels : Lavage" class="category specialty-card" data-category="Lavage" aria-pressed="false" onclick="filterCategory('Lavage',this)" type="button">
 <img alt="Lavage" loading="eager" src="lavage.webp"/>
 </button>
-<button aria-label="Afficher les professionnels : Dépannage" class="category specialty-card" data-category="Dépannage" onclick="filterCategory('Dépannage',this)" type="button">
+<button aria-label="Afficher les professionnels : Dépannage" class="category specialty-card" data-category="Dépannage" aria-pressed="false" onclick="filterCategory('Dépannage',this)" type="button">
 <img alt="Dépannage" loading="eager" src="depannage.webp"/>
 </button>
 </div>
 </div>
 </section>
-<section class="container" id="professionnels">
-<div class="section-title">
-<h2>Les professionnels de l'automobile</h2>
-<p>Découvrez les acteurs économiques du secteur automobile.</p>
-</div>
-<div class="professionals" id="professionalsList"></div>
+<section class="container mcs-annuaire mcs-service-resultats" id="professionnels" data-specialistes="garage" data-specialistes-vide="Aucun garage validé pour le moment." aria-labelledby="professionnels-titre">
+  <h2 id="professionnels-titre">Garages et mécaniciens validés</h2>
+  <p class="mcs-service-resultats__etat" role="status" data-specialistes-statut>Chargement des spécialistes…</p>
+  <div class="mcs-service-annonces" data-specialistes-liste aria-busy="true"></div>
+  <button class="mcs-service-appel" type="button" data-specialistes-plus hidden>Afficher plus de spécialistes</button>
 <section id="professionnels-inscrits" class="mcs-service-resultats" data-annonces-service="garage" data-vide="Aucun garage inscrit ne correspond à cette recherche." aria-labelledby="professionnels-inscrits-titre" hidden>
   <h3 id="professionnels-inscrits-titre">Annonces des garages inscrits</h3>
   <p class="mcs-service-resultats__etat" role="status"></p>
@@ -1480,7 +1479,6 @@ footer{background:#061421}
   <button class="mcs-service-appel" type="button" hidden>Voir plus d’annonces</button>
 </section>
 
-<p class="empty" id="noResults" style="display:block;margin-top:20px;">Aucun garage inscrit pour le moment. Les établissements vérifiés apparaîtront ici après leur inscription.</p>
 </section>
 
 <aside class="mcs-page-info" aria-labelledby="page-info-title">
@@ -1488,45 +1486,22 @@ footer{background:#061421}
   <p>Repérez la spécialité dont votre véhicule a besoin. Contactez le garage pour confirmer les horaires, le délai de prise en charge et le prix de l’intervention.</p>
 </aside>
 <script>
-const CONFIG = {
-  // Renseigner l'URL du projet et la clé publique Supabase (jamais la clé service_role).
-  supabaseUrl: '',
-  supabasePublishableKey: '',
-  table: 'garages'
-};
-let selectedCategory = 'Tous';
-let professionals = [];
-const normalize = value => String(value || '').toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function filterCategory(category, element) {
-  selectedCategory = selectedCategory === category ? 'Tous' : category;
-  document.querySelectorAll('.category').forEach(item => item.classList.toggle('active', item === element && selectedCategory !== 'Tous'));
-  searchProfessionals();
-  document.getElementById('professionnels').scrollIntoView({behavior:'smooth',block:'start'});
-}
 function searchProfessionals() {
-  const query = normalize(document.getElementById('searchInput').value);
-  const matches = professionals.filter(p => {
-    const terms = [p.name,p.business_type,p.location,p.description,...(p.specialties || [])].join(' ');
-    return normalize(terms).includes(query) && (selectedCategory === 'Tous' || normalize(terms).includes(normalize(selectedCategory)));
+  const directory = document.getElementById('professionnels');
+  directory.dispatchEvent(new Event('specialistes:filtre'));
+  directory.scrollIntoView({block:'start'});
+}
+
+function filterCategory(category, element) {
+  const selected = !element.classList.contains('active');
+  document.querySelectorAll('.category').forEach(button => {
+    const active = selected && button === element;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
   });
-  const target = document.getElementById('professionalsList');
-  target.innerHTML = matches.map(p => `<article class="pro-card"><div class="pro-image">🔧</div><div class="pro-content"><h3>${escapeHtml(p.name)}</h3><span class="tag">${escapeHtml(p.business_type)}</span><p>${escapeHtml(p.description)}</p><p>📍 ${escapeHtml(p.location)}</p>${p.phone ? `<a class="contact-btn" href="tel:${encodeURIComponent(p.phone)}">Contacter</a>` : ''}</div></article>`).join('');
-  const empty = document.getElementById('noResults');
-  empty.textContent = query || selectedCategory !== 'Tous' ? 'Aucun professionnel trouvé pour cette recherche.' : 'Aucun garage inscrit pour le moment. Les établissements vérifiés apparaîtront ici après leur inscription.';
-  empty.style.display = matches.length ? 'none' : 'block';
+  searchProfessionals();
 }
-async function loadProfessionals() {
-  if (!CONFIG.supabaseUrl || !CONFIG.supabasePublishableKey) { searchProfessionals(); return; }
-  try {
-    const url = `${CONFIG.supabaseUrl.replace(/\/$/,'')}/rest/v1/${CONFIG.table}?select=name,business_type,location,description,phone,specialties&status=eq.approved&order=created_at.desc`;
-    const response = await fetch(url, {headers:{'apikey':CONFIG.supabasePublishableKey,'Authorization':`Bearer ${CONFIG.supabasePublishableKey}`}});
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    professionals = await response.json();
-    searchProfessionals();
-  } catch (error) { document.getElementById('noResults').textContent = 'Impossible de charger les garages actuellement.'; console.error(error); }
-}
-document.getElementById('searchInput').addEventListener('input', searchProfessionals);
+
 // Défilement des spécialités, avec pause au survol et au toucher.
 (() => {
   const viewport = document.getElementById('specialtiesMarquee');
@@ -1539,9 +1514,9 @@ document.getElementById('searchInput').addEventListener('input', searchProfessio
   function animate(now) { if(!last)last=now;const dt=Math.min((now-last)/1000,.05);last=now;if(!paused){viewport.scrollLeft+=30*dt;if(viewport.scrollLeft>=viewport.scrollWidth-viewport.clientWidth-1)viewport.scrollLeft=0;}requestAnimationFrame(animate); }
   requestAnimationFrame(animate);
 })();
-loadProfessionals();
 </script>
 <script defer src="js/professionnels-config.js"></script>
 <script type="module" src="js/annonces-par-service.js"></script>
+<script type="module" src="js/specialistes-par-service.js"></script>
 </body>
 </html>

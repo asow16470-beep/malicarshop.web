@@ -420,6 +420,13 @@ footer p { margin: 5px 0 0; font-size: 11px; }
 </section>
 
 
+<section class="mcs-service-resultats mcs-annuaire" id="specialistes" data-specialistes="assurance" data-specialistes-vide="Aucun assureur validé pour le moment." aria-labelledby="specialistes-titre">
+  <h2 id="specialistes-titre">Assureurs validés</h2>
+  <p class="mcs-service-resultats__etat" role="status" data-specialistes-statut>Chargement des spécialistes…</p>
+  <div class="mcs-service-annonces" data-specialistes-liste aria-busy="true"></div>
+  <button class="mcs-service-appel" type="button" data-specialistes-plus hidden>Afficher plus de spécialistes</button>
+</section>
+
 <aside class="mcs-page-info" aria-labelledby="page-info-title">
   <h2 id="page-info-title">Préparer une demande à votre assureur</h2>
   <p>Choisissez une nouvelle assurance ou un renouvellement. Indiquez l’usage du véhicule et la formule souhaitée pour préparer une demande à transmettre à votre assureur.</p>
@@ -523,4 +530,5 @@ q('#share').addEventListener('click', async () => {
 </script>
 <script defer src="js/professionnels-config.js"></script>
 <script type="module" src="js/annonces-par-service.js"></script>
+<script type="module" src="js/specialistes-par-service.js"></script>
 </body></html>

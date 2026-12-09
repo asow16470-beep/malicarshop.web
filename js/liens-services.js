@@ -1,12 +1,12 @@
 const serviceRoutes = {
-  concessionnaire: ['index.html', 'vehicules-professionnels'],
-  garage: ['garages.html', 'professionnels-inscrits'],
-  pieces: ['pieces-detachees.html', 'annonces'],
-  assurance: ['assurance-auto-formulaire-modernise.html', 'professionnels-inscrits'],
-  location: ['location-recherche-unique.html', 'professionnels-inscrits'],
+  concessionnaire: ['index.html', 'specialistes-vehicules'],
+  garage: ['garages.html', 'professionnels'],
+  pieces: ['pieces-detachees.html', 'specialistes'],
+  assurance: ['assurance-auto-formulaire-modernise.html', 'specialistes'],
+  location: ['location-recherche-unique.html', 'specialistes'],
   depannage: ['depannage-carte-compacte-1.html', 'depanneurs'],
-  transport: ['index.html', 'prestations-carte'],
-  lavage: ['index.html', 'prestations-carte']
+  transport: ['transport.html', 'specialistes'],
+  lavage: ['lavage.html', 'specialistes']
 };
 
 export function serviceUrl(specialty, { query, business } = {}) {
@@ -15,8 +15,7 @@ export function serviceUrl(specialty, { query, business } = {}) {
     : ['index.html', 'services'];
   const url = new URL(file, location.href);
   url.hash = anchor;
-  if (anchor === 'prestations-carte') url.searchParams.set('specialite', specialty);
-  if (anchor !== 'services' && specialty !== 'pieces') {
+  if (anchor !== 'services') {
     if (query) url.searchParams.set('q', query.slice(0, 100));
     if (business) url.searchParams.set('etablissement', business);
   }
