@@ -13,7 +13,7 @@ Le projet Supabase utilise une clé publiable côté navigateur. Dans les param�
 ### Validation des profils et offres
 
 1. Vérifier l’activité de l’établissement à partir du profil en attente dans `malicarshop_private.professional_applications`, puis le passer à `approved`.
-2. Examiner l’offre dans `public.listings`, puis passer son état à `published`. Les offres générales apparaissent dans `offres-professionnelles.html` et les pièces dans `pieces-detachees.html`.
+2. Examiner l’offre dans `public.listings`, puis passer son état à `published`. Les annonces apparaissent sur la page du service correspondant. Les pièces apparaissent dans `pieces-detachees.html`.
 3. Renseigner les compatibilités de pièces dans `malicarshop_private.part_listing_fitments` après vérification. Chaque entrée associe une année et une motorisation à une source.
 
 Une offre modifiée retourne en validation. Une offre retirée reste disponible dans le tableau de bord pour une nouvelle soumission. Les images ajoutées sont destinées au catalogue public.

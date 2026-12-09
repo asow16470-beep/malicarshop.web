@@ -1,4 +1,4 @@
-'use strict';
+import { serviceUrl } from './liens-services.js';
 
 (() => {
   const {configured, specialties, client: connect} = window.malicarshopProfessionnels;
@@ -59,9 +59,8 @@
     const details = document.createElement('p');
     details.textContent = specialties[actor.specialty] + ' · ' + actor.city;
     const offers = document.createElement('a');
-    offers.href = actor.specialty === 'pieces' ? 'pieces-detachees.html'
-      : 'offres-professionnelles.html?' + new URLSearchParams({ specialite: actor.specialty, q: actor.business_name });
-    offers.textContent = 'Voir les offres';
+    offers.href = serviceUrl(actor.specialty, { business: actor.business_name });
+    offers.textContent = actor.specialty === 'pieces' ? 'Chercher une pièce' : 'Voir ses annonces';
     popup.append(title, details, offers);
     return {
       type: actor.specialty,
@@ -101,6 +100,9 @@
     }
     applyFilter();
   }));
+
+  const initialFilter = sharedPosition.get('specialite');
+  filters.find(button => button.dataset.mapFilter === initialFilter)?.click();
 
   input.disabled = false;
   search.disabled = false;
