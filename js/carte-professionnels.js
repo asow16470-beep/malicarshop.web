@@ -61,10 +61,31 @@ import { serviceUrl } from './liens-services.js';
     const offers = document.createElement('a');
     offers.href = serviceUrl(actor.specialty, { business: actor.business_name });
     offers.textContent = actor.specialty === 'pieces' ? 'Chercher une pièce' : 'Voir ses annonces';
-    popup.append(title, details, offers);
+    popup.append(title, details);
+    for (const [label, content] of [
+      ['Adresse', actor.address_hint], ['Horaires', actor.opening_hours], ['Services', actor.public_description]
+    ]) {
+      if (!content) continue;
+      const line = document.createElement('p');
+      const heading = document.createElement('strong');
+      heading.textContent = label + ' · ';
+      line.append(heading, content);
+      popup.append(line);
+    }
+
+    const actions = document.createElement('div');
+    actions.className = 'professional-popup__actions';
+    if (typeof actor.business_phone === 'string' && /^\+[1-9]\d{7,14}$/.test(actor.business_phone)) {
+      const call = document.createElement('a');
+      call.href = 'tel:' + actor.business_phone;
+      call.textContent = 'Appeler ' + actor.business_phone;
+      actions.append(call);
+    }
+    actions.append(offers);
+    popup.append(actions);
     return {
       type: actor.specialty,
-      marker: L.marker([actor.latitude, actor.longitude], {title: actor.business_name, alt: actor.business_name}).bindPopup(popup)
+      marker: L.marker([actor.latitude, actor.longitude], {title: actor.business_name, alt: actor.business_name}).bindPopup(popup, { maxWidth: 260, maxHeight: 300 })
     };
   }
 
@@ -77,7 +98,7 @@ import { serviceUrl } from './liens-services.js';
     }
     try {
       const api = await connect();
-      const {data, error} = await api.rpc('get_public_professionals');
+      const {data, error} = await api.rpc('get_professional_map_profiles');
       if (sequence !== request) return;
       if (error) throw error;
       actorMarkers = data.map(createActorMarker);

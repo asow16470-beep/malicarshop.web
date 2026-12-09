@@ -90,3 +90,7 @@ button:disabled { cursor: default; opacity: .6; }
   .pro-row > .pro-button { width: 100%; }
 }
 .catalog-actions { margin-top: 12px; }
+
+.pro-profile-description { margin-top: 12px; }
+.pro-offer-filter { max-width: 17rem; margin-top: 14px; }
+#profile-location { scroll-margin-top: 14px; }

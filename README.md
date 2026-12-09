@@ -4,7 +4,7 @@ Plateforme automobile au Mali pour les véhicules, les pièces et les services.
 
 ## Espace professionnel
 
-La page `espace-professionnel.html` permet aux acteurs de créer un compte, de placer leur établissement sur la carte et de déposer ou retirer leurs offres. Les véhicules, pièces et services utilisent les catégories proposées à leur métier.
+La page `espace-professionnel.html` permet aux acteurs de créer un compte, de placer leur établissement sur la carte et de gérer leurs annonces. La fiche publique peut afficher le téléphone professionnel, l’adresse, les horaires et les services. Les véhicules, pièces et services utilisent les catégories proposées à leur métier.
 
 ### Connexion
 
