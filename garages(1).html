@@ -1482,55 +1482,6 @@ footer{background:#061421}
 
 <p class="empty" id="noResults" style="display:block;margin-top:20px;">Aucun garage inscrit pour le moment. Les établissements vérifiés apparaîtront ici après leur inscription.</p>
 </section>
-<section class="container" id="inscription">
-<div class="register">
-<h2>Vous êtes un professionnel de l'automobile ?</h2>
-<p>
-            Rejoignez MalicarShop et présentez votre garage,
-            votre atelier ou votre activité à des milliers de clients potentiels.
-        </p>
-<button onclick="toggleForm()">Inscrire mon établissement</button>
-<form id="registrationForm">
-<label>Nom de l'établissement ou de l'entreprise</label>
-<input id="businessName" required="" type="text"/>
-<label>Nom du responsable</label>
-<input id="ownerName" required="" type="text"/>
-<label>Type d'activité</label>
-<select id="businessType" required="">
-<option value="">Choisir une activité</option>
-<option>Garage automobile</option>
-<option>Mécanicien indépendant</option>
-<option>Centre pneumatique</option>
-<option>Vendeur de batteries</option>
-<option>Centre de vidange</option>
-<option>Diagnostic automobile</option>
-<option>Électricien automobile</option>
-<option>Climatisation automobile</option>
-<option>Carrosserie et peinture</option>
-<option>Station de lavage</option>
-<option>Dépannage et remorquage</option>
-<option>Autre professionnel automobile</option>
-</select>
-<label>Ville et quartier</label>
-<input id="location" required="" type="text"/>
-<label>Téléphone</label>
-<input id="phone" required="" type="tel"/>
-<label>Description des prestations</label>
-<textarea id="description" required="" rows="4"></textarea>
-<button type="submit">Envoyer ma demande</button>
-<p id="formMessage"></p>
-</form>
-</div>
-</section>
-<footer class="mcs-footer">
-  <nav class="mcs-footer__nav" aria-label="Accès à l’espace professionnel">
-    <a href="espace-professionnel.html?connexion=inscription">Créer mon compte professionnel</a>
-    <a href="espace-professionnel.html?vue=profil">Gérer mon profil</a>
-    <a href="espace-professionnel.html?vue=publier">Publier une annonce</a>
-    <a href="espace-professionnel.html?vue=annonces&amp;etat=publiees">Gérer mes annonces publiées</a>
-    <a href="espace-professionnel.html?vue=carte">Me placer sur la carte</a>
-  </nav>
-</footer>
 <script>
 const CONFIG = {
   // Renseigner l'URL du projet et la clé publique Supabase (jamais la clé service_role).
@@ -1570,39 +1521,7 @@ async function loadProfessionals() {
     searchProfessionals();
   } catch (error) { document.getElementById('noResults').textContent = 'Impossible de charger les garages actuellement.'; console.error(error); }
 }
-function toggleForm() {
-  const form = document.getElementById('registrationForm');
-  const visible = getComputedStyle(form).display !== 'none';
-  form.style.display = visible ? 'none' : 'block';
-  if (!visible) form.scrollIntoView({behavior:'smooth',block:'center'});
-}
 document.getElementById('searchInput').addEventListener('input', searchProfessionals);
-document.getElementById('registrationForm').addEventListener('submit', async function(event) {
-  event.preventDefault();
-  const msg = document.getElementById('formMessage');
-  if (!CONFIG.supabaseUrl || !CONFIG.supabasePublishableKey) {
-    msg.textContent = 'Inscription non disponible : la connexion à la base de données doit être configurée. Aucune demande n’a été envoyée.';
-    return;
-  }
-  const payload = {
-    name:document.getElementById('businessName').value.trim(),
-    owner_name:document.getElementById('ownerName').value.trim(),
-    business_type:document.getElementById('businessType').value,
-    location:document.getElementById('location').value.trim(),
-    phone:document.getElementById('phone').value.trim(),
-    description:document.getElementById('description').value.trim(),
-    status:'pending'
-  };
-  const submit = this.querySelector('button[type=submit]');submit.disabled = true;msg.textContent='Envoi en cours…';
-  try {
-    const response = await fetch(`${CONFIG.supabaseUrl.replace(/\/$/,'')}/rest/v1/${CONFIG.table}`,{
-      method:'POST',headers:{'apikey':CONFIG.supabasePublishableKey,'Authorization':`Bearer ${CONFIG.supabasePublishableKey}`,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(payload)
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    msg.textContent='Votre demande a été envoyée et attend validation.';this.reset();
-  } catch (error) { msg.textContent='Envoi impossible. Vérifiez la connexion et la configuration de la base de données.';console.error(error); }
-  finally {submit.disabled=false;}
-});
 // Défilement des spécialités, avec pause au survol et au toucher.
 (() => {
   const viewport = document.getElementById('specialtiesMarquee');

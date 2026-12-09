@@ -366,17 +366,6 @@ byId('intlRequest').addEventListener('submit', event => {
   download('demande-importation.txt', content.join('\n'), 'text/plain;charset=utf-8');
 });
 
-try {
-  const saved = localStorage.getItem('mcs.parts.v1');
-  const drafts = JSON.parse(saved || '[]');
-  if (Array.isArray(drafts) && drafts.length) {
-    const exportButton = byId('export-drafts');
-    exportButton.hidden = false;
-    exportButton.addEventListener('click', () => download('brouillons-pieces-malicarshop.json', saved, 'application/json'));
-  }
-} catch {
-  // Le navigateur peut bloquer l’accès au stockage local.
-}
 
 syncMarket();
 refreshCategories();

@@ -419,39 +419,7 @@ footer p { margin: 5px 0 0; font-size: 11px; }
   <button class="mcs-service-appel" type="button" hidden>Voir plus d’annonces</button>
 </section>
 
-<section class="insurance-card partner" aria-labelledby="partnerTitle">
-    <div>
-      <h2 id="partnerTitle">Vous êtes assureur ?</h2>
-      <p>Préparez votre demande de partenariat avec MalicarShop.</p>
-    </div>
-    <button class="btn gold" id="partnerOpen" type="button" aria-haspopup="dialog">Devenir partenaire</button>
-  </section>
 </main>
-<footer class="mcs-footer">
-  <nav class="mcs-footer__nav" aria-label="Accès à l’espace professionnel">
-    <a href="espace-professionnel.html?connexion=inscription">Créer mon compte professionnel</a>
-    <a href="espace-professionnel.html?vue=profil">Gérer mon profil</a>
-    <a href="espace-professionnel.html?vue=publier">Publier une annonce</a>
-    <a href="espace-professionnel.html?vue=annonces&amp;etat=publiees">Gérer mes annonces publiées</a>
-    <a href="espace-professionnel.html?vue=carte">Me placer sur la carte</a>
-  </nav>
-</footer>
-
-<dialog id="partnerDialog" aria-labelledby="partnerFormTitle">
-  <form id="partnerForm">
-    <h2 id="partnerFormTitle">Demande de partenariat</h2>
-    <div class="fields">
-      <label>Compagnie / cabinet<input name="Compagnie" required></label>
-      <label>Nom du contact<input name="Contact" required></label>
-      <label>Téléphone ou e-mail<input name="Coordonnées" required></label>
-    </div>
-    <div class="actions">
-      <button class="btn gold" type="submit">Télécharger la demande</button>
-      <button class="btn secondary" id="partnerClose" type="button">Fermer</button>
-    </div>
-    <p id="partnerStatus" role="status"></p>
-  </form>
-</dialog>
 
 <script>
 'use strict';
@@ -547,15 +515,6 @@ q('#share').addEventListener('click', async () => {
   }
 });
 
-const partnerDialog = q('#partnerDialog');
-q('#partnerOpen').addEventListener('click', () => partnerDialog.showModal());
-q('#partnerClose').addEventListener('click', () => partnerDialog.close());
-q('#partnerForm').addEventListener('submit', event => {
-  event.preventDefault();
-  const text = ['MalicarShop — Demande de partenariat', ...formLines(event.currentTarget), '', 'À transmettre à MalicarShop.'].join('\n');
-  download('partenariat-assurance-malicarshop.txt', text);
-  q('#partnerStatus').textContent = 'Votre demande de partenariat est prête à être transmise.';
-});
 </script>
 <script defer src="js/professionnels-config.js"></script>
 <script type="module" src="js/annonces-par-service.js"></script>

@@ -204,8 +204,7 @@
   outline-offset: 3px;
 }
 
-.mcs-page .site-header a:focus-visible,
-.mcs-page .mcs-footer a:focus-visible {
+.mcs-page .site-header a:focus-visible {
   outline: 2px solid #ffd577;
   outline-offset: -2px;
 }
@@ -288,39 +287,6 @@
     box-shadow: 0 13px 27px #0c264b17;
   }
 }
-
-.mcs-page .mcs-footer {
-  box-sizing: border-box;
-  margin: clamp(20px, 4vw, 42px) 0 0;
-  padding: 0;
-  border: 0;
-  border-top: 1px solid #284255;
-  background: #0a1c2d;
-  color: #d9e5ee;
-  text-align: left;
-}
-
-.mcs-footer__nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 4px clamp(12px, 3vw, 30px);
-  max-width: var(--mcs-width);
-  margin-inline: auto;
-  padding: 12px var(--mcs-gutter);
-}
-
-.mcs-footer__nav a {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  color: #e4edf5;
-  text-decoration: none;
-  font-size: .88rem;
-  font-weight: 750;
-}
-
-.mcs-footer__nav a:hover { color: #ffd577; }
 
 .mcs-mentions-annonces {
   margin: 12px 0 0;
@@ -444,16 +410,11 @@
     inset-inline-start: 42%;
   }
 
-  .mcs-footer__nav {
-    gap: 0 14px;
-    padding-block: 6px;
-  }
 }
 
 @media (max-width: 360px) {
   .mcs-page--service .hero h1 { font-size: 1.32rem; }
   .mcs-page--pro .pro-hero h1 { font-size: 1.28rem; }
-  .mcs-footer__nav { gap: 2px 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

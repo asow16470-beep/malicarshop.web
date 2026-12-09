@@ -1289,7 +1289,6 @@ placeholder="Prix maximum (FCFA)" aria-label="Prix maximum en FCFA">
 <h2>Véhicules à découvrir</h2>
 <p>Consultez les annonces publiées sur MalicarShop.</p>
 </div>
-<button class="btn light" id="sellMid">＋ Déposer une annonce</button>
 </div>
 
 <div class="filters" id="filters">
@@ -1405,81 +1404,6 @@ placeholder="Prix maximum (FCFA)" aria-label="Prix maximum en FCFA">
 
 </main>
 
-<footer class="mcs-footer">
-  <nav class="mcs-footer__nav" aria-label="Accès à l’espace professionnel">
-    <a href="espace-professionnel.html?connexion=inscription">Créer mon compte professionnel</a>
-    <a href="espace-professionnel.html?vue=profil">Gérer mon profil</a>
-    <a href="espace-professionnel.html?vue=publier">Publier une annonce</a>
-    <a href="espace-professionnel.html?vue=annonces&amp;etat=publiees">Gérer mes annonces publiées</a>
-    <a href="espace-professionnel.html?vue=carte">Me placer sur la carte</a>
-  </nav>
-</footer>
-
-<div class="modal-backdrop" id="sellModal">
-<div class="modal" role="dialog" aria-modal="true" aria-labelledby="sellTitle">
-
-<div class="modal-head">
-<h2 id="sellTitle">Déposer une annonce</h2>
-<button class="close" data-close="sellModal" aria-label="Fermer">✕</button>
-</div>
-
-<form id="sellForm">
-
-<div class="field">
-<label for="brand">Marque</label>
-<input id="brand" required placeholder="Ex. Toyota">
-</div>
-
-<div class="field">
-<label for="model">Modèle</label>
-<input id="model" required placeholder="Ex. Corolla">
-</div>
-
-<div class="field">
-<label for="year">Année</label>
-<input id="year" required type="number" min="1980" max="2027" value="2022">
-</div>
-
-<div class="field">
-<label for="price">Prix (FCFA)</label>
-<input id="price" required type="number" min="1" placeholder="Ex. 8500000">
-</div>
-
-<div class="field">
-<label for="vehicleType">Type de véhicule</label>
-<select id="vehicleType">
-<option>Voitures</option>
-<option>Utilitaires</option>
-<option>Motos</option>
-</select>
-</div>
-
-<div class="field">
-<label for="category">Catégorie</label>
-<select id="category">
-<option>SUV</option>
-<option>4x4</option>
-<option>Luxe</option>
-<option>Berline</option>
-<option>Fourgon</option>
-<option>Camion</option>
-<option>Pick-up</option>
-<option>Scooter</option>
-<option>Tout-terrain</option>
-</select>
-</div>
-
-<div class="field">
-<label for="phone">Téléphone / WhatsApp</label>
-<input id="phone" required type="tel" placeholder="+223 …">
-</div>
-
-<button class="btn dark full" type="submit">Ajouter l’annonce</button>
-<p class="meta">L’annonce ajoutée ici reste temporaire dans cette page. La publication en ligne nécessite la connexion au service de publication.</p>
-
-</form>
-</div>
-</div>
 
 <div class="modal-backdrop" id="detailModal">
 <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
@@ -1631,18 +1555,11 @@ document.getElementById("detailModal").classList.add("open");
 
 }
 
-function openSell(){
-document.getElementById("sellModal").classList.add("open");
-}
-
 document.querySelectorAll("[data-scroll]").forEach(button => {
   button.addEventListener("click", () => {
     document.getElementById(button.dataset.scroll)?.scrollIntoView({behavior:"smooth"});
   });
 });
-
-document.getElementById("sellTop")?.addEventListener("click",openSell);
-document.getElementById("sellMid").addEventListener("click",openSell);
 
 document.getElementById("categoryTabs").addEventListener("click",e=>{
 
@@ -1705,64 +1622,6 @@ m.addEventListener("click",e=>{
 if(e.target===m)m.classList.remove("open");
 })
 );
-
-document.getElementById("sellForm").addEventListener("submit",e=>{
-
-e.preventDefault();
-
-const type=document.getElementById("vehicleType").value;
-
-const c={
-
-id:Math.max(0,...cars.map(x=>x.id))+1,
-
-brand:document.getElementById("brand").value.trim(),
-
-model:document.getElementById("model").value.trim(),
-
-year:Number(document.getElementById("year").value),
-
-price:Number(document.getElementById("price").value),
-
-category:document.getElementById("category").value,
-
-type,
-
-fuel:"À préciser",
-
-km:"Kilométrage à préciser",
-
-location:"Bamako",
-
-img:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85",
-
-desc:"Annonce saisie localement. Contact vendeur : "+
-document.getElementById("phone").value
-
-};
-
-cars.unshift(c);
-
-activeType=type;
-
-document.querySelectorAll("#categoryTabs button").forEach(x=>
-x.classList.toggle("active",x.dataset.type===type)
-);
-
-updateFilters();
-render();
-
-e.target.reset();
-
-document.getElementById("year").value=2022;
-
-document.getElementById("sellModal").classList.remove("open");
-
-document.getElementById("vehicules").scrollIntoView({behavior:"smooth"});
-
-alert("Annonce ajoutée temporairement à cette page. Elle n'est pas encore publiée sur Internet.");
-
-});
 
 updateFilters();
 render();

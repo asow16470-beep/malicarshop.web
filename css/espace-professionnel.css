@@ -94,3 +94,5 @@ button:disabled { cursor: default; opacity: .6; }
 .pro-profile-description { margin-top: 12px; }
 .pro-offer-filter { max-width: 17rem; margin-top: 14px; }
 #profile-location { scroll-margin-top: 14px; }
+
+.pro-dashboard-actions, #local-draft-tools { margin-bottom: 14px; }

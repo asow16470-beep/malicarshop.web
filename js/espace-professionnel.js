@@ -154,7 +154,10 @@ function showPanel(name) {
   byId('offers').hidden = name !== 'offers';
   if (name !== 'offers') byId('offer-editor').hidden = true;
   for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.panel === name));
-  if (name === 'offers') loadOffers(0);
+  if (name === 'offers') {
+    showDraftDownloads();
+    loadOffers(0);
+  }
 }
 
 for (const tab of tabs) tab.addEventListener('click', () => showPanel(tab.dataset.panel));
@@ -178,6 +181,7 @@ async function showSession(account, event) {
     setPoint(null, null);
     byId('offer-list').replaceChildren();
     byId('offer-editor').hidden = true;
+    byId('local-draft-tools').hidden = true;
     if (recovery && !account) {
       recovery = false;
       displayAuth('forgot', 'Ce lien n’est plus valide. Demandez un nouveau lien.');
@@ -200,10 +204,7 @@ async function showSession(account, event) {
     showPanel('offers');
     byId('offers-title').focus();
   } else if (entryView === 'carte') {
-    const button = byId('show-pin-map');
-    button.focus({ preventScroll: true });
-    if (byId('pin-map').hidden) button.click();
-    byId('profile-location').scrollIntoView({ block: 'start' });
+    showProfileLocation();
   }
 }
 
@@ -432,12 +433,65 @@ function openEditor(offer = null) {
 offerForm.elements.category.addEventListener('change', syncOfferFields);
 offerForm.elements.vehicle_type.addEventListener('change', filterPartCategories);
 function startPublication() {
+  if (!user || recovery) return;
+  if (!profile) {
+    openPublication = true;
+    showPanel('profile');
+    feedback('profile-feedback', 'Enregistrez votre profil pour pouvoir publier une annonce.');
+    profileForm.elements.business_name.focus();
+    return;
+  }
   openPublication = false;
   showPanel('offers');
   openEditor();
 }
 
-byId('add-offer').addEventListener('click', () => openEditor());
+function showProfileLocation() {
+  if (!user || recovery) return;
+  showPanel('profile');
+  const button = byId('show-pin-map');
+  if (byId('pin-map').hidden) button.click();
+  button.focus({ preventScroll: true });
+  byId('profile-location').scrollIntoView({ block: 'start' });
+}
+
+const localDrafts = [
+  { id: 'download-parts-drafts', key: 'mcs.parts.v1', filename: 'brouillons-pieces-malicarshop.json' },
+  { id: 'download-rental-drafts', key: 'mcs_location_drafts_v1', filename: 'brouillons-location-malicarshop.json' }
+];
+
+function storedDrafts(key) {
+  try {
+    const value = localStorage.getItem(key);
+    const drafts = JSON.parse(value || '[]');
+    return Array.isArray(drafts) && drafts.length ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function showDraftDownloads() {
+  if (!user || recovery) return;
+  for (const { id, key } of localDrafts) byId(id).hidden = !storedDrafts(key);
+  byId('local-draft-tools').hidden = localDrafts.every(({ id }) => byId(id).hidden);
+}
+
+for (const { id, key, filename } of localDrafts) {
+  byId(id).addEventListener('click', () => {
+    if (!user || recovery) return;
+    const data = storedDrafts(key);
+    if (!data) return;
+    const href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+    const link = element('a');
+    link.href = href;
+    link.download = filename;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(href), 1000);
+  });
+}
+
+byId('add-offer').addEventListener('click', startPublication);
+byId('locate-profile').addEventListener('click', showProfileLocation);
 byId('cancel-offer').addEventListener('click', () => {
   byId('offer-editor').hidden = true;
   byId('add-offer').focus();
@@ -547,7 +601,6 @@ async function loadOffers(newOffset, message) {
   const request = ++offerRequest;
   byId('offer-list').replaceChildren();
   byId('offer-pages').hidden = true;
-  byId('add-offer').disabled = !profile;
   if (!profile) {
     feedback('offers-status', 'Enregistrez votre profil avant de publier une annonce.');
     return;
