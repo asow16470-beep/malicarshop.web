@@ -157,11 +157,20 @@
   </section>
 
 
+<section class="mcs-service-resultats mcs-annuaire" id="specialistes" data-specialistes="pieces" data-specialistes-vide="Aucun vendeur de pièces validé pour le moment." aria-labelledby="specialistes-titre">
+  <h2 id="specialistes-titre">Vendeurs de pièces validés</h2>
+  <p class="mcs-service-resultats__etat" role="status" data-specialistes-statut>Chargement des spécialistes…</p>
+  <div class="mcs-service-annonces" data-specialistes-liste aria-busy="true"></div>
+  <button class="mcs-service-appel" type="button" data-specialistes-plus hidden>Afficher plus de spécialistes</button>
+</section>
+
 <aside class="mcs-page-info" aria-labelledby="page-info-title">
   <h2 id="page-info-title">Vérifier la pièce recherchée</h2>
   <p>Relevez si possible la référence constructeur (OEM) sur l’ancienne pièce ou dans la documentation du véhicule. Avant d’acheter, vérifiez la compatibilité et les conditions de livraison.</p>
 </aside>
 </main>
 <script src="js/pieces-detachees.js" type="module"></script>
+<script defer src="js/professionnels-config.js"></script>
+<script type="module" src="js/specialistes-par-service.js"></script>
 </body>
 </html>

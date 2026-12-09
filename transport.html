@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091a2a">
+  <title>Transport automobile — MalicarShop</title>
+  <link rel="stylesheet" href="css/site-header.css">
+  <link rel="stylesheet" href="css/identite-malicarshop.css">
+</head>
+<body class="mcs-page mcs-page--specialite">
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__brand" href="index.html#accueil" aria-label="MalicarShop, accueil"><img src="logo-malicarshop.webp" alt="MalicarShop"></a>
+    <nav class="site-header__nav" aria-label="Navigation principale">
+      <a href="index.html#accueil">Accueil</a>
+      <a href="index.html#vehicules">Véhicules</a>
+      <a href="index.html#services" aria-current="true">Services</a>
+      <a href="index.html#carte-acteurs">Carte</a>
+      <a href="index.html#conseils">Conseils</a>
+    </nav>
+    <a class="site-header__profile" href="espace-professionnel.html?activite=transport" aria-label="Espace professionnel"><span class="site-header__profile-icon" aria-hidden="true"></span><span class="site-header__profile-label">Espace pro</span></a>
+  </div>
+</header>
+<section class="hero mcs-service-hero">
+  <img class="mcs-service-hero__image" src="hero-malicarshop-accueil-final.png" alt="">
+  <div class="mcs-service-hero__inner">
+    <h1>Transport automobile</h1>
+    <p>Retrouvez les professionnels du convoyage et du transport de véhicules.</p>
+  </div>
+</section>
+<main class="mcs-service-page">
+<section class="mcs-service-resultats mcs-annuaire" id="specialistes" data-specialistes="transport" data-specialistes-vide="Aucun transporteur validé pour le moment." aria-labelledby="specialistes-titre">
+  <h2 id="specialistes-titre">Transporteurs validés</h2>
+  <p class="mcs-service-resultats__etat" role="status" data-specialistes-statut>Chargement des spécialistes…</p>
+  <div class="mcs-service-annonces" data-specialistes-liste aria-busy="true"></div>
+  <button class="mcs-service-appel" type="button" data-specialistes-plus hidden>Afficher plus de spécialistes</button>
+</section>
+
+<section id="annonces" class="mcs-service-resultats" data-annonces-service="transport" data-vide="Aucune annonce publiée." aria-labelledby="annonces-titre" hidden>
+  <h2 id="annonces-titre">Annonces publiées</h2>
+  <p class="mcs-service-resultats__etat" role="status"></p>
+  <div class="mcs-service-annonces"></div>
+  <button class="mcs-service-appel" type="button" hidden>Voir plus d’annonces</button>
+</section>
+<aside class="mcs-page-info" aria-labelledby="page-info-title">
+  <h2 id="page-info-title">Préparer un transport</h2>
+  <p>Indiquez le lieu d’enlèvement, la destination et le type de véhicule. Confirmez le délai, le prix et les conditions de transport auprès du professionnel.</p>
+</aside>
+</main>
+<script defer src="js/professionnels-config.js"></script>
+<script type="module" src="js/specialistes-par-service.js"></script>
+<script type="module" src="js/annonces-par-service.js"></script>
+</body>
+</html>

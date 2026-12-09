@@ -1307,49 +1307,62 @@ placeholder="Prix maximum (FCFA)" aria-label="Prix maximum en FCFA">
   <div class="mcs-service-annonces"></div>
   <button class="mcs-service-appel" type="button" hidden>Voir plus d’annonces</button>
 </section>
+<section class="mcs-service-resultats mcs-annuaire" id="specialistes-vehicules" data-specialistes="concessionnaire" data-specialistes-vide="Aucun vendeur de véhicules validé pour le moment." aria-labelledby="specialistes-vehicules-titre">
+  <h3 id="specialistes-vehicules-titre">Vendeurs de véhicules validés</h3>
+  <p class="mcs-service-resultats__etat" role="status" data-specialistes-statut>Chargement des spécialistes…</p>
+  <div class="mcs-service-annonces" data-specialistes-liste aria-busy="true"></div>
+  <button class="mcs-service-appel" type="button" data-specialistes-plus hidden>Afficher plus de spécialistes</button>
+</section>
 <p class="mcs-mentions-annonces">Les annonces publiées sur MalicarShop sont présentées sous la responsabilité de leurs auteurs.</p>
 
 <div class="notice"></div>
 </section>
 
+
 <section id="services">
-<div class="section-head">
-<div>
-<h2>Bien plus que des véhicules</h2>
-<p>Tous les services de l’écosystème automobile malien.</p>
-</div>
-</div>
-
-<div class="services-marquee" aria-label="Services MalicarShop">
-<div class="services-track">
-<article class="service" tabindex="0">
-<img class="service-image" src="service-location.webp" alt="Véhicule proposé à la location">
-<div class="service-content"><div class="service-icon">🔑</div><h3>Location</h3>
-<p>Location de voitures, motos, utilitaires, camions, minibus et engins de chantier.</p></div>
-</article>
-<article class="service" tabindex="0" onclick="window.location.href='garages.html'">
-<img class="service-image" src="service-garage.webp" alt="Mécanicien réparant un véhicule">
-<div class="service-content"><div class="service-icon">🔧</div><h3>Garages & mécanique</h3>
-<p>Trouvez des professionnels pour l’entretien et la réparation.</p></div>
-</article>
-<article class="service" tabindex="0" onclick="window.location.href='pieces-detachees.html'">
-<img class="service-image" src="service-pieces.webp" alt="Pièces détachées automobiles">
-<div class="service-content"><div class="service-icon">⚙️</div><h3>Pièces détachées</h3>
-<p>Recherchez des pièces et accessoires adaptés à votre véhicule.</p></div>
-</article>
-<article class="service" tabindex="0">
-<img class="service-image" src="service-assurance.webp" alt="Conseil en assurance automobile">
-<div class="service-content"><div class="service-icon">🛡️</div><h3>Assurance auto</h3>
-<p>Découvrez des offres et contactez des assureurs partenaires.</p></div>
-</article>
-<article class="service" tabindex="0">
-<img class="service-image" src="service-transport.webp" alt="Transport de véhicules sur camion porte-voitures">
-<div class="service-content"><div class="service-icon">🚚</div><h3>Transport automobile</h3>
-<p>Mise en relation pour convoyage et livraison de véhicules.</p></div>
-</article>
-</div>
+  <div class="section-head">
+    <div>
+      <h2>Les services MalicarShop</h2>
+      <p>Choisissez le service adapté à votre besoin.</p>
+    </div>
+    <div class="mcs-services-fleches" role="group" aria-label="Faire défiler les services">
+      <button type="button" data-services-precedents aria-controls="services-defilants" aria-label="Services précédents" disabled>‹</button>
+      <button type="button" data-services-suivants aria-controls="services-defilants" aria-label="Services suivants">›</button>
+    </div>
+  </div>
+  <div class="services-marquee" id="services-defilants" tabindex="0" role="region" aria-label="Services MalicarShop">
+    <div class="services-track">
+      <a class="service" href="location-recherche-unique.html">
+        <img class="service-image" src="service-location.webp" alt="" loading="lazy" draggable="false">
+        <div class="service-content"><div class="service-icon" aria-hidden="true">🔑</div><h3>Location</h3><p>Louez une voiture, une moto ou un utilitaire.</p></div>
+      </a>
+      <a class="service" href="garages.html">
+        <img class="service-image" src="service-garage.webp" alt="" loading="lazy" draggable="false">
+        <div class="service-content"><div class="service-icon" aria-hidden="true">🔧</div><h3>Garages et mécanique</h3><p>Trouvez un atelier pour l’entretien ou la réparation.</p></div>
+      </a>
+      <a class="service" href="pieces-detachees.html">
+        <img class="service-image" src="service-pieces.webp" alt="" loading="lazy" draggable="false">
+        <div class="service-content"><div class="service-icon" aria-hidden="true">⚙️</div><h3>Pièces détachées</h3><p>Cherchez une pièce par nom ou référence constructeur.</p></div>
+      </a>
+      <a class="service" href="assurance-auto-formulaire-modernise.html">
+        <img class="service-image" src="service-assurance.webp" alt="" loading="lazy" draggable="false">
+        <div class="service-content"><div class="service-icon" aria-hidden="true">🛡️</div><h3>Assurance auto</h3><p>Préparez une demande et retrouvez les assureurs.</p></div>
+      </a>
+      <a class="service" href="depannage-carte-compacte-1.html">
+        <img class="service-image" src="depannage-remorquage.jpg" alt="" loading="lazy" draggable="false">
+        <div class="service-content"><div class="service-icon" aria-hidden="true">🛠️</div><h3>Dépannage et assistance</h3><p>Trouvez un dépanneur et partagez votre position.</p></div>
+      </a>
+      <a class="service" href="transport.html">
+        <img class="service-image" src="service-transport.webp" alt="" loading="lazy" draggable="false">
+        <div class="service-content"><div class="service-icon" aria-hidden="true">🚚</div><h3>Transport automobile</h3><p>Contactez les professionnels du convoyage.</p></div>
+      </a>
+      <a class="service" href="lavage.html">
+        <img class="service-image" src="lavage-automobile.jpg" alt="" loading="lazy" draggable="false">
+        <div class="service-content"><div class="service-icon" aria-hidden="true">🫧</div><h3>Lavage automobile</h3><p>Trouvez une station pour nettoyer votre véhicule.</p></div>
+      </a>
+    </div>
+  </div>
 </section>
-
 
 <section id="carte-acteurs" class="map-section">
   <div class="map-heading">
@@ -1726,5 +1739,7 @@ render();
 <script defer src="js/site-header.js"></script>
 <script defer src="js/professionnels-config.js"></script>
 <script type="module" src="js/annonces-par-service.js"></script>
+<script type="module" src="js/specialistes-par-service.js"></script>
+<script type="module" src="js/services-defilants.js"></script>
 </body>
 </html>

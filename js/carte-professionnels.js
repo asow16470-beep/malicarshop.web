@@ -1,7 +1,8 @@
 import { serviceUrl } from './liens-services.js';
+import { getPublicProfiles, hasPublicPosition } from './profils-publics.js';
 
 (() => {
-  const {configured, specialties, client: connect} = window.malicarshopProfessionnels;
+  const { specialties } = window.malicarshopProfessionnels;
   const input = document.getElementById('mapSearchInput');
   const search = document.getElementById('mapSearchButton');
   const locate = document.getElementById('mapLocateButton');
@@ -13,6 +14,7 @@ import { serviceUrl } from './liens-services.js';
   let everyoneLoaded = false;
   let category = 'all';
   let request = 0;
+  let openedActor = false;
 
   function showMapStatus(message) {
     status.textContent = message;
@@ -35,7 +37,9 @@ import { serviceUrl } from './liens-services.js';
   const sharedPosition = new URL(location.href).searchParams;
   const latitude = sharedPosition.get('lat');
   const longitude = sharedPosition.get('lng');
-  if (latitude && longitude && Math.abs(Number(latitude)) <= 90 && Math.abs(Number(longitude)) <= 180) {
+  const requestedName = sharedPosition.get('acteur');
+  const requestedCity = sharedPosition.get('ville');
+  if (!requestedName && latitude && longitude && Math.abs(Number(latitude)) <= 90 && Math.abs(Number(longitude)) <= 180) {
     const point = [Number(latitude), Number(longitude)];
     L.marker(point, {title: 'Position partagée', alt: 'Position partagée'}).addTo(map).bindPopup('Position partagée').openPopup();
     map.setView(point, 16);
@@ -60,7 +64,7 @@ import { serviceUrl } from './liens-services.js';
     details.textContent = specialties[actor.specialty] + ' · ' + actor.city;
     const offers = document.createElement('a');
     offers.href = serviceUrl(actor.specialty, { business: actor.business_name });
-    offers.textContent = actor.specialty === 'pieces' ? 'Chercher une pièce' : 'Voir ses annonces';
+    offers.textContent = 'Voir la fiche dans le service';
     popup.append(title, details);
     for (const [label, content] of [
       ['Adresse', actor.address_hint], ['Horaires', actor.opening_hours], ['Services', actor.public_description]
@@ -84,6 +88,7 @@ import { serviceUrl } from './liens-services.js';
     actions.append(offers);
     popup.append(actions);
     return {
+      profile: actor,
       type: actor.specialty,
       marker: L.marker([actor.latitude, actor.longitude], {title: actor.business_name, alt: actor.business_name}).bindPopup(popup, { maxWidth: 260, maxHeight: 300 })
     };
@@ -92,18 +97,24 @@ import { serviceUrl } from './liens-services.js';
   async function loadProfiles() {
     const sequence = ++request;
     everyoneLoaded = false;
-    if (!configured) {
-      actorsStatus.textContent = 'Les établissements vérifiés apparaîtront après la connexion de l’annuaire.';
-      return;
-    }
     try {
-      const api = await connect();
-      const {data, error} = await api.rpc('get_professional_map_profiles');
+      const data = await getPublicProfiles();
       if (sequence !== request) return;
-      if (error) throw error;
-      actorMarkers = data.map(createActorMarker);
+      actorMarkers = data.filter(hasPublicPosition).map(createActorMarker);
       everyoneLoaded = true;
       applyFilter();
+      if (requestedName && !openedActor) {
+        const requested = actorMarkers.find(({ profile }) =>
+          profile.business_name === requestedName && String(profile.city || '') === requestedCity
+          && profile.specialty === sharedPosition.get('specialite')
+          && profile.latitude === Number(latitude) && profile.longitude === Number(longitude)
+        );
+        if (requested) {
+          map.setView(requested.marker.getLatLng(), 16);
+          requested.marker.openPopup();
+          openedActor = true;
+        }
+      }
     } catch {
       if (sequence === request) {
         markers.clearLayers();

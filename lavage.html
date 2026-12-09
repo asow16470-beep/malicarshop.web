@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091a2a">
+  <title>Lavage automobile — MalicarShop</title>
+  <link rel="stylesheet" href="css/site-header.css">
+  <link rel="stylesheet" href="css/identite-malicarshop.css">
+</head>
+<body class="mcs-page mcs-page--specialite">
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__brand" href="index.html#accueil" aria-label="MalicarShop, accueil"><img src="logo-malicarshop.webp" alt="MalicarShop"></a>
+    <nav class="site-header__nav" aria-label="Navigation principale">
+      <a href="index.html#accueil">Accueil</a>
+      <a href="index.html#vehicules">Véhicules</a>
+      <a href="index.html#services" aria-current="true">Services</a>
+      <a href="index.html#carte-acteurs">Carte</a>
+      <a href="index.html#conseils">Conseils</a>
+    </nav>
+    <a class="site-header__profile" href="espace-professionnel.html?activite=lavage" aria-label="Espace professionnel"><span class="site-header__profile-icon" aria-hidden="true"></span><span class="site-header__profile-label">Espace pro</span></a>
+  </div>
+</header>
+<section class="hero mcs-service-hero">
+  <img class="mcs-service-hero__image" src="mascotte-garage.png" alt="">
+  <div class="mcs-service-hero__inner">
+    <h1>Lavage automobile</h1>
+    <p>Retrouvez les stations de lavage et les professionnels du nettoyage automobile.</p>
+  </div>
+</section>
+<main class="mcs-service-page">
+<section class="mcs-service-resultats mcs-annuaire" id="specialistes" data-specialistes="lavage" data-specialistes-vide="Aucune station de lavage validée pour le moment." aria-labelledby="specialistes-titre">
+  <h2 id="specialistes-titre">Stations de lavage validées</h2>
+  <p class="mcs-service-resultats__etat" role="status" data-specialistes-statut>Chargement des spécialistes…</p>
+  <div class="mcs-service-annonces" data-specialistes-liste aria-busy="true"></div>
+  <button class="mcs-service-appel" type="button" data-specialistes-plus hidden>Afficher plus de spécialistes</button>
+</section>
+
+<section id="annonces" class="mcs-service-resultats" data-annonces-service="lavage" data-vide="Aucune annonce publiée." aria-labelledby="annonces-titre" hidden>
+  <h2 id="annonces-titre">Annonces publiées</h2>
+  <p class="mcs-service-resultats__etat" role="status"></p>
+  <div class="mcs-service-annonces"></div>
+  <button class="mcs-service-appel" type="button" hidden>Voir plus d’annonces</button>
+</section>
+<aside class="mcs-page-info" aria-labelledby="page-info-title">
+  <h2 id="page-info-title">Choisir une formule de lavage</h2>
+  <p>Indiquez le type de véhicule et le nettoyage souhaité. Vérifiez les horaires, le tarif et la durée auprès de la station.</p>
+</aside>
+</main>
+<script defer src="js/professionnels-config.js"></script>
+<script type="module" src="js/specialistes-par-service.js"></script>
+<script type="module" src="js/annonces-par-service.js"></script>
+</body>
+</html>
