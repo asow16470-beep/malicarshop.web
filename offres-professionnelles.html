@@ -3,68 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#091a2a">
-  <title>Offres des professionnels · MalicarShop</title>
-  <link rel="stylesheet" href="css/site-header.css">
-  <link rel="stylesheet" href="css/espace-professionnel.css">
+  <meta name="robots" content="noindex, follow">
+  <title>Services MalicarShop</title>
   <link rel="stylesheet" href="css/identite-malicarshop.css">
 </head>
-<body class="mcs-page mcs-page--pro mcs-page--offres">
-<header class="site-header">
-  <div class="site-header__inner">
-    <a class="site-header__brand" href="index.html" aria-label="MalicarShop, accueil"><img src="logo-malicarshop.webp" alt="MalicarShop"></a>
-    <nav class="site-header__nav" aria-label="Navigation principale">
-      <a href="index.html#accueil">Accueil</a>
-      <a href="index.html#services">Services</a>
-      <a href="offres-professionnelles.html" aria-current="page">Offres</a>
-      <a href="index.html#carte-acteurs">Carte</a>
-      <a href="index.html#conseils">Conseils</a>
-    </nav>
-    <a class="site-header__profile" href="espace-professionnel.html" aria-label="Espace professionnel"><span class="site-header__profile-icon" aria-hidden="true"></span><span class="site-header__profile-label">Espace pro</span></a>
-  </div>
-</header>
-<section class="pro-hero">
-  <div class="pro-width">
-    <h1>Offres des professionnels</h1>
-    <p>Produits et services publiés par les établissements validés sur MalicarShop.</p>
-  </div>
-</section>
-<main class="pro-width pro-main">
-  <section class="pro-panel" aria-labelledby="filters-title">
-    <h2 id="filters-title">Rechercher une offre</h2>
-    <form id="public-filters" role="search">
-      <div class="pro-fields">
-        <label class="pro-field">Activité<select name="specialty"><option value="">Toutes les activités</option></select></label>
-        <label class="pro-field">Offre, établissement ou ville<input name="query" type="search" maxlength="100"></label>
-      </div>
-      <div class="pro-actions catalog-actions">
-        <button class="pro-button pro-primary">Rechercher</button>
-        <a class="pro-button" href="pieces-detachees.html">Chercher des pièces détachées</a>
-      </div>
-    </form>
-  </section>
-  <section aria-labelledby="results-title">
-    <h2 id="results-title">Offres disponibles</h2>
-    <p class="pro-message" id="public-status" role="status">Chargement des offres…</p>
-    <div id="public-offers" class="pro-grid"></div>
-    <button class="pro-button" type="button" id="public-more" hidden>Afficher plus d’offres</button>
-  </section>
-</main>
-<footer class="mcs-footer">
-  <div class="mcs-footer__inner">
-    <div class="mcs-footer__brand">
-      <a href="index.html#accueil" aria-label="MalicarShop, accueil"><img src="logo-malicarshop.webp" alt="MalicarShop" width="128" height="43" loading="lazy"></a>
-      <span>Le marché automobile du Mali</span>
-    </div>
-    <nav class="mcs-footer__nav" aria-label="Liens de pied de page">
-      <a href="index.html#services">Services</a>
-      <a href="offres-professionnelles.html">Offres</a>
-      <a href="espace-professionnel.html">Espace professionnel</a>
-    </nav>
-  </div>
-</footer>
-<script src="js/professionnels-config.js"></script>
-<script src="js/professionnels-api.js"></script>
-<script type="module" src="js/offres-professionnelles.js"></script>
+<body class="mcs-page">
+  <main>
+    <p>Accédez directement aux services de MalicarShop.</p>
+    <a href="index.html#services">Voir les services</a>
+  </main>
+  <script type="module">
+    import { serviceUrl } from './js/liens-services.js';
+    const params = new URLSearchParams(location.search);
+    location.replace(serviceUrl(params.get('specialite'), { query: params.get('q') }));
+  </script>
 </body>
 </html>

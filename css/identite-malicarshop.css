@@ -300,43 +300,113 @@
   text-align: left;
 }
 
-.mcs-footer__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 16px 28px;
-  align-items: center;
+.mcs-footer__nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px clamp(12px, 3vw, 30px);
   max-width: var(--mcs-width);
   margin-inline: auto;
-  padding: 21px var(--mcs-gutter);
+  padding: 12px var(--mcs-gutter);
 }
 
-.mcs-footer__brand {
-  display: grid;
-  gap: 5px;
-  min-width: 0;
-}
-
-.mcs-footer__brand a { justify-self: start; }
-.mcs-footer__brand img { display: block; width: 128px; height: auto; }
-.mcs-footer__brand span { font-size: .83rem; }
-.mcs-footer__nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .mcs-footer__nav a {
-  min-height: 41px;
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
   color: #e4edf5;
   text-decoration: none;
-  font-size: .83rem;
+  font-size: .88rem;
   font-weight: 750;
 }
+
 .mcs-footer__nav a:hover { color: #ffd577; }
-.mcs-footer__notice {
-  grid-column: 1 / -1;
-  margin: 0;
-  padding-top: 13px;
-  border-top: 1px solid #354b60;
-  color: #cedce7;
+
+.mcs-mentions-annonces {
+  margin: 12px 0 0;
+  color: var(--mcs-muted);
   font-size: .8rem;
+}
+
+.mcs-service-resultats {
+  max-width: var(--mcs-width);
+  margin-block: clamp(14px, 3vw, 26px);
+  scroll-margin-top: 18px;
+  color: var(--mcs-ink);
+}
+
+.mcs-service-resultats[hidden],
+.mcs-service-resultats [hidden] {
+  display: none !important;
+}
+
+.mcs-service-resultats h2,
+.mcs-service-resultats h3 {
+  margin: 0 0 10px;
+  color: var(--mcs-ink);
+}
+
+.mcs-service-resultats__etat {
+  margin: 0;
+  padding: 11px 13px;
+  border: 1px solid var(--mcs-line);
+  border-radius: 10px;
+  background-color: var(--mcs-surface);
+}
+
+.mcs-service-annonces {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 10px;
+}
+
+.mcs-service-annonce {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--mcs-line);
+  border-radius: 12px;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.mcs-service-annonce img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--mcs-surface);
+}
+
+.mcs-service-annonce__contenu {
+  display: grid;
+  gap: 7px;
+  padding: 13px;
+}
+
+.mcs-service-annonce__contenu p { margin: 0; }
+.mcs-service-annonce__contenu h3 { margin: 0; }
+
+.mcs-service-appel {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+  justify-self: start;
+  padding: 7px 13px;
+  border: 1px solid #c49139;
+  border-radius: 8px;
+  background: #ffe1a4;
+  color: #102234;
+  font: 800 .9rem/1.2 var(--mcs-font);
+  text-decoration: none;
+}
+
+.mcs-service-appel:hover { background: #ffce76; }
+.mcs-service-resultats > button { margin-top: 10px; }
+
+#vehicules:has([data-vehicules] .mcs-service-annonce) #empty,
+#professionnels:has([data-annonces-service] .mcs-service-annonce) #noResults {
+  display: none !important;
 }
 
 @media (max-width: 700px) {
@@ -374,10 +444,9 @@
     inset-inline-start: 42%;
   }
 
-  .mcs-footer__inner {
-    grid-template-columns: 1fr;
-    gap: 6px;
-    padding-block: 17px;
+  .mcs-footer__nav {
+    gap: 0 14px;
+    padding-block: 6px;
   }
 }
 

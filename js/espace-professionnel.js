@@ -10,7 +10,10 @@ const authLinks = [...document.querySelectorAll('[data-auth]')];
 const numberFormat = new Intl.NumberFormat('fr-FR');
 const pageSize = 20;
 const returnUrl = new URL('espace-professionnel.html', location.href);
-const entryActivity = new URL(location.href).searchParams.get('activite');
+const entryParams = new URL(location.href).searchParams;
+const entryActivity = entryParams.get('activite');
+const entryAuth = entryParams.get('connexion');
+let openPublication = entryParams.get('vue') === 'publier';
 const recoveryUrl = new URL(returnUrl);
 recoveryUrl.searchParams.set('connexion', 'recuperation');
 const uploadedTypes = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
@@ -37,7 +40,7 @@ let user;
 let profile;
 let panel = 'profile';
 let authMode = 'login';
-let recovery = new URL(location.href).searchParams.get('connexion') === 'recuperation';
+let recovery = entryAuth === 'recuperation';
 let loadedAccount;
 let offerRequest = 0;
 let offset = 0;
@@ -94,6 +97,7 @@ function displayAuth(mode, message = '') {
 }
 
 for (const link of authLinks) link.addEventListener('click', () => displayAuth(link.dataset.auth));
+if (entryAuth === 'inscription') displayAuth('signup');
 authForm.addEventListener('submit', async event => {
   event.preventDefault();
   if (!api) return;
@@ -180,7 +184,11 @@ async function showSession(account, event) {
   if (loadedAccount === user.id) return;
   loadedAccount = user.id;
   showPanel('profile');
-  await loadProfile(user.id);
+  const accountId = user.id;
+  const loaded = await loadProfile(accountId);
+  if (user?.id !== accountId || !loaded || !openPublication) return;
+  if (profile) startPublication();
+  else feedback('profile-feedback', 'Enregistrez votre profil pour pouvoir publier une annonce.');
 }
 
 async function loadProfile(accountId) {
@@ -202,6 +210,7 @@ async function loadProfile(accountId) {
     }
     updateProfileState();
     submit.disabled = false;
+    return true;
   } catch {
     if (user?.id === accountId) feedback('profile-state', 'Impossible de charger le profil. Rechargez la page pour réessayer.', true);
   }
@@ -320,7 +329,8 @@ profileForm.addEventListener('submit', async event => {
     if (user?.id !== accountId) return;
     profile = { ...values, status };
     updateProfileState();
-    feedback('profile-feedback', 'Profil enregistré. Vous pouvez gérer vos offres dans « Mes offres ».');
+    feedback('profile-feedback', 'Profil enregistré. Retrouvez vos annonces dans « Mes annonces ».');
+    if (openPublication) startPublication();
   } catch {
     if (user?.id === accountId) feedback('profile-feedback', 'Profil non enregistré. Vérifiez les champs et réessayez.', true);
   } finally {
@@ -381,7 +391,7 @@ function openEditor(offer = null) {
   filterPartCategories();
   syncOfferFields();
   byId('photo-hint').textContent = offer?.image_url ? 'Une photo est déjà enregistrée. Choisissez un fichier pour la remplacer.' : 'JPEG, PNG ou WebP, 5 Mo maximum.';
-  byId('editor-title').textContent = offer ? 'Modifier l’offre' : 'Ajouter une offre';
+  byId('editor-title').textContent = offer ? 'Modifier l’annonce' : 'Publier une annonce';
   feedback('editor-feedback');
   byId('offer-editor').hidden = false;
   byId('editor-title').focus();
@@ -389,6 +399,12 @@ function openEditor(offer = null) {
 
 offerForm.elements.category.addEventListener('change', syncOfferFields);
 offerForm.elements.vehicle_type.addEventListener('change', filterPartCategories);
+function startPublication() {
+  openPublication = false;
+  showPanel('offers');
+  openEditor();
+}
+
 byId('add-offer').addEventListener('click', () => openEditor());
 byId('cancel-offer').addEventListener('click', () => {
   byId('offer-editor').hidden = true;
@@ -498,24 +514,24 @@ async function loadOffers(newOffset, message) {
   byId('offer-pages').hidden = true;
   byId('add-offer').disabled = !profile;
   if (!profile) {
-    feedback('offers-status', 'Enregistrez votre profil avant de déposer une offre.');
+    feedback('offers-status', 'Enregistrez votre profil avant de publier une annonce.');
     return;
   }
   byId('offers-help').textContent = profile.status === 'approved'
-    ? 'Les offres deviennent visibles après validation.'
-    : 'Vous pouvez préparer vos offres pendant la vérification de votre profil.';
-  feedback('offers-status', 'Chargement des offres…');
+    ? 'Les annonces deviennent visibles après validation.'
+    : 'Vous pouvez préparer vos annonces pendant la vérification de votre profil.';
+  feedback('offers-status', 'Chargement des annonces…');
   try {
     const rows = await rpc('get_my_professional_offers', { p_offset: newOffset });
     if (request !== offerRequest || panel !== 'offers') return;
     offset = newOffset;
     byId('offer-list').append(...rows.slice(0, pageSize).map(offerCard));
-    feedback('offers-status', message || (rows.length ? '' : 'Vous n’avez pas encore déposé d’offre.'));
+    feedback('offers-status', message || (rows.length ? '' : 'Vous n’avez pas encore publié d’annonce.'));
     byId('offer-pages').hidden = !offset && rows.length <= pageSize;
     byId('offers-back').hidden = !offset;
     byId('offers-next').hidden = rows.length <= pageSize;
   } catch {
-    if (request === offerRequest) feedback('offers-status', 'Impossible de charger les offres. Ouvrez à nouveau « Mes offres » pour réessayer.', true);
+    if (request === offerRequest) feedback('offers-status', 'Impossible de charger les annonces. Ouvrez à nouveau « Mes annonces » pour réessayer.', true);
   }
 }
 

@@ -16,7 +16,7 @@
     <nav class="site-header__nav" aria-label="Navigation principale">
       <a href="index.html#accueil">Accueil</a>
       <a href="index.html#services">Services</a>
-      <a href="offres-professionnelles.html">Offres</a>
+      <a href="index.html#vehicules">Véhicules</a>
       <a href="index.html#carte-acteurs">Carte</a>
       <a href="index.html#conseils">Conseils</a>
     </nav>
@@ -49,7 +49,7 @@
     <div class="pro-dashboard-bar">
       <div class="pro-tabs" role="group" aria-label="Tableau de bord">
         <button type="button" data-panel="profile" aria-pressed="true" aria-controls="profile">Mon profil</button>
-        <button type="button" data-panel="offers" aria-pressed="false" aria-controls="offers">Mes offres</button>
+        <button type="button" data-panel="offers" aria-pressed="false" aria-controls="offers">Mes annonces</button>
       </div>
       <button type="button" class="pro-button" id="sign-out">Se déconnecter</button>
     </div>
@@ -90,7 +90,7 @@
           <h2 id="offers-title">Mes produits et services</h2>
           <p id="offers-help" class="pro-muted">Les offres deviennent visibles une fois validées.</p>
         </div>
-        <button class="pro-button pro-primary" type="button" id="add-offer">Ajouter une offre</button>
+        <button class="pro-button pro-primary" type="button" id="add-offer">Publier une annonce</button>
       </div>
       <p id="offers-status" class="pro-message" role="status" hidden></p>
       <div id="offer-list" class="pro-grid"></div>
@@ -101,7 +101,7 @@
     </section>
 
     <section id="offer-editor" class="pro-panel" aria-labelledby="editor-title" hidden>
-      <h2 id="editor-title" tabindex="-1">Ajouter une offre</h2>
+      <h2 id="editor-title" tabindex="-1">Publier une annonce</h2>
       <form id="offer-form">
         <div class="pro-fields">
           <label class="pro-field">Type d’offre<select name="category" required></select></label>
@@ -125,7 +125,7 @@
         </div>
         <label class="pro-field">Photo pour l’annonce<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"><small id="photo-hint" class="pro-muted">JPEG, PNG ou WebP, 5 Mo maximum.</small></label>
         <div class="pro-actions">
-          <button class="pro-button pro-primary" type="submit">Soumettre pour validation</button>
+          <button class="pro-button pro-primary" type="submit">Envoyer pour validation</button>
           <button class="pro-button" type="button" id="cancel-offer">Annuler</button>
         </div>
         <p id="editor-feedback" class="pro-message" role="status" hidden></p>
@@ -134,17 +134,11 @@
   </div>
 </main>
 <footer class="mcs-footer">
-  <div class="mcs-footer__inner">
-    <div class="mcs-footer__brand">
-      <a href="index.html#accueil" aria-label="MalicarShop, accueil"><img src="logo-malicarshop.webp" alt="MalicarShop" width="128" height="43" loading="lazy"></a>
-      <span>Le marché automobile du Mali</span>
-    </div>
-    <nav class="mcs-footer__nav" aria-label="Liens de pied de page">
-      <a href="index.html#services">Services</a>
-      <a href="offres-professionnelles.html">Offres</a>
-      <a href="espace-professionnel.html">Espace professionnel</a>
-    </nav>
-  </div>
+  <nav class="mcs-footer__nav" aria-label="Accès à l’espace professionnel">
+    <a href="espace-professionnel.html?connexion=inscription">Créer mon compte professionnel</a>
+    <a href="espace-professionnel.html?vue=profil">Gérer mon profil</a>
+    <a href="espace-professionnel.html?vue=publier">Publier une annonce</a>
+  </nav>
 </footer>
 <script src="js/professionnels-config.js"></script>
 <script src="js/professionnels-api.js"></script>

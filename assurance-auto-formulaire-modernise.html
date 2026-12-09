@@ -412,7 +412,14 @@ footer p { margin: 5px 0 0; font-size: 11px; }
     </dl>
   </details>
 
-  <section class="insurance-card partner" aria-labelledby="partnerTitle">
+  <section id="professionnels-inscrits" class="mcs-service-resultats" data-annonces-service="assurance" data-vide="Aucun assureur validé disponible pour le moment." aria-labelledby="professionnels-inscrits-titre" hidden>
+  <h2 id="professionnels-inscrits-titre">Assureurs inscrits</h2>
+  <p class="mcs-service-resultats__etat" role="status"></p>
+  <div class="mcs-service-annonces"></div>
+  <button class="mcs-service-appel" type="button" hidden>Voir plus d’annonces</button>
+</section>
+
+<section class="insurance-card partner" aria-labelledby="partnerTitle">
     <div>
       <h2 id="partnerTitle">Vous êtes assureur ?</h2>
       <p>Préparez votre demande de partenariat avec MalicarShop.</p>
@@ -421,17 +428,11 @@ footer p { margin: 5px 0 0; font-size: 11px; }
   </section>
 </main>
 <footer class="mcs-footer">
-  <div class="mcs-footer__inner">
-    <div class="mcs-footer__brand">
-      <a href="index.html#accueil" aria-label="MalicarShop, accueil"><img src="logo-malicarshop.webp" alt="MalicarShop" width="128" height="43" loading="lazy"></a>
-      <span>Le marché automobile du Mali</span>
-    </div>
-    <nav class="mcs-footer__nav" aria-label="Liens de pied de page">
-      <a href="index.html#services">Services</a>
-      <a href="offres-professionnelles.html">Offres</a>
-      <a href="espace-professionnel.html">Espace professionnel</a>
-    </nav>
-  </div>
+  <nav class="mcs-footer__nav" aria-label="Accès à l’espace professionnel">
+    <a href="espace-professionnel.html?connexion=inscription">Créer mon compte professionnel</a>
+    <a href="espace-professionnel.html?vue=profil">Gérer mon profil</a>
+    <a href="espace-professionnel.html?vue=publier">Publier une annonce</a>
+  </nav>
 </footer>
 
 <dialog id="partnerDialog" aria-labelledby="partnerFormTitle">
@@ -554,4 +555,6 @@ q('#partnerForm').addEventListener('submit', event => {
   q('#partnerStatus').textContent = 'Votre demande de partenariat est prête à être transmise.';
 });
 </script>
+<script defer src="js/professionnels-config.js"></script>
+<script type="module" src="js/annonces-par-service.js"></script>
 </body></html>
