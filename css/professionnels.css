@@ -72,3 +72,22 @@
 .professional-popup > * { display: block; }
 
 .professional-popup p { margin: 4px 0 0; }
+
+.professional-popup {
+  max-width: min(250px, 66vw);
+  overflow-wrap: anywhere;
+}
+
+.professional-popup__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 8px;
+}
+
+.professional-popup__actions a {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+}

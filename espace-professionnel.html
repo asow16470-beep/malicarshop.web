@@ -63,6 +63,15 @@
           <label class="pro-field">Ville<input name="city" minlength="2" maxlength="80" autocomplete="address-level2" required></label>
         </div>
         <fieldset class="pro-location">
+          <legend>Informations publiques</legend>
+          <div class="pro-fields">
+            <label class="pro-field">Téléphone professionnel<input name="business_phone" type="tel" autocomplete="tel" maxlength="25" placeholder="+223 …" required></label>
+            <label class="pro-field">Adresse ou repère (facultatif)<input name="address_hint" maxlength="160" autocomplete="street-address" placeholder="Ex. Hamdallaye, près du marché"></label>
+            <label class="pro-field">Horaires (facultatif)<input name="opening_hours" maxlength="120" placeholder="Ex. Lun–sam, 8 h–18 h"></label>
+          </div>
+          <label class="pro-field pro-profile-description">Services proposés (facultatif)<textarea name="public_description" rows="3" maxlength="420" placeholder="Décrivez brièvement vos prestations ou les produits disponibles."></textarea></label>
+        </fieldset>
+        <fieldset class="pro-location" id="profile-location">
           <legend>Position de l’établissement</legend>
           <div class="pro-actions">
             <button class="pro-button" type="button" id="gps">Utiliser ma position</button>
@@ -78,7 +87,7 @@
             </div>
           </details>
         </fieldset>
-        <label class="pro-check"><input name="consent" type="checkbox" required> J’autorise l’affichage de la position de mon établissement après validation de mon profil.</label>
+        <label class="pro-check"><input name="consent" type="checkbox" required> J’autorise la publication de cette fiche, de son téléphone et de sa position après validation.</label>
         <button class="pro-button pro-primary" type="submit">Enregistrer mon profil</button>
         <p id="profile-feedback" class="pro-message" role="status" hidden></p>
       </form>
@@ -87,16 +96,25 @@
     <section id="offers" class="pro-panel" aria-labelledby="offers-title" hidden>
       <div class="pro-row">
         <div>
-          <h2 id="offers-title">Mes produits et services</h2>
-          <p id="offers-help" class="pro-muted">Les offres deviennent visibles une fois validées.</p>
+          <h2 id="offers-title" tabindex="-1">Mes annonces</h2>
+          <p id="offers-help" class="pro-muted">Vos annonces deviennent visibles après validation.</p>
         </div>
         <button class="pro-button pro-primary" type="button" id="add-offer">Publier une annonce</button>
       </div>
+      <label class="pro-field pro-offer-filter">État des annonces
+        <select id="offers-filter">
+          <option value="">Toutes les annonces</option>
+          <option value="published">Publiées</option>
+          <option value="pending">En attente de validation</option>
+          <option value="rejected">À corriger</option>
+          <option value="sold">Retirées</option>
+        </select>
+      </label>
       <p id="offers-status" class="pro-message" role="status" hidden></p>
       <div id="offer-list" class="pro-grid"></div>
       <div id="offer-pages" class="pro-actions" hidden>
-        <button type="button" class="pro-button" id="offers-back">Offres précédentes</button>
-        <button type="button" class="pro-button" id="offers-next">Offres suivantes</button>
+        <button type="button" class="pro-button" id="offers-back">Annonces précédentes</button>
+        <button type="button" class="pro-button" id="offers-next">Annonces suivantes</button>
       </div>
     </section>
 
@@ -138,6 +156,8 @@
     <a href="espace-professionnel.html?connexion=inscription">Créer mon compte professionnel</a>
     <a href="espace-professionnel.html?vue=profil">Gérer mon profil</a>
     <a href="espace-professionnel.html?vue=publier">Publier une annonce</a>
+    <a href="espace-professionnel.html?vue=annonces&amp;etat=publiees">Gérer mes annonces publiées</a>
+    <a href="espace-professionnel.html?vue=carte">Me placer sur la carte</a>
   </nav>
 </footer>
 <script src="js/professionnels-config.js"></script>

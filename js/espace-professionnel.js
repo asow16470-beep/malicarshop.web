@@ -13,7 +13,10 @@ const returnUrl = new URL('espace-professionnel.html', location.href);
 const entryParams = new URL(location.href).searchParams;
 const entryActivity = entryParams.get('activite');
 const entryAuth = entryParams.get('connexion');
-let openPublication = entryParams.get('vue') === 'publier';
+const entryView = entryParams.get('vue');
+const offerStatus = byId('offers-filter');
+offerStatus.value = entryParams.get('etat') === 'publiees' ? 'published' : '';
+let openPublication = entryView === 'publier';
 const recoveryUrl = new URL(returnUrl);
 recoveryUrl.searchParams.set('connexion', 'recuperation');
 const uploadedTypes = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
@@ -183,12 +186,25 @@ async function showSession(account, event) {
   }
   if (loadedAccount === user.id) return;
   loadedAccount = user.id;
+  profile = null;
+  profileForm.reset();
+  setPoint(null, null);
   showPanel('profile');
   const accountId = user.id;
   const loaded = await loadProfile(accountId);
-  if (user?.id !== accountId || !loaded || !openPublication) return;
-  if (profile) startPublication();
-  else feedback('profile-feedback', 'Enregistrez votre profil pour pouvoir publier une annonce.');
+  if (user?.id !== accountId || !loaded) return;
+  if (openPublication) {
+    if (profile) startPublication();
+    else feedback('profile-feedback', 'Enregistrez votre profil pour pouvoir publier une annonce.');
+  } else if (entryView === 'annonces') {
+    showPanel('offers');
+    byId('offers-title').focus();
+  } else if (entryView === 'carte') {
+    const button = byId('show-pin-map');
+    button.focus({ preventScroll: true });
+    if (byId('pin-map').hidden) button.click();
+    byId('profile-location').scrollIntoView({ block: 'start' });
+  }
 }
 
 async function loadProfile(accountId) {
@@ -196,13 +212,15 @@ async function loadProfile(accountId) {
   submit.disabled = true;
   feedback('profile-state', 'Chargement du profil…');
   try {
-    const [data] = await rpc('get_my_professional_application');
+    const [data] = await rpc('get_my_professional_profile');
     if (user?.id !== accountId) return;
     profile = data || null;
     profileForm.reset();
     if (profile) {
-      for (const key of ['business_name', 'specialty', 'city']) profileForm.elements[key].value = profile[key];
-      profileForm.elements.consent.checked = true;
+      for (const key of ['business_name', 'specialty', 'city', 'business_phone', 'address_hint', 'opening_hours', 'public_description']) {
+        profileForm.elements[key].value = profile[key] ?? '';
+      }
+      profileForm.elements.consent.checked = Boolean(profile.business_phone);
       setPoint(profile.latitude, profile.longitude, true);
     } else {
       if (Object.hasOwn(specialties, entryActivity)) profileForm.elements.specialty.value = entryActivity;
@@ -296,7 +314,7 @@ byId('show-pin-map').addEventListener('click', async () => {
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
       }).addTo(map);
-      map.on('click', ({ latlng }) => setPoint(latlng.lat, latlng.lng));
+      map.on('click', ({ latlng }) => setPoint(latlng.lat, latlng.wrap().lng));
     }
     map.invalidateSize();
     refreshPoint(true);
@@ -314,8 +332,18 @@ profileForm.addEventListener('submit', async event => {
   if (!user) return;
   const accountId = user.id;
   const f = profileForm.elements;
-  const values = { business_name: f.business_name.value.trim(), specialty: f.specialty.value,
-    city: f.city.value.trim(), latitude: f.latitude.valueAsNumber, longitude: f.longitude.valueAsNumber };
+  const values = {
+    business_name: f.business_name.value.trim(), specialty: f.specialty.value, city: f.city.value.trim(),
+    latitude: f.latitude.valueAsNumber, longitude: f.longitude.valueAsNumber,
+    business_phone: numberForPhone(f.business_phone.value),
+    address_hint: f.address_hint.value.trim(), opening_hours: f.opening_hours.value.trim(),
+    public_description: f.public_description.value.trim()
+  };
+  if (!/^\+[1-9]\d{7,14}$/.test(values.business_phone)) {
+    feedback('profile-feedback', 'Indiquez un téléphone professionnel avec son indicatif ou un numéro malien à huit chiffres.', true);
+    f.business_phone.focus();
+    return;
+  }
   if (!Number.isFinite(values.latitude) || !Number.isFinite(values.longitude)) {
     feedback('profile-feedback', 'Indiquez la position de votre établissement avant d’enregistrer.', true);
     byId('gps').focus();
@@ -325,11 +353,14 @@ profileForm.addEventListener('submit', async event => {
   submit.disabled = true;
   try {
     const params = Object.fromEntries(Object.entries(values).map(([key, value]) => ['p_' + key, value]));
-    const status = await rpc('save_professional_application', { ...params, p_consent: f.consent.checked });
+    const status = await rpc('save_professional_profile', { ...params, p_consent: f.consent.checked });
     if (user?.id !== accountId) return;
     profile = { ...values, status };
     updateProfileState();
-    feedback('profile-feedback', 'Profil enregistré. Retrouvez vos annonces dans « Mes annonces ».');
+    const message = status === 'pending'
+      ? 'Profil enregistré et envoyé pour validation.'
+      : 'Profil enregistré.';
+    feedback('profile-feedback', message);
     if (openPublication) startPublication();
   } catch {
     if (user?.id === accountId) feedback('profile-feedback', 'Profil non enregistré. Vérifiez les champs et réessayez.', true);
@@ -376,6 +407,7 @@ function openEditor(offer = null) {
   uploaded = null;
   offerForm.reset();
   const f = offerForm.elements;
+  f.phone.value = profile.business_phone || '';
   const categories = allowedCategories(profile.specialty);
   if (offer && !categories.includes(offer.category)) categories.push(offer.category);
   options(f.category, categories.map(value => [value, categoryNames[value]]));
@@ -412,7 +444,7 @@ byId('cancel-offer').addEventListener('click', () => {
 });
 
 function numberForPhone(input) {
-  const value = input.replace(/[\s().-]/g, '');
+  const value = input.replace(/[\s().-]/g, '').replace(/^00(?=[1-9])/, '+');
   return /^\d{8}$/.test(value) ? '+223' + value : value;
 }
 
@@ -461,7 +493,10 @@ offerForm.addEventListener('submit', async event => {
     await rpc('save_professional_offer', { ...params, p_photo_url: url });
     if (user?.id !== accountId) return;
     byId('offer-editor').hidden = true;
-    await loadOffers(offset, 'Offre enregistrée et soumise pour validation.');
+    const message = editing?.status === 'published'
+      ? 'Annonce modifiée. Retrouvez-la dans « En attente de validation ».'
+      : 'Annonce enregistrée et envoyée pour validation.';
+    await loadOffers(offset, message);
   } catch (error) {
     if (user?.id !== accountId) return;
     const messages = {
@@ -496,7 +531,7 @@ function offerCard(offer) {
       withdraw.disabled = true;
       try {
         if (!await rpc('withdraw_professional_offer', { p_id: offer.id })) throw new Error();
-        if (user?.id === accountId) loadOffers(offset, 'Offre retirée.');
+        if (user?.id === accountId) loadOffers(offset, 'Annonce retirée.');
       } catch {
         if (user?.id === accountId) feedback('offers-status', 'Impossible de retirer cette offre. Réessayez.', true);
         withdraw.disabled = false;
@@ -522,11 +557,18 @@ async function loadOffers(newOffset, message) {
     : 'Vous pouvez préparer vos annonces pendant la vérification de votre profil.';
   feedback('offers-status', 'Chargement des annonces…');
   try {
-    const rows = await rpc('get_my_professional_offers', { p_offset: newOffset });
+    const filter = offerStatus.value || null;
+    const rows = await rpc('get_my_professional_offers', { p_offset: newOffset, p_status: filter });
     if (request !== offerRequest || panel !== 'offers') return;
+    if (newOffset && !rows.length) {
+      await loadOffers(Math.max(0, newOffset - pageSize), message);
+      return;
+    }
     offset = newOffset;
     byId('offer-list').append(...rows.slice(0, pageSize).map(offerCard));
-    feedback('offers-status', message || (rows.length ? '' : 'Vous n’avez pas encore publié d’annonce.'));
+    const empty = filter === 'published' ? 'Vous n’avez aucune annonce publiée.'
+      : 'Vous n’avez aucune annonce pour cet état.';
+    feedback('offers-status', message || (rows.length ? '' : empty));
     byId('offer-pages').hidden = !offset && rows.length <= pageSize;
     byId('offers-back').hidden = !offset;
     byId('offers-next').hidden = rows.length <= pageSize;
@@ -535,6 +577,7 @@ async function loadOffers(newOffset, message) {
   }
 }
 
+offerStatus.addEventListener('change', () => loadOffers(0));
 byId('offers-back').addEventListener('click', () => loadOffers(Math.max(0, offset - pageSize)));
 byId('offers-next').addEventListener('click', () => loadOffers(offset + pageSize));
 byId('sign-out').addEventListener('click', async () => {
