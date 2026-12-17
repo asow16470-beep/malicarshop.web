@@ -8,6 +8,7 @@ import { getPublicProfiles, hasPublicPosition } from './profils-publics.js';
   const locate = document.getElementById('mapLocateButton');
   const actorsStatus = document.getElementById('mapActorsStatus');
   const status = document.getElementById('mapStatus');
+  const positionLegend = document.getElementById('mapLocationLegend');
   const mapElement = document.getElementById('malicarMap');
   const filters = [...document.querySelectorAll('[data-map-filter]')];
   let actorMarkers = [];
@@ -15,6 +16,8 @@ import { getPublicProfiles, hasPublicPosition } from './profils-publics.js';
   let category = 'all';
   let request = 0;
   let openedActor = false;
+  let positionMarker;
+  let zooming = false;
 
   function showMapStatus(message) {
     status.textContent = message;
@@ -23,12 +26,26 @@ import { getPublicProfiles, hasPublicPosition } from './profils-publics.js';
 
   if (!window.L) {
     mapElement.closest('.map-canvas-wrap').hidden = true;
+    actorsStatus.hidden = true;
     document.getElementById('mapFallback').hidden = false;
     showMapStatus('La carte interactive est indisponible.');
     return;
   }
 
   const map = L.map(mapElement, {scrollWheelZoom: false}).setView([17, -3.5], 5);
+  map.on('zoomstart', () => { zooming = true; });
+  map.on('zoomend', () => { zooming = false; });
+
+  // Leaflet ignores setView while a zoom transition is in progress.
+  async function centerOn(point, level) {
+    while (zooming) {
+      await new Promise(resolve => map.once('zoomend', () => requestAnimationFrame(resolve)));
+    }
+    map.setView(point, level, {animate: false});
+  }
+
+  const actorIcon = L.divIcon({className: 'mcs-map-pin', iconSize: [30, 34], iconAnchor: [15, 34], popupAnchor: [0, -33]});
+  const positionIcon = L.divIcon({className: 'mcs-map-position', iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -16]});
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -42,7 +59,7 @@ import { getPublicProfiles, hasPublicPosition } from './profils-publics.js';
   if (!requestedName && latitude && longitude && Math.abs(Number(latitude)) <= 90 && Math.abs(Number(longitude)) <= 180) {
     const point = [Number(latitude), Number(longitude)];
     L.marker(point, {title: 'Position partagée', alt: 'Position partagée'}).addTo(map).bindPopup('Position partagée').openPopup();
-    map.setView(point, 16);
+    centerOn(point, 16);
   }
 
   function applyFilter() {
@@ -52,7 +69,9 @@ import { getPublicProfiles, hasPublicPosition } from './profils-publics.js';
     visible.forEach(actor => markers.addLayer(actor.marker));
     actorsStatus.textContent = visible.length
       ? visible.length + (visible.length === 1 ? ' établissement vérifié affiché.' : ' établissements vérifiés affichés.')
-      : 'Aucun établissement vérifié dans cette sélection.';
+      : actorMarkers.length
+        ? 'Aucun établissement validé dans cette catégorie.'
+        : 'Aucun établissement validé pour le moment.';
   }
 
   function createActorMarker(actor) {
@@ -90,7 +109,8 @@ import { getPublicProfiles, hasPublicPosition } from './profils-publics.js';
     return {
       profile: actor,
       type: actor.specialty,
-      marker: L.marker([actor.latitude, actor.longitude], {title: actor.business_name, alt: actor.business_name}).bindPopup(popup, { maxWidth: 260, maxHeight: 300 })
+      marker: L.marker([actor.latitude, actor.longitude], {icon: actorIcon, title: actor.business_name})
+        .bindPopup(popup, {maxWidth: 260, maxHeight: 300})
     };
   }
 
@@ -110,9 +130,9 @@ import { getPublicProfiles, hasPublicPosition } from './profils-publics.js';
           && profile.latitude === Number(latitude) && profile.longitude === Number(longitude)
         );
         if (requested) {
-          map.setView(requested.marker.getLatLng(), 16);
-          requested.marker.openPopup();
           openedActor = true;
+          await centerOn(requested.marker.getLatLng(), 16);
+          requested.marker.openPopup();
         }
       }
     } catch {
@@ -160,8 +180,8 @@ import { getPublicProfiles, hasPublicPosition } from './profils-publics.js';
         showMapStatus('Aucun lieu trouvé au Mali pour cette recherche.');
         return;
       }
-      map.setView([Number(place.lat), Number(place.lon)], 13);
-      showMapStatus('Carte centrée sur : ' + place.display_name);
+      await centerOn([Number(place.lat), Number(place.lon)], 13);
+      showMapStatus('Carte centrée sur ' + place.display_name + '.');
     } catch {
       showMapStatus('La recherche de lieu est indisponible. Tu peux déplacer la carte manuellement.');
     } finally {
@@ -175,6 +195,7 @@ import { getPublicProfiles, hasPublicPosition } from './profils-publics.js';
     if (event.key === 'Enter') searchPlace();
   });
   locate.addEventListener('click', () => {
+    if (!navigator.geolocation) return;
     locate.disabled = true;
     search.disabled = true;
     showMapStatus('Localisation en cours…');
@@ -183,9 +204,20 @@ import { getPublicProfiles, hasPublicPosition } from './profils-publics.js';
       locate.disabled = false;
       search.disabled = false;
     };
-    navigator.geolocation.getCurrentPosition(position => {
-      map.setView([position.coords.latitude, position.coords.longitude], 14);
-      finish('Carte centrée sur votre position.');
+    navigator.geolocation.getCurrentPosition(async position => {
+      const point = [position.coords.latitude, position.coords.longitude];
+      await centerOn(point, 14);
+      map.closePopup();
+      if (positionMarker) {
+        positionMarker.setLatLng(point);
+      } else {
+        positionMarker = L.marker(point, {
+          icon: positionIcon, title: 'Votre position', zIndexOffset: 500
+        }).addTo(map).bindPopup('Votre position');
+        positionMarker.getElement()?.setAttribute('aria-label', 'Votre position');
+      }
+      positionLegend.hidden = false;
+      finish('Votre position est indiquée par le point bleu.');
     }, () => finish('Position inaccessible. Vérifiez l’autorisation de géolocalisation.'), {timeout: 10000});
   });
 

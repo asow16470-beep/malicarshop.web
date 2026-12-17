@@ -1002,132 +1002,6 @@ main{padding:0 12px 35px}
 }
 
 
-/* Carte interactive des professionnels automobiles */
-.map-section{margin:48px 0 34px}
-.map-panel{
-  padding:16px;
-  border-radius:22px;
-  border:1px solid rgba(228,173,54,.35);
-  background:linear-gradient(145deg,#071a2c,#102e49);
-  box-shadow:0 14px 34px rgba(7,24,39,.14);
-}
-.map-tools{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:12px}
-.map-search{flex:1 1 230px}
-.map-search input{
-  width:100%;height:44px;padding:0 13px;border-radius:11px;
-  border:1px solid #d5dce4;background:#fff;color:#102030;
-}
-.map-tools .btn{min-height:44px;padding:9px 14px}
-.map-tools .btn.outline{border:1px solid #e8b943;color:#f5c451;background:transparent}
-.map-filters{display:flex;gap:7px;overflow-x:auto;padding:3px 0 12px;scrollbar-width:thin}
-.map-filter{
-  flex:0 0 auto;padding:8px 12px;border-radius:999px;
-  border:1px solid rgba(242,190,67,.45);background:rgba(255,255,255,.08);
-  color:#f6f7f8;font-size:.83rem;font-weight:700
-}
-.map-filter.active{background:#efb936;color:#102030;border-color:#efb936}
-#malicarMap{
-  width:100%;height:440px;border-radius:15px;overflow:hidden;
-  border:2px solid rgba(239,185,54,.7);z-index:1
-}
-.map-status{padding:11px 3px 0;color:#dbe4ed;font-size:.84rem;line-height:1.45}
-.map-popup-title{font-weight:800;color:#102030;margin-bottom:4px}
-.leaflet-container{font:inherit}
-@media(max-width:600px){
-  .map-section{margin:28px 0 22px}
-  .map-panel{padding:9px;border-radius:16px}
-  .map-tools{gap:6px}
-  .map-search{flex-basis:100%}
-  .map-tools .btn{flex:1;font-size:.78rem;padding:8px}
-  #malicarMap{height:330px;border-radius:12px}
-  .map-filter{font-size:.72rem;padding:7px 10px}
-}
-
-
-/* Nouvelle présentation de la carte MalicarShop */
-.map-section{margin:52px 0 40px}
-.map-heading{margin-bottom:18px}
-.map-kicker{
-  display:inline-block;margin-bottom:8px;color:#b78318;
-  font-size:.72rem;font-weight:900;letter-spacing:.13em
-}
-.map-heading h2{margin:0 0 8px;color:#0a2033;font-size:clamp(1.45rem,3vw,2rem)}
-.map-heading p{margin:0;color:#667386;line-height:1.5}
-.map-panel{
-  padding:18px;border-radius:22px;
-  border:1px solid #e0e5eb;background:#fff;
-  box-shadow:0 16px 40px rgba(7,24,39,.10)
-}
-.map-toolbar{display:flex;gap:10px;align-items:center}
-.map-search{
-  display:flex;align-items:center;gap:9px;flex:1;min-width:0;
-  padding:5px 6px 5px 13px;border:1px solid #d9e0e7;
-  border-radius:13px;background:#f8fafc;color:#8793a1
-}
-.map-search>span{font-size:1.5rem;line-height:1}
-.map-search input{
-  flex:1;min-width:0;height:39px;border:0;outline:0;
-  background:transparent;color:#102438;font-size:.94rem
-}
-.map-search button{
-  border:0;border-radius:9px;padding:10px 15px;
-  background:#09243b;color:#fff;font-weight:800
-}
-.map-locate{
-  flex:0 0 auto;padding:14px 15px;border:1px solid #e3b13c;
-  border-radius:12px;background:#fff9e9;color:#8b6414;font-weight:800
-}
-.map-filter-heading{margin:18px 0 9px;color:#26384a;font-size:.85rem;font-weight:800}
-.map-filters{
-  display:flex;gap:8px;overflow-x:auto;padding:0 0 13px;
-  scrollbar-width:thin;scrollbar-color:#e5b63f #eef1f4
-}
-.map-filter{
-  flex:0 0 auto;padding:8px 13px;border:1px solid #dce3e9;
-  border-radius:999px;background:#f7f9fb;color:#344456;
-  font-size:.82rem;font-weight:700
-}
-.map-filter.active{border-color:#e9b437;background:#f3bd3f;color:#14283a}
-.map-canvas-wrap{
-  position:relative;overflow:hidden;border:1px solid #d7e0e7;
-  border-radius:16px;background:#e8eef1
-}
-#malicarMap{
-  width:100%;height:430px;min-height:300px;
-  background:#e8eef1;z-index:1
-}
-.map-legend{
-  position:absolute;z-index:500;left:12px;bottom:12px;
-  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
-  padding:8px 11px;border:1px solid rgba(20,40,58,.1);
-  border-radius:10px;background:rgba(255,255,255,.95);
-  color:#405064;font-size:.72rem;box-shadow:0 3px 12px rgba(0,0,0,.1)
-}
-.legend-dot{display:inline-block;width:9px;height:9px;margin-right:5px;border-radius:50%;background:#e9b437}
-.map-coverage{font-weight:900;color:#a87916}
-.map-status{padding:12px 2px 0;color:#687789;font-size:.82rem;line-height:1.45}
-.leaflet-container{font:inherit}
-.leaflet-control-attribution{font-size:9px!important}
-@media(max-width:600px){
-  .map-section{margin:30px 0 24px}
-  .map-heading{padding:0 3px;margin-bottom:13px}
-  .map-heading h2{font-size:1.32rem;line-height:1.2}
-  .map-heading p{font-size:.84rem}
-  .map-panel{padding:10px;border-radius:17px}
-  .map-toolbar{align-items:stretch;flex-direction:column;gap:8px}
-  .map-search{width:100%;padding:4px 5px 4px 10px}
-  .map-search input{font-size:.82rem;height:36px}
-  .map-search button{padding:9px 11px;font-size:.76rem}
-  .map-locate{align-self:flex-start;padding:9px 12px;font-size:.78rem}
-  .map-filter-heading{margin:13px 0 7px;font-size:.78rem}
-  .map-filters{gap:6px;padding-bottom:10px}
-  .map-filter{padding:7px 10px;font-size:.72rem}
-  #malicarMap{height:310px;min-height:270px}
-  .map-legend{left:7px;bottom:7px;padding:6px 8px;font-size:.65rem}
-  .map-status{font-size:.75rem;padding-top:9px}
-}
-
-
 /* CORRECTION RESPONSIVE MOBILE — bannière d’accueil MalicarShop */
 @media screen and (max-width: 600px) {
   .hero {
@@ -1217,6 +1091,7 @@ main{padding:0 12px 35px}
  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 
 
+<link rel="stylesheet" href="css/professionnels.css">
 <link rel="stylesheet" href="css/site-header.css">
 <link rel="stylesheet" href="css/mascot-hero.css">
   <link rel="stylesheet" href="css/identite-malicarshop.css">
@@ -1365,46 +1240,53 @@ placeholder="Prix maximum (FCFA)" aria-label="Prix maximum en FCFA">
   </div>
 </section>
 
-<section id="carte-acteurs" class="map-section">
+<section id="carte-acteurs" class="map-section" aria-labelledby="mapHeading">
   <div class="map-heading">
-    <span class="map-kicker">L'ÉCOSYSTÈME AUTOMOBILE DU MALI</span>
-    <h2>Explorez les acteurs près de chez vous</h2>
-    <p>Localisez les garages, vendeurs de pièces, agences et autres professionnels.</p>
+    <h2 id="mapHeading">Professionnels près de chez vous</h2>
+    <p>Recherchez une ville au Mali ou affichez les établissements par activité.</p>
   </div>
 
   <div class="map-panel">
     <div class="map-toolbar">
       <div class="map-search">
-        <span aria-hidden="true">⌕</span>
-        <input id="mapSearchInput" type="search" placeholder="Ville, quartier ou adresse…" aria-label="Rechercher une ville, un quartier ou une adresse">
-        <button type="button" id="mapSearchButton">Rechercher</button>
+        <input id="mapSearchInput" type="search" disabled placeholder="Ville, quartier ou adresse…" aria-label="Rechercher une ville, un quartier ou une adresse">
+        <button type="button" id="mapSearchButton" disabled>Rechercher</button>
       </div>
-      <button type="button" class="map-locate" id="mapLocateButton">◎ Ma position</button>
+      <button type="button" class="map-locate" id="mapLocateButton" disabled>Ma position</button>
     </div>
 
-    <div class="map-filter-heading">Explorer par catégorie</div>
-    <div class="map-filters" aria-label="Filtrer les acteurs">
-      <button type="button" class="map-filter active" data-map-filter="all">Tous</button>
-      <button type="button" class="map-filter" data-map-filter="concessionnaire">Véhicules</button>
-      <button type="button" class="map-filter" data-map-filter="garage">Garages</button>
-      <button type="button" class="map-filter" data-map-filter="pieces">Pièces</button>
-      <button type="button" class="map-filter" data-map-filter="assurance">Assurances</button>
-      <button type="button" class="map-filter" data-map-filter="location">Location</button>
-      <button type="button" class="map-filter" data-map-filter="transport">Transport</button>
-      <button type="button" class="map-filter" data-map-filter="lavage">Lavage</button>
+    <p class="map-status" id="mapStatus" role="status" hidden></p>
+    <div class="map-filter-heading">Filtrer par activité</div>
+    <div class="map-filters" role="group" aria-label="Filtrer les acteurs">
+      <button type="button" class="map-filter active" data-map-filter="all" aria-pressed="true">Tous</button>
+      <button type="button" class="map-filter" data-map-filter="concessionnaire" aria-pressed="false">Véhicules</button>
+      <button type="button" class="map-filter" data-map-filter="garage" aria-pressed="false">Garages</button>
+      <button type="button" class="map-filter" data-map-filter="pieces" aria-pressed="false">Pièces</button>
+      <button type="button" class="map-filter" data-map-filter="assurance" aria-pressed="false">Assurances</button>
+      <button type="button" class="map-filter" data-map-filter="location" aria-pressed="false">Location</button>
+      <button type="button" class="map-filter" data-map-filter="transport" aria-pressed="false">Transport</button>
+      <button type="button" class="map-filter" data-map-filter="lavage" aria-pressed="false">Lavage</button>
+      <button type="button" class="map-filter" data-map-filter="depannage" aria-pressed="false">Dépannage</button>
     </div>
 
     <div class="map-canvas-wrap">
       <div id="malicarMap" role="application" aria-label="Carte interactive du Mali"></div>
-      <div class="map-legend">
-        <span><i class="legend-dot"></i> Professionnels référencés</span>
-        <span class="map-coverage">Mali</span>
+    </div>
+    <div class="map-meta">
+      <p class="map-status" id="mapActorsStatus" role="status">Chargement des établissements…</p>
+      <div class="map-legend" aria-label="Légende de la carte">
+        <span><i class="map-legend-dot" aria-hidden="true"></i>Établissements validés</span>
+        <span id="mapLocationLegend" hidden><i class="map-legend-dot map-legend-dot--location" aria-hidden="true"></i>Votre position</span>
       </div>
     </div>
-    <div class="map-status" id="mapStatus">
-      Les professionnels apparaîtront ici après leur inscription et la validation de leur localisation.
-    </div>
+    <a class="professional-map-fallback" id="mapFallback" href="#services" hidden>Choisir un service</a>
   </div>
+<section id="prestations-carte" class="mcs-service-resultats" data-annonces-service="" data-vide="Aucune annonce publiée pour cette activité." data-carte aria-labelledby="prestations-carte-titre" hidden>
+  <h3 id="prestations-carte-titre">Prestations des professionnels inscrits</h3>
+  <p class="mcs-service-resultats__etat" role="status"></p>
+  <div class="mcs-service-annonces"></div>
+  <button class="mcs-service-appel" type="button" hidden>Voir plus d’annonces</button>
+</section>
 </section>
 
 <section id="conseils">
@@ -1647,98 +1529,12 @@ render();
 
 </script>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script>
-
-// Carte interactive MalicarShop (OpenStreetMap + Leaflet).
-(function(){
-  const mapElement = document.getElementById('malicarMap');
-  if (!mapElement || typeof L === 'undefined') return;
-
-  const map = L.map('malicarMap', {scrollWheelZoom:false}).setView([17.0, -3.5], 5);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom:19,
-    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-  }).addTo(map);
-
-  // Aucun faux établissement n'est affiché : les marqueurs seront alimentés
-  // par les fiches professionnelles réelles (coordonnées à connecter à Supabase).
-  const actorMarkers = [];
-  let selectedType = 'all';
-
-  function updateMapStatus(message){
-    const status = document.getElementById('mapStatus');
-    if(status) status.textContent = message;
-  }
-
-  function applyMapFilter(type){
-    selectedType = type;
-    actorMarkers.forEach(item => {
-      const visible = type === 'all' || item.type === type;
-      if(visible && !map.hasLayer(item.marker)) item.marker.addTo(map);
-      if(!visible && map.hasLayer(item.marker)) map.removeLayer(item.marker);
-    });
-    const count = actorMarkers.filter(item => type === 'all' || item.type === type).length;
-    updateMapStatus(count
-      ? count + ' professionnel(s) affiché(s).'
-      : 'Aucun professionnel vérifié enregistré dans cette catégorie pour le moment.');
-  }
-
-  document.querySelectorAll('[data-map-filter]').forEach(button => {
-    button.addEventListener('click', () => {
-      document.querySelectorAll('[data-map-filter]').forEach(b => b.classList.remove('active'));
-      button.classList.add('active');
-      applyMapFilter(button.dataset.mapFilter);
-    });
-  });
-
-  async function searchMapPlace(){
-    const input = document.getElementById('mapSearchInput');
-    const query = input.value.trim();
-    if(!query){ updateMapStatus('Saisissez une ville ou une adresse à rechercher.'); return; }
-    updateMapStatus('Recherche de « ' + query + ' »…');
-    try{
-      const url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=ml&q=' + encodeURIComponent(query);
-      const response = await fetch(url, {headers:{'Accept-Language':'fr'}});
-      if(!response.ok) throw new Error('Recherche indisponible');
-      const results = await response.json();
-      if(!results.length){ updateMapStatus('Aucun lieu trouvé au Mali pour cette recherche.'); return; }
-      const place = results[0];
-      map.setView([Number(place.lat), Number(place.lon)], 13);
-      updateMapStatus('Carte centrée sur : ' + place.display_name);
-    }catch(error){
-      updateMapStatus('La recherche de lieu est momentanément indisponible. Vous pouvez déplacer la carte manuellement.');
-    }
-  }
-
-  document.getElementById('mapSearchButton').addEventListener('click', searchMapPlace);
-  document.getElementById('mapSearchInput').addEventListener('keydown', event => {
-    if(event.key === 'Enter') searchMapPlace();
-  });
-
-  document.getElementById('mapLocateButton').addEventListener('click', () => {
-    if(!navigator.geolocation){
-      updateMapStatus('La géolocalisation n’est pas prise en charge par ce navigateur.'); return;
-    }
-    updateMapStatus('Localisation en cours…');
-    navigator.geolocation.getCurrentPosition(position => {
-      map.setView([position.coords.latitude, position.coords.longitude], 14);
-      L.circleMarker([position.coords.latitude, position.coords.longitude], {
-        radius:8,color:'#fff',weight:2,fillColor:'#e9ad2f',fillOpacity:1
-      }).addTo(map).bindPopup('Votre position').openPopup();
-      updateMapStatus('Carte centrée sur votre position.');
-    }, () => updateMapStatus('Position inaccessible. Autorisez la localisation dans votre navigateur puis réessayez.'));
-  });
-
-  // Point d'intégration futur : charger ici les acteurs réels depuis Supabase,
-  // avec leurs latitude, longitude, nom, type, adresse et téléphone.
-  setTimeout(() => map.invalidateSize(true), 300);
-  window.addEventListener('resize', () => map.invalidateSize());
-})();
-
-</script>
-<script defer src="js/site-header.js"></script>
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+ integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
 <script defer src="js/professionnels-config.js"></script>
+<script defer src="js/professionnels-api.js"></script>
+<script type="module" src="js/carte-professionnels.js"></script>
+<script defer src="js/site-header.js"></script>
 <script type="module" src="js/annonces-par-service.js"></script>
 <script type="module" src="js/specialistes-par-service.js"></script>
 <script type="module" src="js/services-defilants.js"></script>
