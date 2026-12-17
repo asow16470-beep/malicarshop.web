@@ -1,6 +1,25 @@
 import { serviceUrl } from './liens-services.js';
 import { getPublicProfiles, hasPublicPosition } from './profils-publics.js';
 
+const activitySymbols = new Map([
+  ['concessionnaire', '🚘'],
+  ['garage', '🔧'],
+  ['pieces', '⚙️'],
+  ['assurance', '🛡️'],
+  ['location', '🔑'],
+  ['transport', '🚚'],
+  ['lavage', '💧'],
+  ['depannage', '🛠️']
+]);
+
+function activitySymbol(symbol) {
+  const icon = document.createElement('span');
+  icon.className = 'mcs-map-activity-icon';
+  icon.setAttribute('aria-hidden', 'true');
+  icon.textContent = symbol;
+  return icon;
+}
+
 (() => {
   const { specialties } = window.malicarshopProfessionnels;
   const input = document.getElementById('mapSearchInput');
@@ -44,7 +63,6 @@ import { getPublicProfiles, hasPublicPosition } from './profils-publics.js';
     map.setView(point, level, {animate: false});
   }
 
-  const actorIcon = L.divIcon({className: 'mcs-map-pin', iconSize: [30, 34], iconAnchor: [15, 34], popupAnchor: [0, -33]});
   const positionIcon = L.divIcon({className: 'mcs-map-position', iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -16]});
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
@@ -80,7 +98,8 @@ import { getPublicProfiles, hasPublicPosition } from './profils-publics.js';
     const title = document.createElement('strong');
     title.textContent = actor.business_name;
     const details = document.createElement('p');
-    details.textContent = specialties[actor.specialty] + ' · ' + actor.city;
+    const activity = specialties[actor.specialty] || 'Établissement';
+    details.textContent = activity + ' · ' + actor.city;
     const offers = document.createElement('a');
     offers.href = serviceUrl(actor.specialty, { business: actor.business_name });
     offers.textContent = 'Voir la fiche dans le service';
@@ -106,12 +125,17 @@ import { getPublicProfiles, hasPublicPosition } from './profils-publics.js';
     }
     actions.append(offers);
     popup.append(actions);
-    return {
-      profile: actor,
-      type: actor.specialty,
-      marker: L.marker([actor.latitude, actor.longitude], {icon: actorIcon, title: actor.business_name})
-        .bindPopup(popup, {maxWidth: 260, maxHeight: 300})
-    };
+    const icon = L.divIcon({
+      className: 'mcs-map-pin',
+      html: activitySymbol(activitySymbols.get(actor.specialty) || '•'),
+      iconSize: [36, 42],
+      iconAnchor: [18, 42],
+      popupAnchor: [0, -42]
+    });
+    const marker = L.marker([actor.latitude, actor.longitude], {icon, title: actor.business_name})
+      .bindPopup(popup, {maxWidth: 260, maxHeight: 300});
+    marker.on('add', () => marker.getElement()?.setAttribute('aria-label', actor.business_name + ' · ' + activity));
+    return {profile: actor, type: actor.specialty, marker};
   }
 
   async function loadProfiles() {
@@ -143,15 +167,19 @@ import { getPublicProfiles, hasPublicPosition } from './profils-publics.js';
     }
   }
 
-  filters.forEach(button => button.addEventListener('click', () => {
-    category = button.dataset.mapFilter;
-    for (const item of filters) {
-      const selected = item === button;
-      item.classList.toggle('active', selected);
-      item.setAttribute('aria-pressed', String(selected));
-    }
-    applyFilter();
-  }));
+  filters.forEach(button => {
+    const symbol = activitySymbols.get(button.dataset.mapFilter);
+    if (symbol) button.prepend(activitySymbol(symbol));
+    button.addEventListener('click', () => {
+      category = button.dataset.mapFilter;
+      for (const item of filters) {
+        const selected = item === button;
+        item.classList.toggle('active', selected);
+        item.setAttribute('aria-pressed', String(selected));
+      }
+      applyFilter();
+    });
+  });
 
   const initialFilter = sharedPosition.get('specialite');
   filters.find(button => button.dataset.mapFilter === initialFilter)?.click();
