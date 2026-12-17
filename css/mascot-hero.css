@@ -32,6 +32,76 @@
   text-wrap: balance;
 }
 
+.home-drive {
+  --drive-height: clamp(62px, 7vw, 94px);
+  --drive-car-width: clamp(92px, 12vw, 148px);
+  --drive-search-overlap: 48px;
+  --drive-inset: max(16px, calc((100% - 1180px) / 2));
+  position: relative;
+  height: calc(var(--drive-height) + var(--drive-search-overlap));
+  overflow: hidden;
+  background: linear-gradient(180deg, #0b1e30, #152e44 50%, #0b1e30);
+  pointer-events: none;
+}
+
+.home-drive::before {
+  position: absolute;
+  inset-inline: var(--drive-inset);
+  bottom: calc(var(--drive-search-overlap) + 8px);
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #dca847 0 19px, transparent 19px 33px);
+  opacity: .56;
+  content: "";
+}
+
+.home-drive__motion {
+  position: absolute;
+  inset-inline: var(--drive-inset);
+  height: var(--drive-height);
+  animation: malicarshop-drive 4.6s cubic-bezier(.4, 0, .25, 1) both;
+}
+
+.home-drive__car {
+  position: absolute;
+  right: 0;
+  bottom: 8px;
+  display: block;
+  width: var(--drive-car-width);
+  height: auto;
+  filter: drop-shadow(0 4px 4px #061421b0);
+}
+
+.home-drive__motion::before {
+  position: absolute;
+  right: -30px;
+  bottom: calc(8px + var(--drive-car-width) * .23);
+  width: 43px;
+  height: 13px;
+  background: linear-gradient(90deg, #ffe7a8b3, transparent);
+  clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 62%);
+  opacity: 0;
+  animation: malicarshop-drive-lights 4.6s ease both;
+  content: "";
+}
+
+@keyframes malicarshop-drive {
+  from { transform: translateX(calc(var(--drive-car-width) - 100%)); }
+  to { transform: translateX(0); }
+}
+
+@keyframes malicarshop-drive-lights {
+  0%, 100% { opacity: 0; }
+  20%, 75% { opacity: .8; }
+}
+
+@media (max-width: 600px) {
+  .home-drive { --drive-search-overlap: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-drive__motion, .home-drive__motion::before { animation: none; }
+}
+
 .mascot-hero--garage {
   --mascot-width: 65%;
   --mascot-position: 57% top;
