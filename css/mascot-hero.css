@@ -37,32 +37,53 @@
   --drive-car-width: clamp(92px, 12vw, 148px);
   --drive-search-overlap: 48px;
   --drive-inset: max(16px, calc((100% - 1180px) / 2));
+  --drive-duration: 4.6s;
+  --drive-beam-length: clamp(48px, 8vw, 100px);
   position: relative;
+  isolation: isolate;
   height: calc(var(--drive-height) + var(--drive-search-overlap));
   overflow: hidden;
-  background: linear-gradient(180deg, #0b1e30, #152e44 50%, #0b1e30);
+  background:
+    radial-gradient(ellipse at 78% 28%, #15658072, transparent 53%),
+    linear-gradient(180deg, #081a2a, #102a44 58%, #0b1e30);
   pointer-events: none;
 }
 
 .home-drive::before {
   position: absolute;
+  inset: 6px -10% auto;
+  height: calc(var(--drive-height) - 4px);
+  background:
+    repeating-linear-gradient(90deg, #67dcff2b 0 1px, transparent 1px 36px),
+    repeating-linear-gradient(0deg, #67dcff3d 0 1px, transparent 1px 11px);
+  mask-image: linear-gradient(180deg, transparent 4%, #000 76%);
+  transform: perspective(140px) rotateX(35deg);
+  transform-origin: center top;
+  content: "";
+}
+
+.home-drive::after {
+  position: absolute;
   inset-inline: var(--drive-inset);
   bottom: calc(var(--drive-search-overlap) + 8px);
   height: 2px;
-  background: repeating-linear-gradient(90deg, #dca847 0 19px, transparent 19px 33px);
-  opacity: .56;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #66e7ff 22%, #ffd573 67%, transparent);
+  box-shadow: 0 0 9px #56dcff85;
   content: "";
 }
 
 .home-drive__motion {
   position: absolute;
+  z-index: 1;
   inset-inline: var(--drive-inset);
   height: var(--drive-height);
-  animation: malicarshop-drive 4.6s cubic-bezier(.4, 0, .25, 1) both;
+  animation: malicarshop-drive var(--drive-duration) both;
 }
 
 .home-drive__car {
   position: absolute;
+  z-index: 1;
   right: 0;
   bottom: 8px;
   display: block;
@@ -73,25 +94,58 @@
 
 .home-drive__motion::before {
   position: absolute;
-  right: -30px;
+  right: calc(7px - var(--drive-beam-length));
   bottom: calc(8px + var(--drive-car-width) * .23);
-  width: 43px;
-  height: 13px;
-  background: linear-gradient(90deg, #ffe7a8b3, transparent);
-  clip-path: polygon(0 40%, 100% 0, 100% 100%, 0 62%);
+  width: var(--drive-beam-length);
+  height: 18px;
+  background: linear-gradient(90deg, #f0feffcd, #6be6ff4d 43%, transparent 94%);
+  clip-path: polygon(0 42%, 100% 0, 100% 100%, 0 58%);
   opacity: 0;
-  animation: malicarshop-drive-lights 4.6s ease both;
+  animation: malicarshop-drive-lights var(--drive-duration) ease both;
+  content: "";
+}
+
+.home-drive__motion::after {
+  position: absolute;
+  right: calc(var(--drive-car-width) - 10px);
+  bottom: 10px;
+  width: clamp(72px, 21vw, 245px);
+  height: 22px;
+  background:
+    linear-gradient(90deg, transparent, #85efff) right 7px / 100% 2px no-repeat,
+    linear-gradient(90deg, transparent, #ffd06d) right 2px / 71% 1px no-repeat,
+    linear-gradient(90deg, transparent, #6ae5ffb8) right 14px / 86% 2px no-repeat;
+  filter: drop-shadow(0 0 4px #67e8ffb3);
+  opacity: 0;
+  transform-origin: right center;
+  animation: malicarshop-drive-trail var(--drive-duration) ease both;
   content: "";
 }
 
 @keyframes malicarshop-drive {
-  from { transform: translateX(calc(var(--drive-car-width) - 100%)); }
-  to { transform: translateX(0); }
+  0% {
+    transform: translateX(calc(var(--drive-car-width) - 100%));
+    animation-timing-function: cubic-bezier(.51, 0, .8, .66);
+  }
+  25% {
+    transform: translateX(calc(var(--drive-car-width) * .83 - 83%));
+    animation-timing-function: linear;
+  }
+  73% {
+    transform: translateX(calc(var(--drive-car-width) * .12 - 12%));
+    animation-timing-function: cubic-bezier(.16, .62, .29, 1);
+  }
+  100% { transform: translateX(0); }
 }
 
 @keyframes malicarshop-drive-lights {
   0%, 100% { opacity: 0; }
-  20%, 75% { opacity: .8; }
+  20%, 78% { opacity: .87; }
+}
+
+@keyframes malicarshop-drive-trail {
+  0%, 100% { opacity: 0; transform: scaleX(.18); }
+  26%, 76% { opacity: .93; transform: scaleX(1); }
 }
 
 @media (max-width: 600px) {
@@ -99,7 +153,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-drive__motion, .home-drive__motion::before { animation: none; }
+  .home-drive__motion, .home-drive__motion::before, .home-drive__motion::after { animation: none; }
 }
 
 .mascot-hero--garage {
