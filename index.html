@@ -1151,6 +1151,7 @@ main{padding:0 12px 35px}
       <a href="#vehicules">Véhicules</a>
       <a href="#services">Services</a>
       <a href="#carte-acteurs">Carte</a>
+      <a href="#conseils">Conseils</a>
     </nav>
     <a class="site-header__profile" href="espace-professionnel.html" id="profileOpen" aria-label="Espace professionnel" title="Espace professionnel"><span class="site-header__profile-icon" aria-hidden="true"></span><span class="site-header__profile-label">Espace pro</span></a>
   </div>
@@ -1336,6 +1337,39 @@ placeholder="Prix maximum (FCFA)" aria-label="Prix maximum en FCFA">
 </section>
 </section>
 
+<section class="home-guides" id="conseils" aria-labelledby="conseils-titre">
+  <header class="home-guides__heading">
+    <h2 id="conseils-titre">Conseils auto au Mali</h2>
+    <p>Acheter, entretenir et utiliser un véhicule au Mali. Trois conseils à retrouver toutes les 48 heures.</p>
+    <p class="home-guides__rotation" hidden>Prochaine sélection le <time id="next-advice-date"></time>, heure de Bamako.</p>
+  </header>
+  <div class="home-guides__grid">
+    <article class="home-guide home-guide--purchase">
+      <div class="home-guide__photo"><img src="service-location.webp" width="508" height="412" alt="" loading="lazy" decoding="async"></div>
+      <div class="home-guide__content">
+        <h3>Occasion importée au Mali</h3>
+        <p>Rapprochez le numéro de châssis du véhicule de ses documents. Demandez les justificatifs de dédouanement et le coût total en FCFA avant de verser un acompte.</p>
+        <a class="home-guide__link" href="#vehicules">Voir les véhicules <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="home-guide">
+      <div class="home-guide__photo"><img src="service-garage.webp" width="506" height="412" alt="" loading="lazy" decoding="async"></div>
+      <div class="home-guide__content">
+        <h3>Entretenir son véhicule en période de poussière</h3>
+        <p>Après des trajets fréquents sur piste ou en période d’harmattan, faites contrôler le filtre à air. Suivez les préconisations du constructeur pour son remplacement.</p>
+        <a class="home-guide__link" href="garages.html#garage-recherche">Trouver un garage <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="home-guide">
+      <div class="home-guide__photo"><img src="service-assurance.webp" width="765" height="350" alt="" loading="lazy" decoding="async"></div>
+      <div class="home-guide__content">
+        <h3>Comparer les assurances sur une même durée</h3>
+        <p>Relevez l’usage du véhicule et sa puissance fiscale ou sa cylindrée. Pour comparer les tarifs des assureurs partenaires, gardez la même formule et la même durée.</p>
+        <a class="home-guide__link" href="assurance-auto-formulaire-modernise.html#devis">Simuler une assurance <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  </div>
+</section>
 </main>
 
 <div class="modal-backdrop" id="detailModal">
@@ -1568,6 +1602,7 @@ render();
 <script type="module" src="js/annonces-par-service.js"></script>
 <script type="module" src="js/specialistes-par-service.js"></script>
 <script type="module" src="js/services-defilants.js"></script>
+<script type="module" src="js/conseils-mali.js"></script>
 <script type="module" src="js/animation-bas-accueil.js"></script>
 <footer class="mcs-social-footer home-footer" id="pied-de-page">
   <div class="home-footer__wrap">
@@ -1579,6 +1614,7 @@ render();
         <a href="#vehicules">Véhicules</a>
         <a href="#services">Services</a>
         <a href="#carte-acteurs">Carte</a>
+        <a href="#conseils">Conseils</a>
       </nav>
       <a class="home-footer__professional" href="espace-professionnel.html">Espace professionnel <span aria-hidden="true">→</span></a>
     </div>
