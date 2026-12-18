@@ -1,4 +1,5 @@
 import { categoriesForVehicle, conditions, availability } from './catalogue-pieces.js';
+import { openInsuranceTariffs, setInsuranceTariffAccount } from './tarifs-assureur.js';
 
 const { client, specialties } = window.malicarshopProfessionnels;
 const byId = id => document.getElementById(id);
@@ -152,12 +153,14 @@ function showPanel(name) {
   panel = name;
   byId('profile').hidden = name !== 'profile';
   byId('offers').hidden = name !== 'offers';
+  byId('insurance-tariffs').hidden = name !== 'tarifs';
   if (name !== 'offers') byId('offer-editor').hidden = true;
   for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab.dataset.panel === name));
   if (name === 'offers') {
     showDraftDownloads();
     loadOffers(0);
   }
+  if (name === 'tarifs') openInsuranceTariffs();
 }
 
 for (const tab of tabs) tab.addEventListener('click', () => showPanel(tab.dataset.panel));
@@ -173,6 +176,7 @@ async function showSession(account, event) {
     return;
   }
   if (!user) {
+    setInsuranceTariffAccount();
     loadedAccount = null;
     profile = null;
     ++offerRequest;
@@ -190,6 +194,7 @@ async function showSession(account, event) {
   }
   if (loadedAccount === user.id) return;
   loadedAccount = user.id;
+  setInsuranceTariffAccount();
   profile = null;
   profileForm.reset();
   setPoint(null, null);
@@ -236,6 +241,7 @@ async function loadProfile(accountId) {
 }
 
 function updateProfileState() {
+  setInsuranceTariffAccount(api, user?.id, profile);
   feedback('profile-state', profile
     ? statuses[profile.status] + ' · ' + specialties[profile.specialty]
     : 'Renseignez votre établissement pour déposer vos produits et services.');

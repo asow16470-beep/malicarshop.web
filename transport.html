@@ -17,8 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="css/site-header.css">
   <link rel="stylesheet" href="css/identite-malicarshop.css">
+  <link rel="stylesheet" href="css/parcours-services.css">
 </head>
-<body class="mcs-page mcs-page--specialite">
+<body class="mcs-page mcs-page--specialite service-transport">
 <header class="site-header">
   <div class="site-header__inner">
     <a class="site-header__brand" href="index.html#accueil" aria-label="MalicarShop, accueil"><img src="logo-malicarshop.webp" alt="MalicarShop"></a>
@@ -40,7 +41,35 @@
   </div>
 </section>
 <main class="mcs-service-page">
-<section class="mcs-service-resultats mcs-annuaire" id="specialistes" data-specialistes="transport" data-specialistes-vide="Aucun transporteur validé pour le moment." aria-labelledby="specialistes-titre">
+<section class="service-tool" id="transport-search" data-illustration aria-labelledby="transport-title">
+  <header class="service-tool-header">
+    <div><h2 id="transport-title">Préparer un trajet</h2><p class="service-muted">Trouvez un transporteur inscrit dans la ville de départ et préparez votre demande.</p></div>
+    <img src="service-transport.webp" alt="">
+  </header>
+  <form data-directory="specialistes">
+    <div class="service-grid" style="--service-cols: 4">
+      <label>Ville de départ<input name="city" minlength="2" maxlength="80" placeholder="Ex. Bamako" required></label>
+      <label>Ville de destination<input name="destination" minlength="2" maxlength="80" placeholder="Ex. Sikasso" required></label>
+      <label>Véhicule à transporter<select name="vehicle"><option>Voiture</option><option>Utilitaire</option><option>Moto</option><option>Autre véhicule</option></select></label>
+      <label>Date souhaitée (facultatif)<input name="plan" type="date"></label>
+    </div>
+    <div class="service-actions">
+      <button class="service-button service-button-primary" type="submit">Préparer ma demande</button>
+      <a class="service-button" href="#specialistes">Voir les transporteurs</a>
+    </div>
+  </form>
+  <section id="service-route-preview" class="service-route-preview" aria-labelledby="service-route-title" tabindex="-1" hidden>
+    <h3 id="service-route-title">Votre demande de transport</h3>
+    <label class="service-note-label">Message pour le transporteur<textarea id="service-route-text" rows="5" readonly></textarea></label>
+    <div class="service-actions">
+      <button class="service-button" type="button" id="service-route-copy">Copier le message</button>
+      <a class="service-button" href="#specialistes">Choisir un transporteur</a>
+    </div>
+    <p role="status" id="service-route-status"></p>
+  </section>
+</section>
+
+<section class="mcs-service-resultats mcs-annuaire" id="specialistes" tabindex="-1" data-specialistes="transport" data-specialistes-vide="Aucun transporteur validé pour le moment." aria-labelledby="specialistes-titre">
   <h2 id="specialistes-titre">Transporteurs validés</h2>
   <p class="mcs-service-resultats__etat" role="status" data-specialistes-statut>Chargement des spécialistes…</p>
   <div class="mcs-service-annonces" data-specialistes-liste aria-busy="true"></div>
@@ -48,7 +77,7 @@
 </section>
 
 <section id="annonces" class="mcs-service-resultats" data-annonces-service="transport" data-vide="Aucune annonce publiée." aria-labelledby="annonces-titre" hidden>
-  <h2 id="annonces-titre">Annonces publiées</h2>
+  <h2 id="annonces-titre">Offres de transport publiées</h2>
   <p class="mcs-service-resultats__etat" role="status"></p>
   <div class="mcs-service-annonces"></div>
   <button class="mcs-service-appel" type="button" hidden>Voir plus d’annonces</button>
@@ -61,5 +90,6 @@
 <script defer src="js/professionnels-config.js"></script>
 <script type="module" src="js/specialistes-par-service.js"></script>
 <script type="module" src="js/annonces-par-service.js"></script>
+<script type="module" src="js/outils-services.js"></script>
 </body>
 </html>

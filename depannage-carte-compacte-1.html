@@ -161,6 +161,7 @@ footer { padding: 18px; border-top: 1px solid var(--line); color: var(--muted); 
 </style>
 <link rel="stylesheet" href="css/site-header.css">
   <link rel="stylesheet" href="css/identite-malicarshop.css">
+  <link rel="stylesheet" href="css/parcours-services.css">
 </head><body class="mcs-page mcs-page--service mcs-page--roadside"><header class="site-header">
   <div class="site-header__inner">
     <a class="site-header__brand" href="index.html#accueil" aria-label="MalicarShop, accueil">
@@ -190,6 +191,10 @@ footer { padding: 18px; border-top: 1px solid var(--line); color: var(--muted); 
     <a href="tel:18" aria-label="Appeler les pompiers au 18">Appeler les pompiers · 18</a>
   </div>
 
+  <div class="service-fast-path">
+    <strong>Besoin d’un dépanneur maintenant ?</strong>
+    <a href="#depanneurs">Appeler un dépanneur validé</a>
+  </div>
   <section class="roadside-card" aria-labelledby="assistanceTitle">
     <h2 id="assistanceTitle">Demander un dépannage</h2>
     <form id="requestForm">
@@ -197,7 +202,7 @@ footer { padding: 18px; border-top: 1px solid var(--line); color: var(--muted); 
         <button class="btn gold" id="locate" type="button">Utiliser ma position GPS</button>
         <button class="btn secondary" id="clearPosition" type="button" hidden>Retirer le point</button>
       </div>
-      <p id="locationStatus" role="status">Vous pouvez aussi indiquer un repère.</p>
+      <p id="locationStatus" role="status">Le GPS permet de trier les dépanneurs proches. Un repère suffit pour préparer un message.</p>
       <div class="fields">
         <label>Ville, quartier ou repère
           <input id="landmark" type="text" maxlength="160" placeholder="Ex. Badalabougou, près du pont">
@@ -248,6 +253,7 @@ footer { padding: 18px; border-top: 1px solid var(--line); color: var(--muted); 
 
 <section class="mcs-service-resultats mcs-annuaire" id="depanneurs" data-specialistes="depannage" data-specialistes-vide="Aucun dépanneur validé pour le moment." aria-labelledby="depanneurs-titre">
   <h2 id="depanneurs-titre">Dépanneurs validés</h2>
+  <p class="service-muted" id="roadside-order" hidden>Les dépanneurs géolocalisés les plus proches apparaissent en premier. Confirmez la disponibilité par téléphone.</p>
   <p class="mcs-service-resultats__etat" role="status" data-specialistes-statut>Chargement des spécialistes…</p>
   <div class="mcs-service-annonces" data-specialistes-liste aria-busy="true"></div>
   <button class="mcs-service-appel" type="button" data-specialistes-plus hidden>Afficher plus de spécialistes</button>
@@ -316,6 +322,12 @@ function setPoint(latitude, longitude, label) {
   clearPosition.hidden = false;
   showPoint();
   clearPreview();
+  sortProviders();
+}
+
+function sortProviders() {
+  $('roadside-order').hidden = !point;
+  $('depanneurs').dispatchEvent(new CustomEvent('service:recherche', { detail: point ? { position: point } : null }));
 }
 
 locate.addEventListener('click', () => {
@@ -346,6 +358,7 @@ clearPosition.addEventListener('click', () => {
   marker = undefined;
   clearPosition.hidden = true;
   locationStatus.textContent = 'Point retiré. Vous pouvez saisir un repère.';
+  sortProviders();
   clearPreview();
   landmark.focus();
 });
