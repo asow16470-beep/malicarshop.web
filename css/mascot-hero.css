@@ -44,8 +44,8 @@
   height: calc(var(--drive-height) + var(--drive-search-overlap));
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 78% 28%, #15658072, transparent 53%),
-    linear-gradient(180deg, #081a2a, #102a44 58%, #0b1e30);
+    radial-gradient(ellipse at 78% 28%, color-mix(in srgb, var(--mcs-gold) 20%, transparent), transparent 53%),
+    linear-gradient(180deg, var(--mcs-navy), var(--mcs-ink) 58%, var(--mcs-navy));
   pointer-events: none;
 }
 
@@ -54,8 +54,8 @@
   inset: 6px -10% auto;
   height: calc(var(--drive-height) - 4px);
   background:
-    repeating-linear-gradient(90deg, #67dcff2b 0 1px, transparent 1px 36px),
-    repeating-linear-gradient(0deg, #67dcff3d 0 1px, transparent 1px 11px);
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--mcs-gold) 15%, transparent) 0 1px, transparent 1px 36px),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--mcs-gold) 24%, transparent) 0 1px, transparent 1px 11px);
   mask-image: linear-gradient(180deg, transparent 4%, #000 76%);
   transform: perspective(140px) rotateX(35deg);
   transform-origin: center top;
@@ -68,8 +68,8 @@
   bottom: calc(var(--drive-search-overlap) + 8px);
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, transparent, #66e7ff 22%, #ffd573 67%, transparent);
-  box-shadow: 0 0 9px #56dcff85;
+  background: linear-gradient(90deg, transparent, var(--mcs-gold) 22%, var(--mcs-gold-dark) 67%, transparent);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--mcs-gold) 50%, transparent);
   content: "";
 }
 
@@ -89,7 +89,7 @@
   display: block;
   width: var(--drive-car-width);
   height: auto;
-  filter: drop-shadow(0 4px 4px #061421b0);
+  filter: drop-shadow(0 4px 4px color-mix(in srgb, var(--mcs-navy) 68%, transparent));
 }
 
 .home-drive__motion::before {
@@ -98,7 +98,7 @@
   bottom: calc(8px + var(--drive-car-width) * .23);
   width: var(--drive-beam-length);
   height: 18px;
-  background: linear-gradient(90deg, #f0feffcd, #6be6ff4d 43%, transparent 94%);
+  background: linear-gradient(90deg, #fffc, color-mix(in srgb, var(--mcs-gold) 31%, transparent) 43%, transparent 94%);
   clip-path: polygon(0 42%, 100% 0, 100% 100%, 0 58%);
   opacity: 0;
   animation: malicarshop-drive-lights var(--drive-duration) ease both;
@@ -112,10 +112,10 @@
   width: clamp(72px, 21vw, 245px);
   height: 22px;
   background:
-    linear-gradient(90deg, transparent, #85efff) right 7px / 100% 2px no-repeat,
-    linear-gradient(90deg, transparent, #ffd06d) right 2px / 71% 1px no-repeat,
-    linear-gradient(90deg, transparent, #6ae5ffb8) right 14px / 86% 2px no-repeat;
-  filter: drop-shadow(0 0 4px #67e8ffb3);
+    linear-gradient(90deg, transparent, var(--mcs-gold)) right 7px / 100% 2px no-repeat,
+    linear-gradient(90deg, transparent, var(--mcs-gold-dark)) right 2px / 71% 1px no-repeat,
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--mcs-gold) 72%, transparent)) right 14px / 86% 2px no-repeat;
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--mcs-gold) 68%, transparent));
   opacity: 0;
   transform-origin: right center;
   animation: malicarshop-drive-trail var(--drive-duration) ease both;
