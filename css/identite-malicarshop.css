@@ -558,3 +558,45 @@
   .mcs-service-hero__inner p { font-size: .87rem; }
   .mcs-service-hero__image { object-position: right 42%; }
 }
+
+.mcs-social-footer {
+  padding: 24px var(--mcs-gutter);
+  background: var(--mcs-navy);
+  color: #fff;
+  text-align: center;
+}
+
+.mcs-social-footer p {
+  margin: 0 0 12px;
+  font-weight: 700;
+}
+
+.mcs-social-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.mcs-social-footer__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  color: var(--mcs-gold);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mcs-social-footer__links a:hover,
+.mcs-social-footer__links a:focus-visible {
+  background: var(--mcs-gold);
+  color: var(--mcs-navy);
+}
+
+.mcs-social-footer__links a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
