@@ -130,12 +130,12 @@
 
   <section id="international" class="parts-panel" aria-labelledby="international-title" hidden>
     <h2 id="international-title">Produits sur Amazon et Alibaba</h2>
-    <p class="parts-hint">Vérifiez le prix, le stock, la compatibilité et la livraison au Mali sur le site marchand.</p>
+    <p class="parts-hint">Demandez un devis pour vérifier le prix, la disponibilité et la livraison au Mali.</p>
     <p class="parts-hint" id="external-parts-status" role="status" hidden></p>
     <div class="parts-grid" id="external-parts-grid"></div>
     <div class="parts-actions">
-      <a class="parts-button" id="searchAmazon" href="https://www.amazon.com/s?k=auto+parts" target="_blank" rel="noopener noreferrer">Rechercher sur Amazon ↗</a>
-      <a class="parts-button" id="searchAlibaba" href="https://www.alibaba.com/trade/search?SearchText=auto+parts" target="_blank" rel="noopener noreferrer">Rechercher sur Alibaba ↗</a>
+      <button class="parts-button" type="button" id="import-request-new">Demander une autre pièce</button>
+      <button class="parts-button" type="button" id="import-request-show">Mes demandes et devis</button>
     </div>
     <details>
       <summary>Estimer le coût d’une importation</summary>
@@ -151,21 +151,45 @@
         </div>
       </form>
     </details>
-    <details>
-      <summary>Préparer une demande d’importation</summary>
-      <form id="intlRequest">
-        <div class="parts-fields">
-          <label class="parts-field">Pièce et référence<input name="part" required></label>
-          <label class="parts-field">Véhicule et année<input name="car" required></label>
-          <label class="parts-field">Quantité<input name="qty" type="number" min="1" value="1" required></label>
-          <label class="parts-field">Lien du produit (facultatif)<input name="link" type="url"></label>
+    <section id="import-request" class="parts-import" aria-labelledby="import-title" hidden>
+      <h2 id="import-title" tabindex="-1">Demande de devis</h2>
+      <p class="parts-hint" id="import-selected" hidden></p>
+      <form id="import-login" hidden>
+        <p class="parts-hint">Connectez-vous pour envoyer et retrouver vos demandes.</p>
+        <div class="parts-fields parts-import-fields">
+          <label class="parts-field">Adresse e-mail<input name="email" type="email" autocomplete="email" required></label>
+          <label class="parts-field">Mot de passe<input name="password" type="password" autocomplete="current-password" required></label>
         </div>
-        <label class="parts-field">Précisions<textarea name="notes"></textarea></label>
         <div class="parts-actions">
-          <button class="parts-button parts-primary">Télécharger la demande</button>
+          <button class="parts-button parts-primary" type="submit" id="import-login-submit">Se connecter</button>
+          <button class="parts-button" type="button" id="import-auth-mode">Créer un compte</button>
+          <a class="parts-button" href="espace-professionnel.html#login">Mot de passe oublié</a>
         </div>
       </form>
-    </details>
+      <form id="intlRequest" hidden>
+        <div class="parts-fields parts-import-fields">
+          <label class="parts-field">Pièce et référence<input name="part" maxlength="160" minlength="2" required></label>
+          <label class="parts-field">Véhicule et année (facultatif)<input name="vehicle" maxlength="160"></label>
+          <label class="parts-field">Ville de livraison<input name="city" maxlength="80" minlength="2" required></label>
+          <label class="parts-field">Quantité<input name="quantity" type="number" min="1" max="1000" value="1" required></label>
+        </div>
+        <label class="parts-field">Précisions (facultatif)<textarea name="notes" maxlength="600" rows="2"></textarea></label>
+        <div class="parts-actions">
+          <button class="parts-button parts-primary" type="submit">Envoyer la demande</button>
+        </div>
+      </form>
+      <p class="parts-hint" id="import-feedback" role="status" hidden></p>
+      <section id="import-history" aria-labelledby="import-history-title" hidden>
+        <h3 id="import-history-title">Mes demandes et devis</h3>
+        <div class="parts-actions">
+          <button class="parts-button" type="button" id="import-reload">Actualiser le suivi</button>
+          <button class="parts-button" type="button" id="import-sign-out">Se déconnecter</button>
+        </div>
+        <p class="parts-hint" id="import-history-status" role="status"></p>
+        <div class="parts-grid" id="import-history-items"></div>
+        <button class="parts-button" type="button" id="import-history-more" hidden>Voir les demandes précédentes</button>
+      </section>
+    </section>
   </section>
 
 
@@ -181,8 +205,9 @@
   <p>Relevez si possible la référence constructeur (OEM) sur l’ancienne pièce ou dans la documentation du véhicule. Avant d’acheter, vérifiez la compatibilité et les conditions de livraison.</p>
 </aside>
 </main>
+<script src="js/professionnels-config.js"></script>
+<script src="js/professionnels-api.js"></script>
 <script src="js/pieces-detachees.js" type="module"></script>
-<script defer src="js/professionnels-config.js"></script>
 <script type="module" src="js/specialistes-par-service.js"></script>
 </body>
 </html>

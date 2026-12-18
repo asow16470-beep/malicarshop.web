@@ -1,5 +1,6 @@
 import { categoryLabels, categoriesForVehicle, conditions, availability } from './catalogue-pieces.js';
 import { internationalParts } from './pieces-internationales.js';
+import { openImportRequest } from './demandes-importation.js';
 
 const catalogUrl = 'https://amwcxhlvkaxkwupozzbe.supabase.co';
 const publishableKey = 'sb_publishable_LezGTgT8-sW1nZwm16mEtQ_n_a2r7g-';
@@ -21,7 +22,8 @@ const grid = byId('result-grid');
 const retry = byId('result-retry');
 const more = byId('result-more');
 
-let market = location.hash === '#international' ? 'international' : 'local';
+const openDevis = new URL(location.href).searchParams.has('devis');
+let market = location.hash === '#international' || openDevis ? 'international' : 'local';
 let resultsRequest;
 let filtersRequest;
 let offset = 0;
@@ -131,14 +133,6 @@ function syncMarket() {
   }
 }
 
-function syncExternalSearch() {
-  const keywords = [fields.query.value.trim(), fields.brand.value, fields.model.value, fields.year.value,
-    fields.engine.value, categoryLabels[fields.category.value], vehicleSearchTerms[fields.vehicle.value]];
-  const term = keywords.filter(Boolean).join(' ') || 'auto parts';
-  byId('searchAmazon').search = new URLSearchParams({ k: term });
-  byId('searchAlibaba').search = new URLSearchParams({ SearchText: term });
-}
-
 function externalPartCard(part) {
   const card = element('article');
   card.className = 'parts-card parts-external-card';
@@ -150,13 +144,12 @@ function externalPartCard(part) {
     reference.className = 'parts-hint';
     card.append(reference);
   }
-  const link = element('a', 'Voir sur ' + part.marketplace + ' ↗');
-  link.className = 'parts-button';
-  link.href = part.url;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  link.setAttribute('aria-label', 'Voir ' + part.title + ' sur ' + part.marketplace);
-  card.append(link);
+  const request = element('button', 'Demander un devis');
+  request.type = 'button';
+  request.className = 'parts-button parts-primary';
+  request.setAttribute('aria-label', 'Demander un devis pour ' + part.title);
+  request.addEventListener('click', () => openImportRequest(part));
+  card.append(request);
   return card;
 }
 
@@ -186,8 +179,8 @@ function showExternalParts(search) {
   externalGrid.replaceChildren(...matches.map(externalPartCard));
   status.hidden = matches.length > 0;
   status.textContent = verifiedFilters
-    ? 'Vérifiez ces critères directement sur Amazon ou Alibaba.'
-    : 'Aucun produit dans cette sélection. Vous pouvez étendre la recherche sur Amazon ou Alibaba.';
+    ? 'Demandez un devis pour faire vérifier vos critères.'
+    : 'Aucune pièce correspondante dans la sélection. Vous pouvez demander une autre référence.';
 }
 
 function contactLink(rawPhone) {
@@ -310,7 +303,6 @@ function refreshResults({ focus = false } = {}) {
   more.hidden = true;
   retry.hidden = true;
   offset = 0;
-  syncExternalSearch();
   if (!validatePrice()) {
     showExternalParts();
     grid.setAttribute('aria-busy', 'false');
@@ -380,7 +372,6 @@ form.addEventListener('change', event => {
 });
 form.addEventListener('input', event => {
   if (['min', 'max'].includes(event.target.name)) validatePrice();
-  if (event.target.name === 'query') syncExternalSearch();
 });
 form.addEventListener('submit', event => {
   event.preventDefault();
@@ -397,31 +388,18 @@ retry.addEventListener('click', () => {
   loadPage(offset > 0);
 });
 
-function download(filename, content, type) {
-  const url = URL.createObjectURL(new Blob([content], { type }));
-  const link = element('a');
-  link.href = url;
-  link.download = filename;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
 byId('intlCost').addEventListener('submit', event => {
   event.preventDefault();
   const values = new FormData(event.target);
   const total = ['price', 'shipping', 'fees'].reduce((sum, key) => sum + Number(values.get(key)), 0);
   byId('intlTotal').textContent = 'Total estimé ' + priceFormat.format(total) + ' FCFA';
 });
-byId('intlRequest').addEventListener('submit', event => {
-  event.preventDefault();
-  const labels = { part: 'Pièce', car: 'Véhicule', qty: 'Quantité', link: 'Lien', notes: 'Précisions' };
-  const lines = [...new FormData(event.target)].filter(([, value]) => value.trim());
-  const content = ['MalicarShop — Demande d’importation', ...lines.map(([key, value]) => labels[key] + ' — ' + value)];
-  download('demande-importation.txt', content.join('\n'), 'text/plain;charset=utf-8');
+byId('import-request-new').addEventListener('click', () => {
+  openImportRequest(null, fields.query.value.trim());
 });
-
 
 syncMarket();
 refreshCategories();
 refreshVehicleFilters();
 refreshResults();
+if (openDevis) byId('import-request-show').click();

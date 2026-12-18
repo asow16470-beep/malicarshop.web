@@ -9,11 +9,12 @@ const items = byId('admin-items');
 const pageSize = 20;
 const filterOptions = {
   profiles: { pending: 'En attente', approved: 'Validés', rejected: 'Refusés' },
-  listings: { pending: 'En attente', published: 'Publiées', rejected: 'Refusées', sold: 'Retirées' }
+  listings: { pending: 'En attente', published: 'Publiées', rejected: 'Refusées', sold: 'Retirées' },
+  imports: { pending: 'À traiter', quoted: 'Devis envoyés', unavailable: 'Pièces indisponibles' }
 };
 const states = {
   pending: 'En attente', approved: 'Profil validé', published: 'Annonce publiée',
-  rejected: 'Refus', sold: 'Annonce retirée'
+  rejected: 'Refus', sold: 'Annonce retirée', quoted: 'Devis envoyé', unavailable: 'Indisponible'
 };
 const categories = {
   service: 'Service', garage: 'Garage', piece_detachee: 'Pièce détachée',
@@ -166,6 +167,105 @@ function decisionButton(row, kind, decision, label) {
   return button;
 }
 
+function importCard(row) {
+  const card = element('article', '', 'pro-card');
+  const badge = element('span', states[row.status], 'admin-badge');
+  badge.dataset.status = row.status;
+  card.append(element('h3', row.part), badge);
+  const list = element('dl', '', 'admin-detail');
+  const fields = [
+    ['Demande', row.id.slice(0, 8).toUpperCase()], ['Reçue le', formatDate.format(new Date(row.created_at))],
+    ['Destination', row.city], ['Quantité', row.quantity], ['Véhicule', row.vehicle],
+    ['Source', row.supplier], ['Identifiant produit', row.supplier_reference],
+    ['Total', row.quote_total_fcfa && formatNumber.format(row.quote_total_fcfa) + ' FCFA'],
+    ['Délai estimé', row.quote_days && row.quote_days + ' jour(s)']
+  ];
+  for (const [label, value] of fields) {
+    if (value) list.append(element('dt', label), element('dd', String(value)));
+  }
+  card.append(list);
+  if (row.notes) card.append(element('p', row.notes));
+  if (row.reply) card.append(element('p', row.reply));
+  if (row.status !== 'pending') return card;
+
+  const response = element('form', '', 'admin-import-form');
+  const outcome = element('select');
+  outcome.add(new Option('Proposer un devis', 'quoted'));
+  outcome.add(new Option('Pièce indisponible', 'unavailable'));
+  const price = element('input');
+  price.type = 'number';
+  price.min = 1;
+  price.max = 1000000000;
+  price.required = true;
+  const days = element('input');
+  days.type = 'number';
+  days.min = 1;
+  days.max = 365;
+  days.required = true;
+  const note = element('textarea');
+  note.maxLength = 600;
+  note.rows = 2;
+
+  function labeled(label, input) {
+    const field = element('label', label, 'pro-field');
+    field.append(input);
+    return field;
+  }
+
+  const priceField = labeled('Total avec livraison (FCFA)', price);
+  const daysField = labeled('Délai estimé (jours)', days);
+  const noteField = labeled('Message pour le client', note);
+  const submit = element('button', 'Publier la réponse', 'pro-button pro-primary');
+  response.append(labeled('Réponse', outcome), priceField, daysField, noteField, submit);
+  outcome.addEventListener('change', () => {
+    const quote = outcome.value === 'quoted';
+    priceField.hidden = daysField.hidden = !quote;
+    price.disabled = days.disabled = !quote;
+    note.required = !quote;
+  });
+  response.addEventListener('submit', event => {
+    event.preventDefault();
+    const quote = outcome.value === 'quoted';
+    replyToImport(row.id, {
+      status: outcome.value,
+      quote_total_fcfa: quote ? price.valueAsNumber : null,
+      quote_days: quote ? days.valueAsNumber : null,
+      reply: note.value.trim() || null
+    });
+  });
+  card.append(response);
+  return card;
+}
+
+async function replyToImport(id, payload) {
+  if (controls.disabled) return;
+  const version = accountVersion;
+  controls.disabled = true;
+  feedback('admin-queue-status', 'Enregistrement du devis…');
+  try {
+    const { data, error } = await api.from('part_import_requests')
+      .update(payload).eq('id', id).eq('status', 'pending').select('id').maybeSingle();
+    if (version !== accountVersion) return;
+    if (error?.code === '42501') return refuseAccess();
+    if (error) {
+      feedback('admin-queue-status', 'La réponse n’a pas pu être enregistrée. Vérifiez les champs et réessayez.', true);
+    } else {
+      const message = data ? 'Réponse publiée dans le suivi du client.' : 'Cette demande a déjà été traitée.';
+      await loadQueue(offset, message, !data);
+    }
+  } finally {
+    if (version === accountVersion) controls.disabled = false;
+  }
+}
+
+async function loadImports(newOffset) {
+  let query = api.from('part_import_requests').select(
+    'id, part, vehicle, city, quantity, supplier, supplier_reference, notes, status, quote_total_fcfa, quote_days, reply, created_at'
+  );
+  if (filter.value) query = query.eq('status', filter.value);
+  return query.order('created_at', { ascending: false }).order('id').range(newOffset, newOffset + pageSize);
+}
+
 async function loadQueue(newOffset, message = '', failed = false) {
   if (dashboard.hidden) return;
   clearQueue();
@@ -173,9 +273,10 @@ async function loadQueue(newOffset, message = '', failed = false) {
   const kind = section.value;
   items.setAttribute('aria-busy', 'true');
   feedback('admin-queue-status', 'Chargement…');
-  const { data, error } = await api.rpc('get_malicarshop_admin_queue', {
-    p_section: kind, p_status: filter.value || null, p_offset: newOffset
-  });
+  const { data, error } = kind === 'imports' ? await loadImports(newOffset)
+    : await api.rpc('get_malicarshop_admin_queue', {
+      p_section: kind, p_status: filter.value || null, p_offset: newOffset
+    });
   if (version !== queueVersion) return;
   items.setAttribute('aria-busy', 'false');
   if (error?.code === '42501') return refuseAccess();
@@ -185,8 +286,9 @@ async function loadQueue(newOffset, message = '', failed = false) {
   }
   if (newOffset && !data.length) return loadQueue(newOffset - pageSize, message, failed);
   offset = newOffset;
-  items.append(...data.slice(0, pageSize).map(row => cardFor(row, kind)));
-  const empty = kind === 'profiles' ? 'Aucun profil pour ce statut.' : 'Aucune annonce pour ce statut.';
+  items.append(...data.slice(0, pageSize).map(row => kind === 'imports' ? importCard(row) : cardFor(row, kind)));
+  const empty = { profiles: 'Aucun profil pour ce statut.', listings: 'Aucune annonce pour ce statut.',
+    imports: 'Aucune demande d’importation pour ce statut.' }[kind];
   feedback('admin-queue-status', [message, data.length ? '' : empty].filter(Boolean).join(' '), failed);
   byId('admin-pages').hidden = !offset && data.length <= pageSize;
   byId('admin-previous').hidden = !offset;
