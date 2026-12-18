@@ -373,6 +373,10 @@ form.addEventListener('change', event => {
 form.addEventListener('input', event => {
   if (['min', 'max'].includes(event.target.name)) validatePrice();
 });
+form.addEventListener('invalid', event => {
+  const advanced = event.target.closest('#parts-advanced');
+  if (advanced) advanced.open = true;
+}, true);
 form.addEventListener('submit', event => {
   event.preventDefault();
   refreshResults({ focus: true });

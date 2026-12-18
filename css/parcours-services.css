@@ -1,0 +1,184 @@
+.service-transport { --service-accent: #18506b; --service-tint: #eef5fa; }
+.service-lavage { --service-accent: #126056; --service-tint: #eaf7f2; }
+.mcs-page--insurance { --service-accent: #285184; --service-tint: #eef4fb; }
+
+.service-tool {
+  --service-border: #cfe0eb;
+  box-sizing: border-box;
+  min-width: 0;
+  margin-block: 0 20px;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--service-border);
+  border-top: 4px solid var(--service-accent, #285184);
+  border-radius: 16px;
+  color: #102438;
+  background: #fff;
+  box-shadow: 0 8px 24px #0b23380c;
+}
+
+.service-tool h2, .service-tool h3 { margin: 0 0 .38em; line-height: 1.25; }
+.service-tool p { margin: .4em 0; }
+.service-muted { color: #496176; }
+.service-tool[data-illustration] {
+  background: linear-gradient(130deg, var(--service-tint, #eef4fb), #fff 52%);
+}
+.service-tool-header {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2.4vw, 24px);
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.service-tool-header img {
+  width: clamp(84px, 21vw, 200px);
+  border-radius: 11px;
+  object-fit: cover;
+  aspect-ratio: 2 / 1;
+}
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--service-cols, 3), minmax(0, 1fr));
+  gap: 12px;
+}
+.service-grid label, .service-note-label {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  align-content: start;
+  font-size: .94rem;
+  font-weight: 700;
+}
+.service-grid :is(input, select), .service-note-label textarea {
+  box-sizing: border-box;
+  min-height: 46px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #a9bdcb;
+  border-radius: 8px;
+  background: #fff;
+  color: #102438;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+}
+.service-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 14px;
+}
+.service-button {
+  display: inline-flex;
+  box-sizing: border-box;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  padding: 7px 13px;
+  border: 1px solid #9bb2c4;
+  border-radius: 9px;
+  color: #102438;
+  background: #fff;
+  font: inherit;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.service-button-primary { border-color: var(--service-accent, #133c5b); color: #fff; background: var(--service-accent, #133c5b); }
+.service-button:disabled { cursor: default; opacity: .7; }
+.service-fast-path {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-block: 0 16px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: var(--service-tint, #edf4f9);
+  color: #132d43;
+}
+.service-fast-path a { color: #0c406a; font-weight: 800; text-underline-offset: .2em; }
+.service-fast-path strong { flex: 1 1 220px; }
+.service-note-label { margin-top: 13px; }
+.service-route-preview { margin-top: 14px; padding: 14px; border: 1px solid #ccdde9; border-radius: 10px; }
+.service-route-preview h3 { margin-top: 0; }
+.service-guide { margin-bottom: 20px; }
+.service-guide summary { min-height: 44px; display: list-item; padding: 8px 0; font-weight: 800; cursor: pointer; }
+.insurance-grid { --service-cols: 5; }
+.insurance-matches {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+.insurance-partner {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  overflow-wrap: anywhere;
+  border: 1px solid #cdddeb;
+  border-radius: 13px;
+  padding: 15px;
+  background: var(--service-tint, #f1f6fa);
+}
+.insurance-partner h3, .insurance-partner h4, .insurance-partner p { margin: 0; }
+.insurance-partner a { justify-self: start; }
+.insurance-offers { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.insurance-offers li { padding: 12px; background: #fff; border-radius: 8px; }
+.insurance-prime { display: block; margin-block: 4px 0; color: #123f62; font-size: 1.4rem; }
+.insurance-tariff-actions { margin-block: 12px; }
+.insurance-tariff-pages { margin-top: 12px; }
+#insurance-results, #insurance-tariffs-title, #service-route-preview, #part-query,
+#transport-search, #lavage-search, #depanneurs, #professionnels { scroll-margin-top: 96px; }
+
+@media (max-width: 850px) {
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 510px) {
+  .service-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .service-actions > .service-button { flex: 1 1 auto; }
+  .service-tool-header img { align-self: flex-start; }
+  .service-fast-path { gap: 6px 12px; }
+}
+
+.mcs-page--garage .garage-search { gap: 8px; }
+.mcs-page--garage #garage-city { max-width: 230px; }
+.mcs-page--garage #specialtiesMarquee { cursor: default; }
+.mcs-page--garage #specialtiesMarquee .specialty-track {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.mcs-page--garage #specialtiesMarquee .specialty-card {
+  align-self: stretch;
+  min-width: 0 !important;
+  width: 100% !important;
+  height: auto !important;
+  text-align: left;
+}
+.mcs-page--garage #specialtiesMarquee .specialty-card img {
+  height: auto;
+  aspect-ratio: 3.4;
+  object-position: center top;
+}
+.mcs-page--garage #specialtiesMarquee .specialty-card span {
+  display: block;
+  padding: 9px 10px;
+  color: #fff;
+  font-weight: 800;
+  font-size: clamp(.8rem, 2.3vw, 1rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.mcs-page--garage #specialtiesMarquee .specialty-card[aria-pressed="true"] { transform: none; }
+.parts-advanced { margin-top: 13px; }
+.parts-advanced .parts-fields { margin-top: 10px; }
+@media (max-width: 670px) {
+  .mcs-page--garage #specialtiesMarquee .specialty-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mcs-page--garage .garage-search { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .mcs-page--garage .garage-search .search-symbol { display: none; }
+  .mcs-page--garage #garage-city { max-width: none; }
+}

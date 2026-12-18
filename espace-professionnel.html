@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/site-header.css">
   <link rel="stylesheet" href="css/espace-professionnel.css">
   <link rel="stylesheet" href="css/identite-malicarshop.css">
+  <link rel="stylesheet" href="css/parcours-services.css">
 </head>
 <body class="mcs-page mcs-page--pro">
 <header class="site-header">
@@ -50,6 +51,7 @@
       <div class="pro-tabs" role="group" aria-label="Tableau de bord">
         <button type="button" data-panel="profile" aria-pressed="true" aria-controls="profile">Mon profil</button>
         <button type="button" data-panel="offers" aria-pressed="false" aria-controls="offers">Mes annonces</button>
+        <button type="button" id="insurance-tariffs-tab" data-panel="tarifs" aria-pressed="false" aria-controls="insurance-tariffs" hidden>Tarifs assurance</button>
       </div>
       <button type="button" class="pro-button" id="sign-out">Se déconnecter</button>
     </div>
@@ -123,6 +125,36 @@
       <div id="offer-pages" class="pro-actions" hidden>
         <button type="button" class="pro-button" id="offers-back">Annonces précédentes</button>
         <button type="button" class="pro-button" id="offers-next">Annonces suivantes</button>
+      </div>
+    </section>
+
+    <section id="insurance-tariffs" class="pro-panel" aria-labelledby="insurance-tariffs-title" hidden>
+      <h2 id="insurance-tariffs-title" tabindex="-1">Tarifs assurance</h2>
+      <p class="pro-muted">Indiquez la prime TTC pour un véhicule, un usage, une formule et une durée. Publiez uniquement les tarifs en vigueur.</p>
+      <form id="insurance-tariff-form">
+        <div class="pro-fields pro-fields-three">
+          <label class="pro-field">Nom de l’offre<input name="title" minlength="2" maxlength="100" required></label>
+          <label class="pro-field">Type de véhicule<select name="vehicle_type" required></select></label>
+          <label class="pro-field">Usage<select name="vehicle_use" required></select></label>
+          <label class="pro-field"><span id="tariff-rating-min">Puissance fiscale (CV) min.</span><input name="rating_min" type="number" inputmode="numeric" min="1" step="1" required></label>
+          <label class="pro-field"><span id="tariff-rating-max">Puissance fiscale (CV) max.</span><input name="rating_max" type="number" inputmode="numeric" min="1" step="1" required></label>
+          <label class="pro-field">Formule<select name="formula" required></select></label>
+          <label class="pro-field">Durée<select name="duration_months" required></select></label>
+          <label class="pro-field">Prime TTC (FCFA)<input name="total_fcfa" type="number" min="1" max="1000000000" step="1" inputmode="numeric" required></label>
+          <label class="pro-field">Valable jusqu’au (facultatif)<input name="valid_until" type="date"></label>
+        </div>
+        <label class="pro-field">Garanties, franchises ou conditions (facultatif)<textarea name="terms" rows="3" maxlength="400"></textarea></label>
+        <label class="pro-check"><input name="active" type="checkbox"> Afficher dans le comparateur</label>
+        <div class="pro-actions insurance-tariff-actions">
+          <button class="pro-button pro-primary" type="submit">Enregistrer le tarif</button>
+          <button class="pro-button" type="button" id="insurance-tariff-new">Nouveau tarif</button>
+        </div>
+      </form>
+      <p id="insurance-tariff-status" role="status" class="pro-message" hidden></p>
+      <div id="insurance-tariff-list" class="pro-grid"></div>
+      <div class="pro-actions insurance-tariff-pages">
+        <button class="pro-button" type="button" id="insurance-tariff-previous" hidden>Tarifs précédents</button>
+        <button class="pro-button" type="button" id="insurance-tariff-next" hidden>Tarifs suivants</button>
       </div>
     </section>
 

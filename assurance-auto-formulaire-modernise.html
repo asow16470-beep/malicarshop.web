@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 
-<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta name="theme-color" content="#091a2a"><title>Assurance auto au Mali — Préparer une demande | MalicarShop</title>
-<meta name="description" content="Préparez une demande d’assurance auto ou de renouvellement au Mali. Choisissez les garanties et téléchargez votre récapitulatif à transmettre à un assureur.">
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta name="theme-color" content="#091a2a"><title>Comparer les assurances auto au Mali | MalicarShop</title>
+<meta name="description" content="Comparez les primes d’assurance auto publiées par les assureurs partenaires au Mali, selon votre véhicule, son usage, la formule et la durée.">
 <link rel="canonical" href="https://asow16470-beep.github.io/malicarshop.web/assurance-auto-formulaire-modernise.html">
 <meta property="og:site_name" content="MalicarShop">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Assurance auto au Mali — Préparer une demande | MalicarShop">
-<meta property="og:description" content="Préparez une demande d’assurance auto ou de renouvellement au Mali. Choisissez les garanties et téléchargez votre récapitulatif à transmettre à un assureur.">
+<meta property="og:title" content="Comparer les assurances auto au Mali | MalicarShop">
+<meta property="og:description" content="Comparez les primes d’assurance auto publiées par les assureurs partenaires au Mali, selon votre véhicule, son usage, la formule et la durée.">
 <meta property="og:url" content="https://asow16470-beep.github.io/malicarshop.web/assurance-auto-formulaire-modernise.html">
 <meta property="og:image" content="https://asow16470-beep.github.io/malicarshop.web/hero-banniere.webp">
 <meta property="og:image:alt" content="Bannière MalicarShop">
@@ -81,215 +81,15 @@ a { color: inherit; }
   padding: 20px 20px 36px;
 }
 
-.insurance-card {
-  min-width: 0;
-  margin-bottom: 14px;
-  padding: clamp(14px, 3vw, 24px);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: #f8fafc;
-}
-
-.insurance-card h2 { margin: 0 0 8px; font-size: 1.2rem; }
-.insurance-card p { margin: 0 0 12px; color: var(--muted); }
-.insurance-card p:last-child { margin-bottom: 0; }
-
-.tariff-note {
-  margin-bottom: 16px;
-  padding: 12px 14px;
-  border-left: 3px solid #e4ad36;
-  border-radius: 8px;
-  background: #fff8e8;
-}
-
-.tariff-note p { margin-bottom: 5px; color: var(--ink); }
-.tariff-note a { color: #694700; font-weight: 700; }
-
-.request-mode {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px;
-  max-width: 440px;
-  margin-bottom: 16px;
-  padding: 4px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #edf2f6;
-}
-
-.request-mode button {
-  min-height: 44px;
-  padding: 8px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--ink);
-  font-weight: 750;
-}
-
-.request-mode button[aria-pressed="true"] {
-  background: #102c43;
-  color: #fff;
-}
-
-.fields {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.fields label {
-  display: grid;
-  align-content: start;
-  gap: 6px;
-  min-width: 0;
-  font-weight: 650;
-}
-
-.fields input,
-.fields select {
-  min-width: 0;
-  width: 100%;
-  min-height: 44px;
-  padding: 8px 10px;
-  border: 1px solid #bdcad6;
-  border-radius: 9px;
-  background: #fff;
-  color: var(--ink);
-  font-size: 16px;
-}
-
-.request-extra,
-.renewal-fields {
-  margin: 14px 0 0;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-}
-
-.renewal-fields { min-inline-size: 0; }
-.request-extra > div { margin-top: 12px; }
-.request-extra summary,
-.insurance-guide summary {
-  min-height: 28px;
-  color: var(--ink);
-  font-weight: 750;
-}
-
-.addons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  margin: 14px 0 0;
-  padding: 0;
-  border: 0;
-}
-
-.addons legend,
-.renewal-fields legend { margin-bottom: 6px; font-weight: 700; }
-.addons label { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
-.addons input { accent-color: #173b56; }
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
-
-.btn {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  justify-content: center;
-  padding: 9px 14px;
-  border: 1px solid transparent;
-  border-radius: 9px;
-  font-weight: 750;
-  text-align: center;
-}
-
-.gold { background: var(--gold); color: var(--navy); }
-.secondary { border-color: #bdcad6; background: #fff; color: var(--ink); }
-:where(button, a, input, select, summary):focus-visible {
-  outline: 2px solid #896016;
-  outline-offset: 3px;
-}
-
-#results { scroll-margin-top: 12px; }
-#recap {
-  margin: 0;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: #fff;
-  font: inherit;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-#status { margin-top: 10px; }
-
-.insurance-guide dl { margin: 12px 0 0; }
-.insurance-guide dt { font-weight: 750; }
-.insurance-guide dd { margin: 0 0 10px; color: var(--muted); }
-.insurance-guide dd:last-child { margin: 0; }
-
-.partner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  background: linear-gradient(115deg, #071827, #194563);
-  color: #fff;
-}
-.partner p { color: #d2e0ec; }
-.partner .btn { flex: 0 0 auto; }
-
-dialog {
-  width: min(90vw, 470px);
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  color: var(--ink);
-}
-dialog::backdrop { background: #07182799; }
-dialog h2 { margin-top: 0; }
-dialog .fields { grid-template-columns: 1fr; }
-
-footer {
-  padding: 21px 16px;
-  border-top: 3px solid #e4ad36;
-  background: var(--navy);
-  color: #c5d3df;
-  text-align: center;
-}
-footer strong { color: #fff; font-size: 16px; font-style: italic; }
-footer strong span { color: var(--gold); }
-footer p { margin: 5px 0 0; font-size: 11px; }
-
-@media (max-width: 700px) {
-  .hero::after {
-    inset: 0 0 0 40%;
-    background-size: auto 100%;
-    background-position: right top;
-  }
-  .hero-inner { min-height: 218px; padding: 18px 12px 32px; }
-  .hero-content { width: 51%; }
-  .hero h1 { font-size: clamp(21px, 5vw, 30px); margin-bottom: 13px; }
-  .hero-message { padding-left: 8px; font-size: 12px; }
-  .container { padding: 16px 12px 24px; }
-  .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 520px) {
-  .fields { grid-template-columns: 1fr; }
-  .actions .btn { flex: 1 1 auto; }
-  .partner { flex-direction: column; align-items: stretch; }
+@media (max-width: 650px) {
+  .hero::after { inset-inline-start: 37%; background-position: right center; }
+  .hero-inner { min-height: 205px; padding-inline: 16px; }
+  .container { padding-inline: 12px; }
 }
 </style>
 <link rel="stylesheet" href="css/site-header.css">
   <link rel="stylesheet" href="css/identite-malicarshop.css">
+  <link rel="stylesheet" href="css/parcours-services.css">
 </head><body class="mcs-page mcs-page--service mcs-page--insurance"><header class="site-header">
   <div class="site-header__inner">
     <a class="site-header__brand" href="index.html#accueil" aria-label="MalicarShop, accueil">
@@ -302,133 +102,64 @@ footer p { margin: 5px 0 0; font-size: 11px; }
       <a href="index.html#carte-acteurs">Carte</a>
       <a href="index.html#conseils">Conseils</a>
     </nav>
-    <a class="site-header__profile" href="index.html#profil" aria-label="Espace professionnel" title="Espace professionnel"><span class="site-header__profile-icon" aria-hidden="true"></span><span class="site-header__profile-label">Espace pro</span></a>
+    <a class="site-header__profile" href="espace-professionnel.html?activite=assurance" aria-label="Espace professionnel" title="Espace professionnel"><span class="site-header__profile-icon" aria-hidden="true"></span><span class="site-header__profile-label">Espace pro</span></a>
   </div>
 </header>
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-content">
       <h1>Assurance <span>auto</span></h1>
-      <div class="hero-message"><p>Préparez une demande pour assurer votre véhicule au Mali.</p></div>
+      <div class="hero-message"><p>Comparez les tarifs des assureurs partenaires pour votre véhicule.</p></div>
     </div>
   </div>
 </section>
 <main class="container">
-  <section class="insurance-card" id="devis" aria-labelledby="formTitle">
-    <h2 id="formTitle">Préparer une demande de devis</h2>
-    <div class="tariff-note">
-      <p>Au Mali, le tarif minimal de la responsabilité civile auto est fixé par arrêté. La prime peut varier selon le véhicule, son usage et les garanties choisies.</p>
-      <a href="https://sgg-mali.ml/JO/2024/mali-jo-2024-24-2.pdf#page=11" target="_blank" rel="noopener noreferrer">Consulter le barème officiel (PDF)</a>
-    </div>
-
-    <form id="quote">
-      <div class="request-mode" role="group" aria-label="Type de demande">
-        <button type="button" data-mode="Nouvelle assurance" aria-pressed="true" aria-controls="renewalDetails">Nouvelle assurance</button>
-        <button type="button" data-mode="Renouvellement" aria-pressed="false" aria-controls="renewalDetails">Renouvellement</button>
+  <section class="service-tool" id="devis" aria-labelledby="formTitle">
+    <header class="service-tool-header">
+      <div>
+        <h2 id="formTitle">Simuler mon assurance</h2>
+        <p class="service-muted">Renseignez votre véhicule pour comparer les primes sur la même durée.</p>
       </div>
-      <div class="fields">
-        <label>Type de véhicule
-          <select name="Véhicule">
-            <option>Voiture</option>
-            <option>Utilitaire</option>
-            <option>Moto</option>
-          </select>
+      <img src="service-assurance.webp" alt="">
+    </header>
+    <form id="insurance-simulation">
+      <div class="service-grid insurance-grid">
+        <label>Véhicule<select name="vehicle_type" required></select></label>
+        <label>Usage<select name="vehicle_use" required></select></label>
+        <label><span id="simulation-rating-label">Puissance fiscale (CV)</span>
+          <input name="rating" type="number" min="1" max="100" step="1" inputmode="numeric" required>
         </label>
-        <label>Usage du véhicule
-          <select name="Usage" required>
-            <option value="">Choisir un usage</option>
-            <option>Tourisme (usage privé)</option>
-            <option>Professionnel</option>
-            <option>Transport de personnes</option>
-            <option>Transport de marchandises</option>
-          </select>
-        </label>
-        <label>Formule d’assurance
-          <select name="Formule">
-            <option>Responsabilité civile</option>
-            <option>Tiers étendu</option>
-            <option>Tous risques</option>
-            <option>À définir avec l’assureur</option>
-          </select>
-        </label>
+        <label>Formule<select name="formula" required></select></label>
+        <label>Durée<select name="duration_months" required></select></label>
       </div>
-
-      <fieldset class="renewal-fields" id="renewalDetails" hidden disabled>
-        <legend>Contrat actuel (facultatif)</legend>
-        <div class="fields">
-          <label>Assureur actuel<input name="Assureur actuel"></label>
-          <label>Date d’expiration<input name="Expiration" type="date"></label>
-        </div>
-      </fieldset>
-
-      <details class="request-extra">
-        <summary>Détails et garanties (facultatif)</summary>
-        <div class="fields">
-          <label>Ville ou localité<input name="Localité" placeholder="Ex. Bamako"></label>
-          <label>Marque<input name="Marque" placeholder="Ex. Toyota"></label>
-          <label>Modèle<input name="Modèle" placeholder="Ex. Corolla"></label>
-          <label>Puissance fiscale (CV)<input name="Puissance fiscale" type="number" min="1" max="100"></label>
-          <label>Année de mise en circulation<input name="Année" type="number" min="1900"></label>
-          <label>Immatriculation<input name="Immatriculation"></label>
-          <label>Durée souhaitée
-            <select name="Durée">
-              <option value="">À définir</option>
-              <option>1 mois</option>
-              <option>3 mois</option>
-              <option>6 mois</option>
-              <option>12 mois</option>
-            </select>
-          </label>
-          <label>Date de début<input id="start" name="Date de début" type="date"></label>
-          <label>Nom et prénom<input name="Nom" autocomplete="name"></label>
-          <label>Téléphone<input name="Téléphone" type="tel" autocomplete="tel" placeholder="+223 …"></label>
-        </div>
-        <fieldset class="addons">
-          <legend>Garanties complémentaires</legend>
-          <label><input name="Garantie" type="checkbox" value="Vol"> Vol</label>
-          <label><input name="Garantie" type="checkbox" value="Incendie"> Incendie</label>
-          <label><input name="Garantie" type="checkbox" value="Bris de glace"> Bris de glace</label>
-          <label><input name="Garantie" type="checkbox" value="Assistance"> Assistance</label>
-        </fieldset>
-      </details>
-
-      <div class="actions">
-        <button class="btn gold" type="submit">Préparer ma demande</button>
-        <button class="btn secondary" type="reset">Effacer</button>
+      <div class="service-actions">
+        <button class="service-button service-button-primary" type="submit">Comparer les tarifs</button>
+        <a class="service-button" href="#specialistes">Voir les assureurs validés</a>
       </div>
+      <noscript><p>Activez JavaScript pour comparer les tarifs partenaires.</p></noscript>
     </form>
   </section>
 
-  <section class="insurance-card" id="results" aria-labelledby="recapTitle" tabindex="-1" hidden>
-    <h2 id="recapTitle">Votre demande de devis</h2>
-    <p>Téléchargez-la ou partagez-la avec l’assureur de votre choix.</p>
-    <pre id="recap"></pre>
-    <div class="actions">
-      <button class="btn gold" id="download" type="button">Télécharger la demande</button>
-      <button class="btn secondary" id="share" type="button">Partager la demande</button>
-    </div>
-    <p id="status" role="status"></p>
+  <section class="service-tool" id="insurance-results" aria-labelledby="simulation-title" tabindex="-1" hidden>
+    <h2 id="simulation-title">Tarifs par assureur</h2>
+    <p class="service-muted" id="simulation-context"></p>
+    <p role="status" id="simulation-status"></p>
+    <div class="insurance-matches" id="insurance-matches"></div>
   </section>
 
-  <details class="insurance-card insurance-guide">
-    <summary>Comprendre les formules d’assurance</summary>
+  <details class="service-tool service-guide">
+    <summary>Comprendre les formules et les tarifs</summary>
     <dl>
-      <dt>Responsabilité civile</dt>
-      <dd>Couvre les dommages causés aux tiers dans les conditions du contrat.</dd>
-      <dt>Tiers étendu</dt>
-      <dd>Ajoute des garanties à la responsabilité civile, selon l’offre de l’assureur.</dd>
-      <dt>Tous risques</dt>
-      <dd>Peut aussi couvrir les dommages à votre propre véhicule, selon le contrat.</dd>
+      <dt><strong>Responsabilité civile</strong></dt>
+      <dd>Couvre les dommages causés aux tiers selon les conditions du contrat.</dd>
+      <dt><strong>Tiers étendu</strong></dt>
+      <dd>Ajoute des garanties à la responsabilité civile selon l’offre.</dd>
+      <dt><strong>Tous risques</strong></dt>
+      <dd>Peut aussi couvrir les dommages à votre véhicule selon les garanties et franchises.</dd>
     </dl>
+    <p>Les primes affichées sont publiées par les partenaires. L’assureur confirme le tarif et les conditions du contrat.</p>
+    <p><a href="https://sgg-mali.ml/JO/2024/mali-jo-2024-24-2.pdf#page=11" target="_blank" rel="noopener noreferrer">Consulter le barème officiel de responsabilité civile</a></p>
   </details>
-
-  <section id="professionnels-inscrits" class="mcs-service-resultats" data-annonces-service="assurance" data-vide="Aucun assureur validé disponible pour le moment." aria-labelledby="professionnels-inscrits-titre" hidden>
-  <h2 id="professionnels-inscrits-titre">Assureurs inscrits</h2>
-  <p class="mcs-service-resultats__etat" role="status"></p>
-  <div class="mcs-service-annonces"></div>
-  <button class="mcs-service-appel" type="button" hidden>Voir plus d’annonces</button>
-</section>
-
 
 <section class="mcs-service-resultats mcs-annuaire" id="specialistes" data-specialistes="assurance" data-specialistes-vide="Aucun assureur validé pour le moment." aria-labelledby="specialistes-titre">
   <h2 id="specialistes-titre">Assureurs validés</h2>
@@ -437,108 +168,9 @@ footer p { margin: 5px 0 0; font-size: 11px; }
   <button class="mcs-service-appel" type="button" data-specialistes-plus hidden>Afficher plus de spécialistes</button>
 </section>
 
-<aside class="mcs-page-info" aria-labelledby="page-info-title">
-  <h2 id="page-info-title">Préparer une demande à votre assureur</h2>
-  <p>Choisissez une nouvelle assurance ou un renouvellement. Indiquez l’usage du véhicule et la formule souhaitée pour préparer une demande à transmettre à votre assureur.</p>
-</aside>
 </main>
-
-<script>
-'use strict';
-
-const q = selector => document.querySelector(selector);
-const quote = q('#quote');
-const modeButtons = [...quote.querySelectorAll('[data-mode]')];
-const renewal = q('#renewalDetails');
-const results = q('#results');
-const recap = q('#recap');
-const status = q('#status');
-const filename = 'demande-assurance-malicarshop.txt';
-let mode = 'Nouvelle assurance';
-
-function clearRecap() {
-  results.hidden = true;
-  recap.textContent = '';
-  status.textContent = '';
-}
-
-function selectMode(button) {
-  mode = button.dataset.mode;
-  modeButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-  const renewing = mode === 'Renouvellement';
-  renewal.hidden = !renewing;
-  renewal.disabled = !renewing;
-  clearRecap();
-}
-
-modeButtons.forEach(button => {
-  button.addEventListener('click', () => selectMode(button));
-});
-
-quote.addEventListener('reset', () => selectMode(modeButtons[0]));
-quote.addEventListener('input', clearRecap);
-quote.addEventListener('change', clearRecap);
-
-const now = new Date();
-q('#start').min = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
-quote.elements['Année'].max = now.getFullYear() + 1;
-
-function formLines(form) {
-  const values = new FormData(form);
-  const lines = [...values]
-    .filter(([name, value]) => name !== 'Garantie' && String(value).trim())
-    .map(([name, value]) => name + ': ' + String(value).trim());
-  const guarantees = values.getAll('Garantie');
-  if (guarantees.length) lines.push('Garanties souhaitées: ' + guarantees.join(', '));
-  return lines;
-}
-
-quote.addEventListener('submit', event => {
-  event.preventDefault();
-  recap.textContent = [
-    'MalicarShop — Demande de devis',
-    'Type de demande: ' + mode,
-    ...formLines(quote),
-    '',
-    'À transmettre à votre assureur.'
-  ].join('\n');
-  status.textContent = '';
-  results.hidden = false;
-  results.focus({preventScroll: true});
-  results.scrollIntoView({block: 'start'});
-});
-
-function download(name, text) {
-  const url = URL.createObjectURL(new Blob([text], {type: 'text/plain;charset=utf-8'}));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = name;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-q('#download').addEventListener('click', () => download(filename, recap.textContent));
-q('#share').addEventListener('click', async () => {
-  try {
-    if (navigator.share) {
-      await navigator.share({title: 'Demande de devis MalicarShop', text: recap.textContent});
-    } else if (navigator.clipboard) {
-      await navigator.clipboard.writeText(recap.textContent);
-      status.textContent = 'Demande copiée. Vous pouvez la transmettre à votre assureur.';
-    } else {
-      download(filename, recap.textContent);
-    }
-  } catch (error) {
-    if (error.name !== 'AbortError') {
-      status.textContent = 'Téléchargez la demande pour la transmettre à votre assureur.';
-    }
-  }
-});
-
-</script>
 <script defer src="js/professionnels-config.js"></script>
-<script type="module" src="js/annonces-par-service.js"></script>
+<script type="module" src="js/comparateur-assurance.js"></script>
 <script type="module" src="js/specialistes-par-service.js"></script>
-</body></html>
+</body>
+</html>

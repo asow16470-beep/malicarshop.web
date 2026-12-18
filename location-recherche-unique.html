@@ -202,6 +202,7 @@ footer { padding: 20px; border-top: 1px solid var(--line); color: var(--muted); 
 </style>
 <link rel="stylesheet" href="css/site-header.css">
   <link rel="stylesheet" href="css/identite-malicarshop.css">
+  <link rel="stylesheet" href="css/parcours-services.css">
 </head><body class="mcs-page mcs-page--service mcs-page--rental"><header class="site-header">
   <div class="site-header__inner">
     <a class="site-header__brand" href="index.html#accueil" aria-label="MalicarShop, accueil">
@@ -221,6 +222,11 @@ footer { padding: 20px; border-top: 1px solid var(--line); color: var(--muted); 
 <main class="container">
   <section class="rental-card" aria-labelledby="rentalSearchTitle">
     <h2 id="rentalSearchTitle">Trouver un véhicule à louer</h2>
+    <div class="service-fast-path" aria-label="Raccourcis pour les dates">
+      <strong>Quand souhaitez-vous partir ?</strong>
+      <button class="service-button" type="button" data-rental-period="today">Aujourd’hui</button>
+      <button class="service-button" type="button" data-rental-period="weekend">Ce week-end</button>
+    </div>
     <form id="searchForm" role="search" aria-label="Recherche de véhicules à louer">
       <div class="booking-fields">
         <label>Ville ou agence<input id="city" placeholder="Ex. Bamako"></label>
@@ -246,7 +252,7 @@ footer { padding: 20px; border-top: 1px solid var(--line); color: var(--muted); 
               <option value="sans">Sans chauffeur</option>
             </select>
           </label>
-          <label>Tarif maximum (FCFA)<input id="budget" min="0" type="number"></label>
+          <label>Budget par jour (FCFA)<input id="budget" min="0" type="number"></label>
           <label>Heure de départ<input id="departTime" type="time"></label>
           <label>Heure de retour<input id="returnTime" type="time"></label>
           <label>Trier par
@@ -269,7 +275,7 @@ footer { padding: 20px; border-top: 1px solid var(--line); color: var(--muted); 
 
 
 <section id="professionnels-inscrits" class="mcs-service-resultats rental-card" tabindex="-1" data-annonces-service="location" data-vide="Aucun loueur validé disponible pour le moment." aria-labelledby="professionnels-inscrits-titre" hidden>
-  <h2 id="professionnels-inscrits-titre">Loueurs inscrits</h2>
+  <h2 id="professionnels-inscrits-titre">Véhicules à louer</h2>
   <p id="bookingPeriod" hidden></p>
   <p class="mcs-service-resultats__etat" role="status"></p>
   <div class="mcs-service-annonces"></div>
@@ -315,6 +321,21 @@ function syncReturnDate() {
 
 depart.addEventListener('change', syncReturnDate);
 syncReturnDate();
+
+for (const button of document.querySelectorAll('[data-rental-period]')) {
+  button.addEventListener('click', () => {
+    const start = new Date();
+    if (button.dataset.rentalPeriod === 'weekend' && start.getDay() !== 0) {
+      start.setDate(start.getDate() + (6 - start.getDay()));
+    }
+    const end = new Date(start);
+    if (button.dataset.rentalPeriod === 'weekend' && start.getDay() === 6) end.setDate(start.getDate() + 1);
+    depart.value = localISO(start);
+    depart.dispatchEvent(new Event('change'));
+    retour.value = localISO(end);
+    retour.dispatchEvent(new Event('change'));
+  });
+}
 
 searchForm.addEventListener('submit', event => {
   event.preventDefault();

@@ -17,8 +17,9 @@
 <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="css/site-header.css">
   <link rel="stylesheet" href="css/identite-malicarshop.css">
+  <link rel="stylesheet" href="css/parcours-services.css">
 </head>
-<body class="mcs-page mcs-page--specialite">
+<body class="mcs-page mcs-page--specialite service-lavage">
 <header class="site-header">
   <div class="site-header__inner">
     <a class="site-header__brand" href="index.html#accueil" aria-label="MalicarShop, accueil"><img src="logo-malicarshop.webp" alt="MalicarShop"></a>
@@ -40,7 +41,32 @@
   </div>
 </section>
 <main class="mcs-service-page">
-<section class="mcs-service-resultats mcs-annuaire" id="specialistes" data-specialistes="lavage" data-specialistes-vide="Aucune station de lavage validée pour le moment." aria-labelledby="specialistes-titre">
+<section class="service-tool" id="lavage-search" data-illustration aria-labelledby="lavage-title">
+  <header class="service-tool-header">
+    <div><h2 id="lavage-title">Quel nettoyage recherchez-vous ?</h2><p class="service-muted">Filtrez les stations inscrites par ville et par prestation.</p></div>
+    <img src="lavage-automobile.jpg" alt="">
+  </header>
+  <form data-directory="specialistes">
+    <div class="service-grid" style="--service-cols: 2">
+      <label>Ville<input type="search" name="city" maxlength="80" placeholder="Ex. Bamako"></label>
+      <label>Prestation
+        <select name="service">
+          <option value="">Toutes les prestations</option>
+          <option value="extérieur|carrosserie|haute pression">Lavage extérieur</option>
+          <option value="intérieur|aspiration|sièges|tapis">Nettoyage intérieur</option>
+          <option value="complet|intérieur et extérieur">Lavage complet</option>
+          <option value="lustrage|polissage|detailing">Soin et lustrage</option>
+        </select>
+      </label>
+    </div>
+    <div class="service-actions">
+      <button class="service-button service-button-primary" type="submit">Trouver une station</button>
+      <button class="service-button" type="reset">Voir toutes les stations</button>
+    </div>
+  </form>
+</section>
+
+<section class="mcs-service-resultats mcs-annuaire" id="specialistes" tabindex="-1" data-specialistes="lavage" data-specialistes-vide="Aucune station de lavage validée pour le moment." aria-labelledby="specialistes-titre">
   <h2 id="specialistes-titre">Stations de lavage validées</h2>
   <p class="mcs-service-resultats__etat" role="status" data-specialistes-statut>Chargement des spécialistes…</p>
   <div class="mcs-service-annonces" data-specialistes-liste aria-busy="true"></div>
@@ -48,7 +74,7 @@
 </section>
 
 <section id="annonces" class="mcs-service-resultats" data-annonces-service="lavage" data-vide="Aucune annonce publiée." aria-labelledby="annonces-titre" hidden>
-  <h2 id="annonces-titre">Annonces publiées</h2>
+  <h2 id="annonces-titre">Prestations et tarifs publiés</h2>
   <p class="mcs-service-resultats__etat" role="status"></p>
   <div class="mcs-service-annonces"></div>
   <button class="mcs-service-appel" type="button" hidden>Voir plus d’annonces</button>
@@ -61,5 +87,6 @@
 <script defer src="js/professionnels-config.js"></script>
 <script type="module" src="js/specialistes-par-service.js"></script>
 <script type="module" src="js/annonces-par-service.js"></script>
+<script type="module" src="js/outils-services.js"></script>
 </body>
 </html>

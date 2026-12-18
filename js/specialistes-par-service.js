@@ -47,6 +47,27 @@ function profileCard(profile) {
 
 const normalize = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('fr').trim();
 
+const garageServices = {
+  'mecanique generale': ['mecanique', 'moteur', 'frein', 'diagnostic'],
+  pneumatiques: ['pneu', 'crevaison', 'equilibrage', 'parallelisme'],
+  vidange: ['vidange', 'entretien', 'filtre', 'revision'],
+  'electricite automobile': ['electricite', 'batterie', 'demarreur', 'alternateur', 'electronique'],
+  climatisation: ['climatisation', 'clim', 'recharge'],
+  carrosserie: ['carrosserie', 'peinture', 'debosselage'],
+  lavage: ['lavage', 'nettoyage'],
+  depannage: ['depannage', 'remorquage']
+};
+
+function distance(profile, position) {
+  if (!hasPublicPosition(profile)) return Infinity;
+  const rad = degrees => degrees * Math.PI / 180;
+  const latitude = rad(profile.latitude - position[0]);
+  const longitude = rad(profile.longitude - position[1]);
+  const arc = Math.sin(latitude / 2) ** 2 + Math.cos(rad(position[0])) *
+    Math.cos(rad(profile.latitude)) * Math.sin(longitude / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(Math.min(1, arc)));
+}
+
 function mount(section) {
   const specialty = section.dataset.specialistes;
   const status = section.querySelector('[data-specialistes-statut]');
@@ -56,6 +77,7 @@ function mount(section) {
   let data = [];
   let ready = false;
   let limit = pageSize;
+  let filters = null;
 
   if (garageSearch && requestedQuery) garageSearch.value = requestedQuery;
   function render() {
@@ -64,15 +86,19 @@ function mount(section) {
     const category = garageSearch
       ? normalize(document.querySelector('.category.active[data-category]')?.dataset.category)
       : '';
+    const serviceTerms = filters?.service ? filters.service.split('|').map(normalize) : garageServices[category] || [];
+    const city = normalize(filters?.city || (garageSearch && document.getElementById('garage-city')?.value) || '');
     const rows = data.filter(profile => {
       if (profile.specialty !== specialty || (requestedBusiness && profile.business_name !== requestedBusiness)) return false;
       const searchable = normalize([profile.business_name, profile.city, profile.address_hint, profile.public_description].join(' '));
-      return terms.every(term => searchable.includes(term)) && (!category || searchable.includes(category));
+      return terms.every(term => searchable.includes(term)) && (!city || normalize(profile.city).includes(city))
+        && (!serviceTerms.length || serviceTerms.some(term => searchable.includes(term)));
     });
+    if (filters?.position) rows.sort((a, b) => distance(a, filters.position) - distance(b, filters.position));
     grid.replaceChildren(...rows.slice(0, limit).map(profileCard));
     status.hidden = rows.length > 0;
     if (!rows.length) {
-      status.textContent = terms.length || category || requestedBusiness
+      status.textContent = terms.length || serviceTerms.length || city || requestedBusiness
         ? 'Aucun spécialiste validé ne correspond à cette recherche.'
         : section.dataset.specialistesVide;
     }
@@ -95,6 +121,10 @@ function mount(section) {
   };
   garageSearch?.addEventListener('input', filterChanged);
   section.addEventListener('specialistes:filtre', filterChanged);
+  section.addEventListener('service:recherche', event => {
+    filters = event.detail;
+    filterChanged();
+  });
 
   getPublicProfiles(section.hasAttribute('data-specialistes-tous') ? '' : specialty).then(rows => {
     data = rows;

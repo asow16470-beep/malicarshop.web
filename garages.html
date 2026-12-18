@@ -1405,6 +1405,7 @@ footer{background:#061421}
 <link rel="stylesheet" href="css/mascot-hero.css">
   <meta name="theme-color" content="#091a2a">
   <link rel="stylesheet" href="css/identite-malicarshop.css">
+  <link rel="stylesheet" href="css/parcours-services.css">
 </head>
 <body class="mcs-page mcs-page--garage">
 <header class="site-header">
@@ -1419,7 +1420,7 @@ footer{background:#061421}
       <a href="index.html#carte-acteurs">Carte</a>
       <a href="index.html#conseils">Conseils</a>
     </nav>
-    <a class="site-header__profile" href="index.html#profil" aria-label="Espace professionnel" title="Espace professionnel"><span class="site-header__profile-icon" aria-hidden="true"></span><span class="site-header__profile-label">Espace pro</span></a>
+    <a class="site-header__profile" href="espace-professionnel.html?activite=garage" aria-label="Espace professionnel" title="Espace professionnel"><span class="site-header__profile-icon" aria-hidden="true"></span><span class="site-header__profile-label">Espace pro</span></a>
   </div>
 </header>
 <section aria-label="Garages et mécanique MalicarShop" class="hero garage-hero garage-hero-art mascot-hero mascot-hero--garage">
@@ -1429,7 +1430,7 @@ footer{background:#061421}
 <section aria-label="Recherche de garages et spécialités" class="garage-search-wrap">
 <form class="garage-search" onsubmit="event.preventDefault(); searchProfessionals();">
 <span aria-hidden="true" class="search-symbol">⌕</span>
-<input aria-label="Rechercher parmi toutes les spécialités et les garages" autocomplete="off" id="searchInput" list="specialtySuggestions" placeholder="Rechercher un service, une spécialité ou un garage..." type="search"/>
+<input aria-label="Rechercher parmi toutes les spécialités et les garages" autocomplete="off" id="searchInput" list="specialtySuggestions" placeholder="Ex. vidange, pneus ou nom du garage" type="search"/>
 <datalist id="specialtySuggestions">
 <option value="Mécanique générale">
 <option value="Pneumatiques">
@@ -1440,6 +1441,7 @@ footer{background:#061421}
 <option value="Lavage">
 <option value="Dépannage">
 </option></option></option></option></option></option></option></option></datalist>
+<input id="garage-city" type="search" aria-label="Ville du garage" placeholder="Ville (facultatif)" maxlength="80">
 <button type="submit">Rechercher</button>
 </form>
 </section>
@@ -1448,36 +1450,44 @@ footer{background:#061421}
 <h2>Nos spécialités automobiles</h2>
 <p>Choisissez le service dont vous avez besoin.</p>
 </div>
-<div aria-label="Bandeau défilant des spécialités automobiles" class="categories" id="specialtiesMarquee">
+<div aria-label="Choisir une spécialité automobile" class="categories" id="specialtiesMarquee">
 <div class="specialty-track">
-<button aria-label="Afficher les professionnels : Mécanique générale" class="category specialty-card" data-category="Mécanique générale" aria-pressed="false" onclick="filterCategory('Mécanique générale',this)" type="button">
-<img alt="Mécanique générale" loading="eager" src="mecanique-generale.webp"/>
+<button class="category specialty-card" data-category="Mécanique générale" aria-pressed="false" onclick="filterCategory('Mécanique générale',this)" type="button">
+<img alt="" loading="eager" src="mecanique-generale.webp"/>
+<span>Mécanique générale</span>
 </button>
-<button aria-label="Afficher les professionnels : Pneumatique" class="category specialty-card" data-category="Pneumatiques" aria-pressed="false" onclick="filterCategory('Pneumatiques',this)" type="button">
-<img alt="Pneumatique" loading="eager" src="pneumatique.webp"/>
+<button class="category specialty-card" data-category="Pneumatiques" aria-pressed="false" onclick="filterCategory('Pneumatiques',this)" type="button">
+<img alt="" loading="eager" src="pneumatique.webp"/>
+<span>Pneumatiques</span>
 </button>
-<button aria-label="Afficher les professionnels : Vidange" class="category specialty-card" data-category="Vidange" aria-pressed="false" onclick="filterCategory('Vidange',this)" type="button">
-<img alt="Vidange" loading="eager" src="vidange.webp"/>
+<button class="category specialty-card" data-category="Vidange" aria-pressed="false" onclick="filterCategory('Vidange',this)" type="button">
+<img alt="" loading="eager" src="vidange.webp"/>
+<span>Vidange</span>
 </button>
-<button aria-label="Afficher les professionnels : Électricité" class="category specialty-card" data-category="Électricité automobile" aria-pressed="false" onclick="filterCategory('Électricité automobile',this)" type="button">
-<img alt="Électricité" loading="eager" src="electricite.webp"/>
+<button class="category specialty-card" data-category="Électricité automobile" aria-pressed="false" onclick="filterCategory('Électricité automobile',this)" type="button">
+<img alt="" loading="eager" src="electricite.webp"/>
+<span>Électricité automobile</span>
 </button>
-<button aria-label="Afficher les professionnels : Climatisation" class="category specialty-card" data-category="Climatisation" aria-pressed="false" onclick="filterCategory('Climatisation',this)" type="button">
-<img alt="Climatisation" loading="eager" src="climatisation.webp"/>
+<button class="category specialty-card" data-category="Climatisation" aria-pressed="false" onclick="filterCategory('Climatisation',this)" type="button">
+<img alt="" loading="eager" src="climatisation.webp"/>
+<span>Climatisation</span>
 </button>
-<button aria-label="Afficher les professionnels : Carrosserie" class="category specialty-card" data-category="Carrosserie" aria-pressed="false" onclick="filterCategory('Carrosserie',this)" type="button">
-<img alt="Carrosserie" loading="eager" src="carrosserie.webp"/>
+<button class="category specialty-card" data-category="Carrosserie" aria-pressed="false" onclick="filterCategory('Carrosserie',this)" type="button">
+<img alt="" loading="eager" src="carrosserie.webp"/>
+<span>Carrosserie</span>
 </button>
-<button aria-label="Afficher les professionnels : Lavage" class="category specialty-card" data-category="Lavage" aria-pressed="false" onclick="filterCategory('Lavage',this)" type="button">
-<img alt="Lavage" loading="eager" src="lavage.webp"/>
+<button class="category specialty-card" data-category="Lavage" aria-pressed="false" onclick="filterCategory('Lavage',this)" type="button">
+<img alt="" loading="eager" src="lavage.webp"/>
+<span>Lavage</span>
 </button>
-<button aria-label="Afficher les professionnels : Dépannage" class="category specialty-card" data-category="Dépannage" aria-pressed="false" onclick="filterCategory('Dépannage',this)" type="button">
-<img alt="Dépannage" loading="eager" src="depannage.webp"/>
+<button class="category specialty-card" data-category="Dépannage" aria-pressed="false" onclick="filterCategory('Dépannage',this)" type="button">
+<img alt="" loading="eager" src="depannage.webp"/>
+<span>Dépannage</span>
 </button>
 </div>
 </div>
 </section>
-<section class="container mcs-annuaire mcs-service-resultats" id="professionnels" data-specialistes="garage" data-specialistes-vide="Aucun garage validé pour le moment." aria-labelledby="professionnels-titre">
+<section class="container mcs-annuaire mcs-service-resultats" id="professionnels" tabindex="-1" data-specialistes="garage" data-specialistes-vide="Aucun garage validé pour le moment." aria-labelledby="professionnels-titre">
   <h2 id="professionnels-titre">Garages et mécaniciens validés</h2>
   <p class="mcs-service-resultats__etat" role="status" data-specialistes-statut>Chargement des spécialistes…</p>
   <div class="mcs-service-annonces" data-specialistes-liste aria-busy="true"></div>
@@ -1499,7 +1509,7 @@ footer{background:#061421}
 function searchProfessionals() {
   const directory = document.getElementById('professionnels');
   directory.dispatchEvent(new Event('specialistes:filtre'));
-  directory.scrollIntoView({block:'start'});
+  directory.focus();
 }
 
 function filterCategory(category, element) {
@@ -1512,18 +1522,6 @@ function filterCategory(category, element) {
   searchProfessionals();
 }
 
-// Défilement des spécialités, avec pause au survol et au toucher.
-(() => {
-  const viewport = document.getElementById('specialtiesMarquee');
-  if (!viewport || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let paused=false, last=0, resumeTimer;
-  viewport.addEventListener('mouseenter',()=>paused=true);
-  viewport.addEventListener('mouseleave',()=>paused=false);
-  viewport.addEventListener('pointerdown',()=>{paused=true;clearTimeout(resumeTimer)});
-  viewport.addEventListener('pointerup',()=>{resumeTimer=setTimeout(()=>paused=false,3500)});
-  function animate(now) { if(!last)last=now;const dt=Math.min((now-last)/1000,.05);last=now;if(!paused){viewport.scrollLeft+=30*dt;if(viewport.scrollLeft>=viewport.scrollWidth-viewport.clientWidth-1)viewport.scrollLeft=0;}requestAnimationFrame(animate); }
-  requestAnimationFrame(animate);
-})();
 </script>
 <script defer src="js/professionnels-config.js"></script>
 <script type="module" src="js/annonces-par-service.js"></script>

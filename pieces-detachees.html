@@ -22,6 +22,7 @@
 @media (max-width: 700px) {.hero,.hero-inner{min-height:205px}.hero-inner{padding:18px 12px}.hero-content{width:53%}.hero:after{left:48%;background-position:78% center;mask-image:linear-gradient(90deg,transparent,#000 35%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%)}.hero h1{font-size:clamp(21px,5vw,30px);margin-bottom:13px}.hero-message{padding-left:8px}.hero-message strong{font-size:12px}.hero-message p{font-size:11px;line-height:1.5}}
   </style>
   <link rel="stylesheet" href="css/identite-malicarshop.css">
+  <link rel="stylesheet" href="css/parcours-services.css">
 </head>
 <body class="mcs-page mcs-page--service mcs-page--parts">
 <header class="site-header">
@@ -48,7 +49,17 @@
 
   <section class="parts-panel" aria-labelledby="searchTitle">
     <h2 id="searchTitle">Trouver une pièce</h2>
+    <div class="service-fast-path">
+      <strong>Une référence suffit pour commencer.</strong>
+      <a href="#part-query">Saisir une référence</a>
+      <a href="#specialistes">Trouver un vendeur validé</a>
+    </div>
     <form id="parts-search" role="search" aria-label="Recherche de pièces">
+      <label class="parts-field">Nom de la pièce ou référence constructeur (OEM)
+        <input type="search" id="part-query" name="query" maxlength="100" placeholder="Ex. filtre à huile ou 90915-YZZD2" aria-describedby="oem-help">
+      </label>
+      <p class="parts-hint" id="oem-help">Cherchez aussi par nom si vous n’avez pas la référence.</p>
+
       <fieldset class="parts-type">
         <legend>Type de véhicule</legend>
         <div class="parts-switch">
@@ -58,53 +69,50 @@
         </div>
         <input type="hidden" name="vehicle">
       </fieldset>
+      <details id="parts-advanced" class="parts-advanced">
+        <summary>Compatibilité, catégorie et budget</summary>
+        <div class="parts-fields">
+          <div class="parts-field">
+            <label for="filter-brand">Marque</label>
+            <select id="filter-brand" name="brand" disabled><option value="">Toutes</option></select>
+          </div>
+          <div class="parts-field">
+            <label for="filter-model">Modèle</label>
+            <select id="filter-model" name="model" disabled><option value="">Tous</option></select>
+          </div>
+          <div class="parts-field">
+            <label for="filter-year">Année de fabrication</label>
+            <select id="filter-year" name="year" disabled><option value="">Toutes</option></select>
+          </div>
+          <div class="parts-field">
+            <label for="filter-engine">Motorisation</label>
+            <select id="filter-engine" name="engine" disabled><option value="">Toutes</option></select>
+          </div>
+        </div>
+        <p class="parts-hint" id="vehicle-hint" aria-live="polite" hidden></p>
 
-      <label class="parts-field">Nom de la pièce ou référence constructeur (OEM)
-        <input type="search" name="query" maxlength="100" placeholder="Ex. filtre à huile ou 90915-YZZD2" aria-describedby="oem-help">
-      </label>
-      <p class="parts-hint" id="oem-help">Une référence suffit pour chercher une pièce sans connaître le modèle.</p>
-
-      <div class="parts-fields">
-        <div class="parts-field">
-          <label for="filter-brand">Marque</label>
-          <select id="filter-brand" name="brand" disabled><option value="">Toutes</option></select>
+        <div class="parts-fields parts-extra">
+          <div class="parts-field">
+            <label for="filter-category">Catégorie de pièce</label>
+            <select id="filter-category" name="category"><option value="">Toutes</option></select>
+          </div>
+          <div class="parts-field">
+            <label for="filter-condition">État</label>
+            <select id="filter-condition" name="condition">
+              <option value="">Tous</option>
+              <option value="neuf">Neuf</option>
+              <option value="occasion">Occasion</option>
+              <option value="reconditionne">Reconditionné</option>
+            </select>
+          </div>
+          <label class="parts-field">Prix min. (FCFA)
+            <input type="number" name="min" min="0" max="9999999999999.99" step="0.01" inputmode="decimal">
+          </label>
+          <label class="parts-field">Prix max. (FCFA)
+            <input type="number" name="max" min="0" max="9999999999999.99" step="0.01" inputmode="decimal">
+          </label>
         </div>
-        <div class="parts-field">
-          <label for="filter-model">Modèle</label>
-          <select id="filter-model" name="model" disabled><option value="">Tous</option></select>
-        </div>
-        <div class="parts-field">
-          <label for="filter-year">Année de fabrication</label>
-          <select id="filter-year" name="year" disabled><option value="">Toutes</option></select>
-        </div>
-        <div class="parts-field">
-          <label for="filter-engine">Motorisation</label>
-          <select id="filter-engine" name="engine" disabled><option value="">Toutes</option></select>
-        </div>
-      </div>
-      <p class="parts-hint" id="vehicle-hint" aria-live="polite" hidden></p>
-
-      <div class="parts-fields parts-extra">
-        <div class="parts-field">
-          <label for="filter-category">Catégorie de pièce</label>
-          <select id="filter-category" name="category"><option value="">Toutes</option></select>
-        </div>
-        <div class="parts-field">
-          <label for="filter-condition">État</label>
-          <select id="filter-condition" name="condition">
-            <option value="">Tous</option>
-            <option value="neuf">Neuf</option>
-            <option value="occasion">Occasion</option>
-            <option value="reconditionne">Reconditionné</option>
-          </select>
-        </div>
-        <label class="parts-field">Prix min. (FCFA)
-          <input type="number" name="min" min="0" max="9999999999999.99" step="0.01" inputmode="decimal">
-        </label>
-        <label class="parts-field">Prix max. (FCFA)
-          <input type="number" name="max" min="0" max="9999999999999.99" step="0.01" inputmode="decimal">
-        </label>
-      </div>
+      </details>
       <div class="parts-actions">
         <button type="submit" class="parts-button parts-primary">Rechercher</button>
         <button type="reset" class="parts-button">Effacer les filtres</button>

@@ -103,13 +103,24 @@ function mount(section) {
   let hasMore = false;
   let active = null;
   let rentalSearch = null;
+  let serviceSearch = null;
 
   function show() {
     let visible = isVehicleList ? data.filter(matchesVehicle) : data;
     if (rentalSearch) visible = rentalOffers(visible, rentalSearch);
+    if (serviceSearch) {
+      const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const keywords = serviceSearch.service ? serviceSearch.service.split('|').map(normalize) : [];
+      visible = visible.filter(offer => {
+        const text = normalize([offer.title, offer.description].join(' '));
+        return (!serviceSearch.city || normalize(offer.city).includes(normalize(serviceSearch.city)))
+          && (!keywords.length || keywords.some(word => text.includes(word)));
+      });
+    }
     cards.replaceChildren(...visible.map(offerCard));
     status.textContent = visible.length ? '' : rentalSearch ? 'Aucune annonce de location ne correspond à ces critères.' : section.dataset.vide;
     status.hidden = Boolean(visible.length);
+    if (!visible.length && serviceSearch) status.textContent = 'Aucune offre publiée pour ces critères.';
     section.hidden = !forced && !visible.length && !(hasMore && data.length);
     more.hidden = !hasMore;
   }
@@ -153,6 +164,13 @@ function mount(section) {
   }
 
   more.addEventListener('click', load);
+  if (['transport', 'lavage'].includes(specialty)) {
+    section.addEventListener('service:recherche', event => {
+      serviceSearch = event.detail;
+      forced = Boolean(serviceSearch) || location.hash === '#' + section.id;
+      if (!active || offset) show();
+    });
+  }
   if (specialty === 'location') {
     section.addEventListener('location:recherche', event => {
       rentalSearch = event.detail || null;
