@@ -1,7 +1,3 @@
-.service-transport { --service-accent: #18506b; --service-tint: #eef5fa; }
-.service-lavage { --service-accent: #126056; --service-tint: #eaf7f2; }
-.mcs-page--insurance { --service-accent: #285184; --service-tint: #eef4fb; }
-
 .service-tool {
   --service-border: #cfe0eb;
   box-sizing: border-box;

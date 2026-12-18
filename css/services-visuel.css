@@ -1,29 +1,13 @@
-[data-service-theme="garage"] {
-  --service-accent: #854712; --service-light: #ffc77a; --service-tint: #fff3e3; --service-deep: #322013;
-}
-[data-service-theme="assurance"] {
-  --service-accent: #234e96; --service-light: #9dc1ff; --service-tint: #edf4ff; --service-deep: #102645;
-}
-[data-service-theme="location"] {
-  --service-accent: #145c6c; --service-light: #84e5e8; --service-tint: #e9f8fa; --service-deep: #102e39;
-}
-[data-service-theme="depannage"] {
-  --service-accent: #983b3b; --service-light: #ffad98; --service-tint: #fff0eb; --service-deep: #381c23;
-}
-[data-service-theme="pieces"] {
-  --service-accent: #5f3e94; --service-light: #c9b5ff; --service-tint: #f3effc; --service-deep: #271d3c;
-}
-[data-service-theme="lavage"] {
-  --service-accent: #15634f; --service-light: #8beabf; --service-tint: #eaf9f2; --service-deep: #132f28;
-}
-[data-service-theme="transport"] {
-  --service-accent: #315b85; --service-light: #97d7fd; --service-tint: #ecf6fd; --service-deep: #162d43;
+[data-service-theme] {
+  --service-accent: var(--mcs-navy);
+  --service-light: var(--mcs-gold);
+  --service-tint: color-mix(in srgb, var(--mcs-gold) 13%, #fff);
 }
 
 body[data-service-theme] {
   --service-line: color-mix(in srgb, var(--service-accent) 20%, #fff);
-  --service-shadow: color-mix(in srgb, var(--service-deep) 14%, transparent);
-  background: radial-gradient(ellipse 660px 520px at 97% 220px, var(--service-tint), transparent 98%), #f8fafc;
+  --service-shadow: color-mix(in srgb, var(--service-accent) 14%, transparent);
+  background: #fff;
 }
 
 body[data-service-theme] .hero {
@@ -50,12 +34,12 @@ body[data-service-theme="garage"] .garage-hero-copy h2::after { background: var(
 body[data-service-theme="garage"] .garage-search input {
   min-height: 44px;
   padding: 8px 10px;
-  border: 1px solid #aaadb1;
+  border: 1px solid var(--service-line);
   border-radius: 8px;
   background: #fff;
   font-size: 16px;
 }
-body[data-service-theme="garage"] .garage-search input::placeholder { color: #5a687a; }
+body[data-service-theme="garage"] .garage-search input::placeholder { color: var(--mcs-muted); }
 body[data-service-theme="garage"] #specialtiesMarquee .specialty-card::before,
 body[data-service-theme="garage"] #specialtiesMarquee .specialty-card::after { content: none; }
 
@@ -71,13 +55,13 @@ body[data-service-theme="garage"] #specialtiesMarquee .specialty-card::after { c
   padding: 7px 12px;
   border: 1px solid #ffffff70;
   border-radius: 9px;
-  background: #102135ba;
+  background: color-mix(in srgb, var(--service-accent) 83%, transparent);
   color: #fff;
   font: 800 .9rem/1.2 var(--mcs-font);
   text-decoration: none;
 }
 .service-hero-action span { color: var(--service-light); font-size: 1.13em; }
-.service-hero-action:hover { border-color: var(--service-light); background: var(--service-deep); }
+.service-hero-action:hover { border-color: var(--service-light); background: var(--service-accent); }
 body[data-service-theme] .service-hero-action:focus-visible { outline-color: var(--service-light); }
 
 .service-hero-scene {
@@ -87,8 +71,8 @@ body[data-service-theme] .service-hero-action:focus-visible { outline-color: var
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 62% 32% at 87% 100%, color-mix(in srgb, var(--service-accent) 68%, transparent), transparent),
-    linear-gradient(90deg, color-mix(in srgb, var(--service-deep) 85%, #071827), transparent 68%);
+    radial-gradient(ellipse 62% 32% at 87% 100%, color-mix(in srgb, var(--service-light) 18%, transparent), transparent),
+    linear-gradient(90deg, var(--service-accent), transparent 68%);
 }
 
 .service-hero-scene::before,
@@ -121,13 +105,13 @@ body[data-service-theme] .service-hero-action:focus-visible { outline-color: var
   display: block;
   width: clamp(70px, 11vw, 135px);
   height: auto;
-  filter: drop-shadow(0 4px 7px #09172cbb);
+  filter: drop-shadow(0 4px 7px var(--service-shadow));
 }
 
 body[data-service-theme] :is(.service-tool, .garage-search, .rental-card, .roadside-card, .parts-panel) {
   border-color: var(--service-line);
   background:
-    linear-gradient(115deg, var(--service-light), var(--service-accent)) 0 0 / 100% 3px no-repeat,
+    linear-gradient(90deg, var(--service-light), var(--mcs-gold-dark)) 0 0 / 100% 3px no-repeat,
     radial-gradient(ellipse 360px 240px at 100% 0, var(--service-tint), transparent),
     #fff;
   box-shadow: 0 8px 24px var(--service-shadow);
@@ -154,18 +138,23 @@ body[data-service-theme] :is(.mcs-service-appel, .parts-button, .service-button,
   background-color: var(--service-tint);
 }
 body[data-service-theme] .mcs-service-appel { background: var(--service-tint); }
-body[data-service-theme] :is(.service-button-primary, .parts-button.parts-primary, .btn.gold, .garage-search button,
-.parts-switch button[aria-pressed="true"], .parts-strip button[aria-pressed="true"]) {
+body[data-service-theme] :is(.service-button-primary, .parts-button.parts-primary, .btn.gold, .garage-search button) {
+  border-color: var(--mcs-gold-dark);
+  background: var(--service-light);
+  color: var(--service-accent);
+}
+body[data-service-theme] :is(.parts-switch button, .parts-strip button)[aria-pressed="true"] {
   border-color: var(--service-accent);
-  background: linear-gradient(135deg, var(--service-accent), var(--service-deep));
+  background: var(--service-accent);
   color: #fff;
 }
 body[data-service-theme] :is(.parts-external-source, .emergency) { background: var(--service-tint); color: var(--service-accent); }
-body[data-service-theme] .emergency { border-color: var(--service-line); }
+body[data-service-theme] .emergency { border-color: var(--mcs-gold-dark); }
+body[data-service-theme] .emergency a { color: var(--service-accent); }
 body[data-service-theme] :is(.mcs-service-annonce, .parts-card, .insurance-partner) {
   border-color: var(--service-line);
   border-top: 3px solid var(--service-light);
-  box-shadow: 0 4px 13px color-mix(in srgb, var(--service-deep) 7%, transparent);
+  box-shadow: 0 4px 13px color-mix(in srgb, var(--service-accent) 7%, transparent);
 }
 body[data-service-theme] :is(.service-tool, .insurance-partner, .parts-panel, .rental-card, .roadside-card, .garage-search) :is(input, select, textarea):focus-visible {
   outline-color: var(--service-accent);
@@ -180,10 +169,10 @@ body[data-service-theme] :is(#devis, #garage-recherche, #searchForm, #requestFor
   background: linear-gradient(180deg, #fff 42%, var(--service-tint));
 }
 .mcs-page--home #services .service[data-service-theme]::before {
-  background: linear-gradient(90deg, var(--service-accent), var(--service-light));
+  background: linear-gradient(90deg, var(--service-light), var(--mcs-gold-dark));
 }
 .mcs-page--home #services .service[data-service-theme]::after {
-  color: var(--service-deep);
+  color: var(--service-accent);
   background: var(--service-light);
 }
 .mcs-page--home #services .service[data-service-theme] .service-icon {
@@ -203,8 +192,8 @@ body[data-service-theme] :is(#devis, #garage-recherche, #searchForm, #requestFor
   .service-hero-car { right: 4%; bottom: 8px; }
   .service-hero-scene {
     background:
-      radial-gradient(ellipse 63% 35% at 87% 100%, color-mix(in srgb, var(--service-accent) 65%, transparent), transparent),
-      linear-gradient(90deg, color-mix(in srgb, var(--service-deep) 82%, #071827) 6%, #07182786 46%, transparent 72%);
+      radial-gradient(ellipse 63% 35% at 87% 100%, color-mix(in srgb, var(--service-light) 15%, transparent), transparent),
+      linear-gradient(90deg, var(--service-accent) 6%, color-mix(in srgb, var(--service-accent) 57%, transparent) 46%, transparent 72%);
   }
 }
 
