@@ -566,6 +566,10 @@
   text-align: center;
 }
 
+.mcs-social-footer nav + nav {
+  margin-top: 20px;
+}
+
 .mcs-social-footer p {
   margin: 0 0 12px;
   font-weight: 700;
