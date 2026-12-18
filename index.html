@@ -1136,6 +1136,7 @@ main{padding:0 12px 35px}
 <link rel="stylesheet" href="css/mascot-hero.css">
   <link rel="stylesheet" href="css/identite-malicarshop.css">
   <link rel="stylesheet" href="css/services-visuel.css">
+  <link rel="stylesheet" href="css/bas-accueil.css">
 </head>
 
 <body class="mcs-page mcs-page--home">
@@ -1336,20 +1337,38 @@ placeholder="Prix maximum (FCFA)" aria-label="Prix maximum en FCFA">
 </section>
 </section>
 
-<section id="conseils">
-<div class="section-head">
-<div>
-<h2>Conseils automobiles</h2>
-<p>Des informations pratiques pour acheter, vendre et entretenir votre véhicule.</p>
-</div>
-</div>
+<section class="home-guides" id="conseils" aria-labelledby="conseils-titre">
+  <header class="home-guides__heading">
+    <h2 id="conseils-titre">Conseils automobiles</h2>
+    <p>Les vérifications utiles avant d’acheter, d’entretenir ou d’assurer votre véhicule.</p>
+  </header>
+  <div class="home-guides__grid">
+    <article class="home-guide home-guide--purchase">
+      <div class="home-guide__photo"><img src="service-location.webp" width="508" height="412" alt="" loading="lazy" decoding="async"></div>
+      <div class="home-guide__content">
+        <h3>Avant d’acheter un véhicule</h3>
+        <p>Comparez les annonces par modèle et budget. Sur place, vérifiez que le numéro de châssis correspond à la carte grise et faites un essai avant de vous engager.</p>
+        <a class="home-guide__link" href="#vehicules">Voir les véhicules <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="home-guide">
+      <div class="home-guide__photo"><img src="service-garage.webp" width="506" height="412" alt="" loading="lazy" decoding="async"></div>
+      <div class="home-guide__content">
+        <h3>Préparer un entretien</h3>
+        <p>Vérifiez la pression des pneus et l’échéance de la vidange. Demandez un devis avant de confier le véhicule au garage.</p>
+        <a class="home-guide__link" href="garages.html">Trouver un garage <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    <article class="home-guide">
+      <div class="home-guide__photo"><img src="service-assurance.webp" width="765" height="350" alt="" loading="lazy" decoding="async"></div>
+      <div class="home-guide__content">
+        <h3>Choisir son assurance</h3>
+        <p>Vérifiez la date de fin de votre contrat et comparez la prime, les garanties et la franchise pour une même durée.</p>
+        <a class="home-guide__link" href="assurance-auto-formulaire-modernise.html#devis">Simuler une assurance <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  </div>
 </section>
-
-
-<aside class="mcs-page-info" aria-labelledby="page-info-title">
-  <h2 id="page-info-title">Rechercher sur MalicarShop</h2>
-  <p>Pour un véhicule, commencez par la marque, le modèle ou votre budget. Pour un service, choisissez la rubrique correspondante ou consultez la carte des établissements validés.</p>
-</aside>
 </main>
 
 <div class="modal-backdrop" id="detailModal">
@@ -1582,23 +1601,41 @@ render();
 <script type="module" src="js/annonces-par-service.js"></script>
 <script type="module" src="js/specialistes-par-service.js"></script>
 <script type="module" src="js/services-defilants.js"></script>
-<footer class="mcs-social-footer">
-  <div class="mcs-social-footer__inner">
-    <nav aria-label="Suivre MalicarShop">
-      <p>Suivez-nous</p>
-      <div class="mcs-social-footer__links">
-        <a href="https://www.instagram.com/malicarshop/"><span class="mcs-social-footer__icon" aria-hidden="true">◎</span><span><strong>Instagram</strong><small>Photos et actualités</small></span></a>
-        <a href="https://www.tiktok.com/@malicarshop"><span class="mcs-social-footer__icon" aria-hidden="true">♪</span><span><strong>TikTok</strong><small>Vidéos MalicarShop</small></span></a>
-        <a href="https://www.facebook.com/share/1eAkSMNii2/"><span class="mcs-social-footer__icon" aria-hidden="true">f</span><span><strong>Facebook</strong><small>Actualités et échanges</small></span></a>
-      </div>
-    </nav>
-    <nav aria-label="Partager MalicarShop">
-      <p>Partager MalicarShop</p>
-      <div class="mcs-social-footer__links">
-        <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fasow16470-beep.github.io%2Fmalicarshop.web%2F"><span class="mcs-social-footer__icon" aria-hidden="true">f</span><span><strong>Facebook</strong><small>Publier le lien</small></span></a>
-        <a href="https://wa.me/?text=D%C3%A9couvrez%20MalicarShop%20%3A%20https%3A%2F%2Fasow16470-beep.github.io%2Fmalicarshop.web%2F"><span class="mcs-social-footer__icon" aria-hidden="true">↗</span><span><strong>WhatsApp</strong><small>Envoyer le lien à un contact</small></span></a>
-      </div>
-    </nav>
+<footer class="mcs-social-footer home-footer" id="pied-de-page">
+  <div class="home-footer__wrap">
+    <div class="home-footer__top">
+      <a class="home-footer__brand" href="#accueil" aria-label="MalicarShop, accueil">
+        <img src="logo-malicarshop.webp" width="1000" height="333" alt="" loading="lazy">
+      </a>
+      <nav class="home-footer__navigation" aria-label="Navigation de pied de page">
+        <a href="#vehicules">Véhicules</a>
+        <a href="#services">Services</a>
+        <a href="#carte-acteurs">Carte</a>
+        <a href="#conseils">Conseils</a>
+      </nav>
+      <a class="home-footer__professional" href="espace-professionnel.html">Espace professionnel <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="mcs-social-footer__inner">
+      <nav aria-label="Suivre MalicarShop">
+        <p>Suivez-nous</p>
+        <div class="mcs-social-footer__links">
+          <a href="https://www.instagram.com/malicarshop/"><span class="mcs-social-footer__icon" aria-hidden="true">◎</span><span><strong>Instagram</strong><small>Photos et actualités</small></span></a>
+          <a href="https://www.tiktok.com/@malicarshop"><span class="mcs-social-footer__icon" aria-hidden="true">♪</span><span><strong>TikTok</strong><small>Vidéos MalicarShop</small></span></a>
+          <a href="https://www.facebook.com/share/1eAkSMNii2/"><span class="mcs-social-footer__icon" aria-hidden="true">f</span><span><strong>Facebook</strong><small>Actualités et échanges</small></span></a>
+        </div>
+      </nav>
+      <nav aria-label="Partager MalicarShop">
+        <p>Partager MalicarShop</p>
+        <div class="mcs-social-footer__links mcs-social-footer__links--share">
+          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fasow16470-beep.github.io%2Fmalicarshop.web%2F"><span class="mcs-social-footer__icon" aria-hidden="true">f</span><span><strong>Facebook</strong><small>Publier le lien</small></span></a>
+          <a href="https://wa.me/?text=D%C3%A9couvrez%20MalicarShop%20%3A%20https%3A%2F%2Fasow16470-beep.github.io%2Fmalicarshop.web%2F"><span class="mcs-social-footer__icon" aria-hidden="true">↗</span><span><strong>WhatsApp</strong><small>Envoyer le lien à un contact</small></span></a>
+        </div>
+      </nav>
+    </div>
+    <div class="home-footer__end">
+      <span>MalicarShop · Mali</span>
+      <a class="home-footer__top-link" href="#accueil"><span aria-hidden="true">↑</span> Haut de page</a>
+    </div>
   </div>
 </footer>
 </body>
