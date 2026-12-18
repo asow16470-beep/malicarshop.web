@@ -1,6 +1,6 @@
 if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   const sections = document.querySelectorAll(
-    '.home-guides__heading, .home-guide, .home-footer, .home-footer__top, .home-footer .mcs-social-footer__inner'
+    '.home-footer, .home-footer__top, .home-footer .mcs-social-footer__inner'
   );
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
