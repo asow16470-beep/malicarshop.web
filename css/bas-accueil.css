@@ -20,6 +20,11 @@
   content: "";
 }
 .home-guides__heading p, .home-guide p { margin: 0; color: var(--mcs-muted); }
+.home-guides__heading .home-guides__rotation {
+  margin-top: 6px;
+  color: var(--mcs-navy);
+  font-size: .85rem;
+}
 .home-guides__grid {
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
