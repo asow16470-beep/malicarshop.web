@@ -26,6 +26,12 @@
 .admin-queue .pro-card h3 {
   font-size: 1.1rem;
 }
+.admin-import-form {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.admin-queue .pro-card { overflow-wrap: anywhere; }
 .admin-detail {
   display: grid;
   grid-template-columns: minmax(80px, auto) minmax(0, 1fr);

@@ -188,7 +188,18 @@ button { cursor: pointer; }
 
 .parts .parts-external-card .parts-hint { margin: 0; }
 .parts-external-card .parts-button { margin-top: auto; }
-#external-parts-grid + .parts-actions { margin-top: 14px; }
+#external-parts-grid + .parts-actions, #import-history-more { margin-top: 14px; }
+.parts-import {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 90px;
+}
+.parts-import h2 { scroll-margin-top: 82px; }
+.parts-import-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+.parts-import #import-feedback { margin-top: 12px; }
+#import-history { margin-top: 18px; }
+#import-history h3 { margin: 0 0 8px; }
 
 .parts details:not(.parts-card details) { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
 .parts details form { margin-top: 10px; }
@@ -206,4 +217,8 @@ button { cursor: pointer; }
 @media (max-width: 360px) {
   .parts-field { font-size: .84rem; }
   .parts-switch button { font-size: .875rem; }
+}
+
+@media (max-width: 420px) {
+  .parts-import-fields { grid-template-columns: minmax(0, 1fr); }
 }
