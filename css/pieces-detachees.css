@@ -167,6 +167,29 @@ button { cursor: pointer; }
 .parts-card dt { color: var(--muted); }
 .parts-card dd { margin: 0; }
 .parts-card ul { margin: 7px 0 0; padding-inline-start: 18px; }
+
+.parts-external-card {
+  display: flex;
+  align-self: stretch;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px;
+  background: #f7fafc;
+}
+
+.parts-external-source {
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #e7eff6;
+  color: #204665;
+  font-size: .78rem;
+  font-weight: 750;
+}
+
+.parts .parts-external-card .parts-hint { margin: 0; }
+.parts-external-card .parts-button { margin-top: auto; }
+#external-parts-grid + .parts-actions { margin-top: 14px; }
+
 .parts details:not(.parts-card details) { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
 .parts details form { margin-top: 10px; }
 .parts summary { cursor: pointer; font-weight: 650; padding-block: 4px; }

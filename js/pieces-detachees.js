@@ -1,4 +1,5 @@
 import { categoryLabels, categoriesForVehicle, conditions, availability } from './catalogue-pieces.js';
+import { internationalParts } from './pieces-internationales.js';
 
 const catalogUrl = 'https://amwcxhlvkaxkwupozzbe.supabase.co';
 const publishableKey = 'sb_publishable_LezGTgT8-sW1nZwm16mEtQ_n_a2r7g-';
@@ -124,7 +125,7 @@ function refreshCategories() {
 function syncMarket() {
   const international = market === 'international';
   byId('international').hidden = !international;
-  byId('result-title').textContent = international ? 'Pièces du marché international' : 'Pièces du marché local';
+  byId('result-title').textContent = international ? 'Annonces internationales sur MalicarShop' : 'Pièces du marché local';
   for (const button of marketButtons) {
     button.setAttribute('aria-pressed', String(button.dataset.market === market));
   }
@@ -136,6 +137,57 @@ function syncExternalSearch() {
   const term = keywords.filter(Boolean).join(' ') || 'auto parts';
   byId('searchAmazon').search = new URLSearchParams({ k: term });
   byId('searchAlibaba').search = new URLSearchParams({ SearchText: term });
+}
+
+function externalPartCard(part) {
+  const card = element('article');
+  card.className = 'parts-card parts-external-card';
+  const marketplace = element('span', part.marketplace);
+  marketplace.className = 'parts-external-source';
+  card.append(marketplace, element('h3', part.title));
+  if (part.reference) {
+    const reference = element('p', 'Référence indiquée · ' + part.reference);
+    reference.className = 'parts-hint';
+    card.append(reference);
+  }
+  const link = element('a', 'Voir sur ' + part.marketplace + ' ↗');
+  link.className = 'parts-button';
+  link.href = part.url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.setAttribute('aria-label', 'Voir ' + part.title + ' sur ' + part.marketplace);
+  card.append(link);
+  return card;
+}
+
+const searchText = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+function showExternalParts(search) {
+  const externalGrid = byId('external-parts-grid');
+  const status = byId('external-parts-status');
+  if (market !== 'international' || !search) {
+    externalGrid.replaceChildren();
+    status.hidden = true;
+    return;
+  }
+
+  const terms = searchText(search.p_query || '').split(' ').filter(Boolean);
+  const verifiedFilters = search.p_brand || search.p_model || search.p_year || search.p_engine ||
+    search.p_condition || search.p_price_min !== null || search.p_price_max !== null;
+  const matches = verifiedFilters ? [] : internationalParts.filter(part => {
+    const reference = searchText(part.reference || '');
+    const words = searchText([part.title, part.marketplace, categoryLabels[part.category], reference,
+      reference.replace(/ /g, '')].join(' '));
+    return (!search.p_vehicle_type || search.p_vehicle_type === part.vehicle) &&
+      (!search.p_category || search.p_category === part.category) && terms.every(term => words.includes(term));
+  });
+
+  externalGrid.replaceChildren(...matches.map(externalPartCard));
+  status.hidden = matches.length > 0;
+  status.textContent = verifiedFilters
+    ? 'Vérifiez ces critères directement sur Amazon ou Alibaba.'
+    : 'Aucun produit dans cette sélection. Vous pouvez étendre la recherche sur Amazon ou Alibaba.';
 }
 
 function contactLink(rawPhone) {
@@ -260,6 +312,7 @@ function refreshResults({ focus = false } = {}) {
   offset = 0;
   syncExternalSearch();
   if (!validatePrice()) {
+    showExternalParts();
     grid.setAttribute('aria-busy', 'false');
     resultStatus.textContent = 'Vérifiez les montants saisis.';
     if (focus) form.reportValidity();
@@ -275,6 +328,7 @@ function refreshResults({ focus = false } = {}) {
     p_price_min: fields.min.value === '' ? null : fields.min.valueAsNumber,
     p_price_max: fields.max.value === '' ? null : fields.max.valueAsNumber
   };
+  showExternalParts(activeSearch);
   loadPage();
   if (focus) resultSection.focus();
 }
