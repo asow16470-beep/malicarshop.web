@@ -560,47 +560,88 @@
 }
 
 .mcs-social-footer {
-  padding: 24px var(--mcs-gutter);
-  background: var(--mcs-navy);
+  padding: clamp(24px, 5vw, 48px) var(--mcs-gutter);
+  border-top: 2px solid var(--mcs-gold);
+  background: linear-gradient(120deg, #13334c, var(--mcs-navy) 65%);
   color: #fff;
-  text-align: center;
+  text-align: left;
 }
 
-.mcs-social-footer nav + nav {
-  margin-top: 20px;
+.mcs-social-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px 32px;
+  max-width: var(--mcs-width);
+  margin-inline: auto;
 }
 
 .mcs-social-footer p {
   margin: 0 0 12px;
-  font-weight: 700;
+  color: var(--mcs-gold);
+  font-size: 1rem;
+  font-weight: 800;
 }
 
 .mcs-social-footer__links {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .mcs-social-footer__links a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid currentColor;
-  border-radius: 8px;
-  color: var(--mcs-gold);
-  font-weight: 700;
+  gap: 10px;
+  min-height: 58px;
+  padding: 8px 12px;
+  border: 1px solid #526a80;
+  border-radius: 12px;
+  background: #ffffff0c;
+  color: #fff;
   text-decoration: none;
+}
+
+.mcs-social-footer__links a strong {
+  display: block;
+  color: inherit;
+}
+
+.mcs-social-footer__links small {
+  display: block;
+  color: #d2deea;
+  font-size: .78rem;
+}
+
+.mcs-social-footer__icon {
+  display: grid;
+  flex: 0 0 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mcs-gold);
+  color: var(--mcs-navy);
+  font-size: 1.1rem;
+  font-weight: 800;
 }
 
 .mcs-social-footer__links a:hover,
 .mcs-social-footer__links a:focus-visible {
-  background: var(--mcs-gold);
-  color: var(--mcs-navy);
+  border-color: var(--mcs-gold);
+  background: #ffffff18;
 }
 
 .mcs-social-footer__links a:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--mcs-gold);
   outline-offset: 3px;
+}
+
+@media (max-width: 540px) {
+  .mcs-social-footer__inner {
+    flex-direction: column;
+  }
+
+  .mcs-social-footer__links a {
+    flex: 1 1 140px;
+  }
 }
