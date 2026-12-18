@@ -100,20 +100,52 @@
   .home-footer .mcs-social-footer__inner { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
+  .mcs-page--home > main { padding-bottom: 16px; }
+  .mcs-page--home #carte-acteurs { margin-bottom: 0; }
+  .home-advice { margin-top: 15px; }
+  .home-advice h2 { font-size: 1.18rem; }
+  .home-advice h2::after { width: 28px; height: 2px; margin-top: 5px; }
+
+  .home-footer.mcs-social-footer { padding-block: 12px 4px; }
   .home-footer__top {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    row-gap: 5px;
-    padding-bottom: 9px;
+    row-gap: 1px;
+    padding-bottom: 4px;
   }
-  .home-footer__brand img { width: clamp(96px, 29vw, 140px); }
-  .home-footer__navigation { grid-row: 2; grid-column: 1 / -1; }
-  .home-footer__professional { padding-inline: 9px; font-size: .84rem; }
-  .home-footer .mcs-social-footer__links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .home-footer .mcs-social-footer__links a { gap: 6px; padding: 8px; font-size: .83rem; }
-  .home-footer .mcs-social-footer__links small { font-size: .73rem; }
-  .home-footer .mcs-social-footer__icon { flex-basis: 27px; height: 27px; }
+  .home-footer__brand img { width: clamp(92px, 25vw, 116px); }
+  .home-footer__navigation { grid-row: 2; grid-column: 1 / -1; gap: 0 14px; }
+  .home-footer__navigation a,
+  .home-footer__top-link { font-size: .83rem; }
+  .home-footer__navigation a { min-width: 44px; }
+  .home-footer__professional { padding: 5px 9px; font-size: .8rem; }
+
+  .home-footer .mcs-social-footer__inner { gap: 10px; padding-block: 10px; }
+  .home-footer .mcs-social-footer__inner p { margin-bottom: 5px; font-size: .88rem; }
+  .home-footer .mcs-social-footer__links { gap: 6px; }
+  .home-footer .mcs-social-footer__links a {
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 5px 6px;
+    border-radius: 8px;
+    font-size: .8rem;
+  }
+  .home-footer .mcs-social-footer__links small { display: none; }
+  .home-footer .mcs-social-footer__icon { flex-basis: 20px; height: 20px; font-size: .9rem; }
+  .home-footer__end { padding-top: 2px; font-size: .76rem; }
 }
+@media (max-width: 360px) {
+  .home-footer .mcs-social-footer__links:not(.mcs-social-footer__links--share) a {
+    flex-direction: column;
+    gap: 3px;
+  }
+  .home-footer .mcs-social-footer__links:not(.mcs-social-footer__links--share) .mcs-social-footer__icon {
+    width: 20px;
+    flex-basis: auto;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   :is(.home-footer__top, .home-footer .mcs-social-footer__inner).home-reveal {
     animation: home-enter .46s cubic-bezier(.2, .72, .27, 1) backwards;
