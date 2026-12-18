@@ -1406,8 +1406,9 @@ footer{background:#061421}
   <meta name="theme-color" content="#091a2a">
   <link rel="stylesheet" href="css/identite-malicarshop.css">
   <link rel="stylesheet" href="css/parcours-services.css">
+  <link rel="stylesheet" href="css/services-visuel.css">
 </head>
-<body class="mcs-page mcs-page--garage">
+<body class="mcs-page mcs-page--garage" data-service-theme="garage">
 <header class="site-header">
   <div class="site-header__inner">
     <a class="site-header__brand" href="index.html#accueil" aria-label="MalicarShop, accueil">
@@ -1425,9 +1426,10 @@ footer{background:#061421}
 </header>
 <section aria-label="Garages et mécanique MalicarShop" class="hero garage-hero garage-hero-art mascot-hero mascot-hero--garage">
 <img class="mascot-hero__image" src="mascotte-garage.png" width="1672" height="941" alt="Mascotte hippopotame mécanicien dans un garage automobile" fetchpriority="high">
-<h1 class="visually-hidden">Garages et mécanique MalicarShop</h1><div class="garage-hero-copy"><h2>Garages &amp; Mécanique</h2><p>Confiez l’entretien, la réparation et le diagnostic de votre véhicule à des garages fiables et professionnels.</p></div>
+<h1 class="visually-hidden">Garages et mécanique MalicarShop</h1><div class="garage-hero-copy"><h2>Garages &amp; Mécanique</h2><p>Confiez l’entretien, la réparation et le diagnostic de votre véhicule à des garages fiables et professionnels.</p><a class="service-hero-action" href="#garage-recherche">Trouver un garage <span aria-hidden="true">↓</span></a></div>
+  <div class="service-hero-scene" aria-hidden="true"></div>
 </section>
-<section aria-label="Recherche de garages et spécialités" class="garage-search-wrap">
+<section id="garage-recherche" aria-label="Recherche de garages et spécialités" class="garage-search-wrap">
 <form class="garage-search" onsubmit="event.preventDefault(); searchProfessionals();">
 <span aria-hidden="true" class="search-symbol">⌕</span>
 <input aria-label="Rechercher parmi toutes les spécialités et les garages" autocomplete="off" id="searchInput" list="specialtySuggestions" placeholder="Ex. vidange, pneus ou nom du garage" type="search"/>
