@@ -195,3 +195,55 @@
   .home-guide:hover { box-shadow: 0 8px 24px #0b233821; }
   .home-guide:hover img { transform: scale(1.035); }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.home-guides__heading, .home-guide, .home-footer__top, .home-footer .mcs-social-footer__inner).home-reveal {
+    animation: home-enter .46s cubic-bezier(.2, .72, .27, 1) var(--home-enter-delay, 0ms) backwards;
+  }
+
+  .home-guides__heading.home-reveal h2::after {
+    transform-origin: left;
+    animation: home-gold-rule .56s ease-out backwards;
+  }
+
+  .home-footer.home-reveal { position: relative; }
+  .home-footer.home-reveal::before {
+    position: absolute;
+    inset: -3px 0 auto;
+    height: 3px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, #fff9, transparent) 0 0 / 34% 100% no-repeat;
+    animation: home-footer-glint .8s ease-out both;
+    content: "";
+  }
+
+  :is(.home-guide__link, .home-footer__professional, .home-footer__top-link) > span,
+  .home-footer .mcs-social-footer__icon { transition: transform .16s ease-out; }
+
+  :is(.home-guide__link, .home-footer__professional):is(:hover, :focus-visible, :active) > span {
+    transform: translateX(4px);
+  }
+  .home-footer__top-link:is(:hover, :focus-visible, :active) > span,
+  .home-footer .mcs-social-footer__links a:is(:hover, :focus-visible, :active) .mcs-social-footer__icon {
+    transform: translateY(-3px);
+  }
+}
+
+@media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
+  .home-guides__grid > .home-guide:nth-child(2) { --home-enter-delay: 65ms; }
+  .home-guides__grid > .home-guide:nth-child(3) { --home-enter-delay: 130ms; }
+}
+
+@keyframes home-enter {
+  from { opacity: .78; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes home-gold-rule {
+  from { transform: scaleX(.2); }
+  to { transform: scaleX(1); }
+}
+@keyframes home-footer-glint {
+  from { opacity: 0; background-position-x: 0%; }
+  25% { opacity: 1; }
+  to { opacity: 0; background-position-x: 100%; }
+}
