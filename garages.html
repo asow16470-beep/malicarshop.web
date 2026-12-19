@@ -1429,7 +1429,7 @@ footer{background:#061421}
 <h1 class="visually-hidden">Garages et mécanique MalicarShop</h1><div class="garage-hero-copy"><h2>Garages &amp; Mécanique</h2><p>Confiez l’entretien, la réparation et le diagnostic de votre véhicule à des garages fiables et professionnels.</p><a class="service-hero-action" href="#garage-recherche">Trouver un garage <span aria-hidden="true">↓</span></a></div>
   <div class="service-hero-scene" aria-hidden="true"></div>
 </section>
-<section id="garage-recherche" aria-label="Recherche de garages et spécialités" class="garage-search-wrap">
+<section id="garage-recherche" aria-label="Recherche de garages et spécialités" class="garage-search-wrap" data-scroll-reveal>
 <form class="garage-search" onsubmit="event.preventDefault(); searchProfessionals();">
 <span aria-hidden="true" class="search-symbol">⌕</span>
 <input aria-label="Rechercher parmi toutes les spécialités et les garages" autocomplete="off" id="searchInput" list="specialtySuggestions" placeholder="Ex. vidange, pneus ou nom du garage" type="search"/>
@@ -1447,7 +1447,7 @@ footer{background:#061421}
 <button type="submit">Rechercher</button>
 </form>
 </section>
-<section class="container" id="categories">
+<section class="container" id="categories" data-scroll-reveal>
 <div class="section-title">
 <h2>Nos spécialités automobiles</h2>
 <p>Choisissez le service dont vous avez besoin.</p>
@@ -1489,7 +1489,7 @@ footer{background:#061421}
 </div>
 </div>
 </section>
-<section class="container mcs-annuaire mcs-service-resultats" id="professionnels" tabindex="-1" data-specialistes="garage" data-specialistes-vide="Aucun garage validé pour le moment." aria-labelledby="professionnels-titre">
+<section class="container mcs-annuaire mcs-service-resultats" id="professionnels" tabindex="-1" data-specialistes="garage" data-specialistes-vide="Aucun garage validé pour le moment." aria-labelledby="professionnels-titre" data-scroll-reveal>
   <h2 id="professionnels-titre">Garages et mécaniciens validés</h2>
   <p class="mcs-service-resultats__etat" role="status" data-specialistes-statut>Chargement des spécialistes…</p>
   <div class="mcs-service-annonces" data-specialistes-liste aria-busy="true"></div>
@@ -1503,7 +1503,7 @@ footer{background:#061421}
 
 </section>
 
-<aside class="mcs-page-info" aria-labelledby="page-info-title">
+<aside class="mcs-page-info" aria-labelledby="page-info-title" data-scroll-reveal>
   <h2 id="page-info-title">Choisir un garage</h2>
   <p>Repérez la spécialité dont votre véhicule a besoin. Contactez le garage pour confirmer les horaires, le délai de prise en charge et le prix de l’intervention.</p>
 </aside>
@@ -1547,5 +1547,6 @@ function filterCategory(category, element) {
     </nav>
   </div>
 </footer>
+<script type="module" src="js/scroll-reveal.js"></script>
 </body>
 </html>

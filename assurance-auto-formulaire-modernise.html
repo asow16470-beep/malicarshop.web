@@ -117,7 +117,7 @@ a { color: inherit; }
   <div class="service-hero-scene" aria-hidden="true"></div>
 </section>
 <main class="container">
-  <section class="service-tool" id="devis" aria-labelledby="formTitle">
+  <section class="service-tool" id="devis" aria-labelledby="formTitle" data-scroll-reveal>
     <header class="service-tool-header">
       <div>
         <h2 id="formTitle">Simuler mon assurance</h2>
@@ -143,14 +143,14 @@ a { color: inherit; }
     </form>
   </section>
 
-  <section class="service-tool" id="insurance-results" aria-labelledby="simulation-title" tabindex="-1" hidden>
+  <section class="service-tool" id="insurance-results" aria-labelledby="simulation-title" tabindex="-1" hidden data-scroll-reveal>
     <h2 id="simulation-title">Tarifs par assureur</h2>
     <p class="service-muted" id="simulation-context"></p>
     <p role="status" id="simulation-status"></p>
     <div class="insurance-matches" id="insurance-matches"></div>
   </section>
 
-  <details class="service-tool service-guide">
+  <details class="service-tool service-guide" data-scroll-reveal>
     <summary>Comprendre les formules et les tarifs</summary>
     <dl>
       <dt><strong>Responsabilité civile</strong></dt>
@@ -164,7 +164,7 @@ a { color: inherit; }
     <p><a href="https://sgg-mali.ml/JO/2024/mali-jo-2024-24-2.pdf#page=11" target="_blank" rel="noopener noreferrer">Consulter le barème officiel de responsabilité civile</a></p>
   </details>
 
-<section class="mcs-service-resultats mcs-annuaire" id="specialistes" data-specialistes="assurance" data-specialistes-vide="Aucun assureur validé pour le moment." aria-labelledby="specialistes-titre">
+<section class="mcs-service-resultats mcs-annuaire" id="specialistes" data-specialistes="assurance" data-specialistes-vide="Aucun assureur validé pour le moment." aria-labelledby="specialistes-titre" data-scroll-reveal>
   <h2 id="specialistes-titre">Assureurs validés</h2>
   <p class="mcs-service-resultats__etat" role="status" data-specialistes-statut>Chargement des spécialistes…</p>
   <div class="mcs-service-annonces" data-specialistes-liste aria-busy="true"></div>
@@ -194,5 +194,6 @@ a { color: inherit; }
     </nav>
   </div>
 </footer>
+<script type="module" src="js/scroll-reveal.js"></script>
 </body>
 </html>

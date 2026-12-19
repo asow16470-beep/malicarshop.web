@@ -1177,7 +1177,7 @@ main{padding:0 12px 35px}
 
 <main>
 
-<section class="search-panel" aria-label="Recherche de véhicules">
+<section class="search-panel" aria-label="Recherche de véhicules" data-scroll-reveal>
 
 <div class="category-tabs" id="categoryTabs">
 <button type="button" class="active" data-type="Voitures">🚘 &nbsp; Voitures</button>
@@ -1206,7 +1206,7 @@ placeholder="Prix maximum (FCFA)" aria-label="Prix maximum en FCFA">
 <button class="btn dark search-submit" id="searchBtn">⌕ &nbsp; Rechercher</button>
 </section>
 
-<section id="vehicules">
+<section id="vehicules" data-scroll-reveal>
 
 <div class="section-head">
 <div>
@@ -1243,7 +1243,7 @@ placeholder="Prix maximum (FCFA)" aria-label="Prix maximum en FCFA">
 </section>
 
 
-<section id="services">
+<section id="services" data-scroll-reveal>
   <div class="section-head">
     <div>
       <h2>Les services MalicarShop</h2>
@@ -1289,7 +1289,7 @@ placeholder="Prix maximum (FCFA)" aria-label="Prix maximum en FCFA">
 </section>
 
 <section id="carte-acteurs" class="map-section" aria-labelledby="mapHeading">
-  <div class="map-heading">
+  <div class="map-heading" data-scroll-reveal>
     <h2 id="mapHeading">Professionnels près de chez vous</h2>
     <p>Recherchez une ville au Mali ou affichez les établissements par activité.</p>
   </div>
@@ -1337,7 +1337,7 @@ placeholder="Prix maximum (FCFA)" aria-label="Prix maximum en FCFA">
 </section>
 </section>
 
-<section class="home-advice" id="conseils" aria-labelledby="conseils-titre">
+<section class="home-advice" id="conseils" aria-labelledby="conseils-titre" data-scroll-reveal>
   <h2 id="conseils-titre">Conseils</h2>
 </section>
 </main>
@@ -1572,10 +1572,10 @@ render();
 <script type="module" src="js/annonces-par-service.js"></script>
 <script type="module" src="js/specialistes-par-service.js"></script>
 <script type="module" src="js/services-defilants.js"></script>
-<script type="module" src="js/animation-bas-accueil.js"></script>
-<footer class="mcs-social-footer home-footer" id="pied-de-page">
+<script type="module" src="js/scroll-reveal.js"></script>
+<footer class="mcs-social-footer home-footer" id="pied-de-page" data-scroll-reveal="accent">
   <div class="home-footer__wrap">
-    <div class="home-footer__top">
+    <div class="home-footer__top" data-scroll-reveal>
       <a class="home-footer__brand" href="#accueil" aria-label="MalicarShop, accueil">
         <img src="logo-malicarshop.webp" width="1000" height="333" alt="" loading="lazy">
       </a>
@@ -1587,7 +1587,7 @@ render();
       </nav>
       <a class="home-footer__professional" href="espace-professionnel.html">Espace professionnel <span aria-hidden="true">→</span></a>
     </div>
-    <div class="mcs-social-footer__inner">
+    <div class="mcs-social-footer__inner" data-scroll-reveal>
       <nav aria-label="Suivre MalicarShop">
         <p>Suivez-nous</p>
         <div class="mcs-social-footer__links">

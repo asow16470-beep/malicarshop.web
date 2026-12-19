@@ -46,7 +46,7 @@
   </div>
 </section>
 <main class="mcs-service-page">
-<section class="service-tool" id="transport-search" data-illustration aria-labelledby="transport-title">
+<section class="service-tool" id="transport-search" data-illustration aria-labelledby="transport-title" data-scroll-reveal>
   <header class="service-tool-header">
     <div><h2 id="transport-title">Préparer un trajet</h2><p class="service-muted">Trouvez un transporteur inscrit dans la ville de départ et préparez votre demande.</p></div>
     <img src="service-transport.webp" alt="">
@@ -74,20 +74,20 @@
   </section>
 </section>
 
-<section class="mcs-service-resultats mcs-annuaire" id="specialistes" tabindex="-1" data-specialistes="transport" data-specialistes-vide="Aucun transporteur validé pour le moment." aria-labelledby="specialistes-titre">
+<section class="mcs-service-resultats mcs-annuaire" id="specialistes" tabindex="-1" data-specialistes="transport" data-specialistes-vide="Aucun transporteur validé pour le moment." aria-labelledby="specialistes-titre" data-scroll-reveal>
   <h2 id="specialistes-titre">Transporteurs validés</h2>
   <p class="mcs-service-resultats__etat" role="status" data-specialistes-statut>Chargement des spécialistes…</p>
   <div class="mcs-service-annonces" data-specialistes-liste aria-busy="true"></div>
   <button class="mcs-service-appel" type="button" data-specialistes-plus hidden>Afficher plus de spécialistes</button>
 </section>
 
-<section id="annonces" class="mcs-service-resultats" data-annonces-service="transport" data-vide="Aucune annonce publiée." aria-labelledby="annonces-titre" hidden>
+<section id="annonces" class="mcs-service-resultats" data-annonces-service="transport" data-vide="Aucune annonce publiée." aria-labelledby="annonces-titre" hidden data-scroll-reveal>
   <h2 id="annonces-titre">Offres de transport publiées</h2>
   <p class="mcs-service-resultats__etat" role="status"></p>
   <div class="mcs-service-annonces"></div>
   <button class="mcs-service-appel" type="button" hidden>Voir plus d’annonces</button>
 </section>
-<aside class="mcs-page-info" aria-labelledby="page-info-title">
+<aside class="mcs-page-info" aria-labelledby="page-info-title" data-scroll-reveal>
   <h2 id="page-info-title">Préparer un transport</h2>
   <p>Indiquez le lieu d’enlèvement, la destination et le type de véhicule. Confirmez le délai, le prix et les conditions de transport auprès du professionnel.</p>
 </aside>
@@ -115,5 +115,6 @@
     </nav>
   </div>
 </footer>
+<script type="module" src="js/scroll-reveal.js"></script>
 </body>
 </html>

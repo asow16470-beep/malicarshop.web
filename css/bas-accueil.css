@@ -151,12 +151,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is(.home-footer__top, .home-footer .mcs-social-footer__inner).home-reveal {
-    animation: home-enter .46s cubic-bezier(.2, .72, .27, 1) backwards;
-  }
-
-  .home-footer.home-reveal { position: relative; }
-  .home-footer.home-reveal::before {
+  .home-footer.scroll-revealed { position: relative; }
+  .home-footer.scroll-revealed::before {
     position: absolute;
     inset: -3px 0 auto;
     height: 3px;
@@ -178,10 +174,6 @@
   }
 }
 
-@keyframes home-enter {
-  from { opacity: .78; transform: translateY(10px); }
-  to { opacity: 1; transform: none; }
-}
 @keyframes home-footer-glint {
   from { opacity: 0; background-position-x: 0%; }
   25% { opacity: 1; }

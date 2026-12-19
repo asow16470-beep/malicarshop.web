@@ -200,8 +200,10 @@ body[data-service-theme] :is(#devis, #garage-recherche, #searchForm, #requestFor
 @media (prefers-reduced-motion: no-preference) {
   .service-hero-scene::after { animation: service-light-sweep 2.25s ease-out both; }
   .service-hero-car { animation: service-car-arrive 1.85s cubic-bezier(.13, .68, .2, 1) both; }
-  body[data-service-theme] :is(.service-tool, .garage-search, .rental-card, .roadside-card, .parts-panel,
-  .mcs-service-annonce, .parts-card, .insurance-partner, .service-route-preview) {
+  [data-scroll-reveal]:not([data-scroll-reveal="accent"]).scroll-revealed {
+    animation: scroll-reveal-entry .48s cubic-bezier(.2, .72, .27, 1);
+  }
+  body[data-service-theme] :is(.mcs-service-annonce, .parts-card, .insurance-partner, .service-route-preview) {
     animation: service-appear .32s ease-out both;
   }
   body[data-service-theme] :is(.service-button, .service-hero-action, .parts-button, .mcs-service-appel, .btn, .garage-search button) {
@@ -223,6 +225,10 @@ body[data-service-theme] :is(#devis, #garage-recherche, #searchForm, #requestFor
 }
 @media (prefers-reduced-motion: reduce) {
   body[data-service-theme="garage"] #specialtiesMarquee .specialty-card { transition: none !important; transform: none; }
+}
+@keyframes scroll-reveal-entry {
+  from { opacity: .78; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes service-appear {
   from { opacity: .72; transform: translateY(5px); }

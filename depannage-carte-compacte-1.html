@@ -200,7 +200,7 @@ footer { padding: 18px; border-top: 1px solid var(--line); color: var(--muted); 
     <strong>Besoin d’un dépanneur maintenant ?</strong>
     <a href="#depanneurs">Appeler un dépanneur validé</a>
   </div>
-  <section class="roadside-card" aria-labelledby="assistanceTitle">
+  <section class="roadside-card" aria-labelledby="assistanceTitle" data-scroll-reveal>
     <h2 id="assistanceTitle">Demander un dépannage</h2>
     <form id="requestForm">
       <div class="actions">
@@ -245,7 +245,7 @@ footer { padding: 18px; border-top: 1px solid var(--line); color: var(--muted); 
     </form>
   </section>
 
-  <section class="roadside-card" id="requestSummary" aria-labelledby="requestTitle" tabindex="-1" hidden>
+  <section class="roadside-card" id="requestSummary" aria-labelledby="requestTitle" tabindex="-1" hidden data-scroll-reveal>
     <h2 id="requestTitle">Message à partager</h2>
     <label for="requestText">Demande de dépannage</label>
     <textarea id="requestText" rows="5" readonly></textarea>
@@ -256,7 +256,7 @@ footer { padding: 18px; border-top: 1px solid var(--line); color: var(--muted); 
     <p id="copyStatus" role="status"></p>
   </section>
 
-<section class="mcs-service-resultats mcs-annuaire" id="depanneurs" data-specialistes="depannage" data-specialistes-vide="Aucun dépanneur validé pour le moment." aria-labelledby="depanneurs-titre">
+<section class="mcs-service-resultats mcs-annuaire" id="depanneurs" data-specialistes="depannage" data-specialistes-vide="Aucun dépanneur validé pour le moment." aria-labelledby="depanneurs-titre" data-scroll-reveal>
   <h2 id="depanneurs-titre">Dépanneurs validés</h2>
   <p class="service-muted" id="roadside-order" hidden>Les dépanneurs géolocalisés les plus proches apparaissent en premier. Confirmez la disponibilité par téléphone.</p>
   <p class="mcs-service-resultats__etat" role="status" data-specialistes-statut>Chargement des spécialistes…</p>
@@ -264,14 +264,14 @@ footer { padding: 18px; border-top: 1px solid var(--line); color: var(--muted); 
   <button class="mcs-service-appel" type="button" data-specialistes-plus hidden>Afficher plus de spécialistes</button>
 </section>
 
-<section id="annonces-depannage" class="mcs-service-resultats" data-annonces-service="depannage" data-vide="Aucun dépanneur validé disponible pour le moment." aria-labelledby="annonces-depannage-titre" hidden>
+<section id="annonces-depannage" class="mcs-service-resultats" data-annonces-service="depannage" data-vide="Aucun dépanneur validé disponible pour le moment." aria-labelledby="annonces-depannage-titre" hidden data-scroll-reveal>
   <h2 id="annonces-depannage-titre">Annonces de dépannage</h2>
   <p class="mcs-service-resultats__etat" role="status"></p>
   <div class="mcs-service-annonces"></div>
   <button class="mcs-service-appel" type="button" hidden>Voir plus d’annonces</button>
 </section>
 
-<aside class="mcs-page-info" aria-labelledby="page-info-title">
+<aside class="mcs-page-info" aria-labelledby="page-info-title" data-scroll-reveal>
   <h2 id="page-info-title">Les informations utiles au dépanneur</h2>
   <p>Indiquez la position du véhicule par GPS ou donnez un repère précis. Précisez le type de panne avant de partager votre message avec le dépanneur.</p>
 </aside>
@@ -501,4 +501,5 @@ $('shareRequest').addEventListener('click', async () => {
     </nav>
   </div>
 </footer>
+<script type="module" src="js/scroll-reveal.js"></script>
 </body></html>
