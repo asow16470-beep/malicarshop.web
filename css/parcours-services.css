@@ -126,8 +126,6 @@
 .insurance-prime { display: block; margin-block: 4px 0; color: #123f62; font-size: 1.4rem; }
 .insurance-tariff-actions { margin-block: 12px; }
 .insurance-tariff-pages { margin-top: 12px; }
-#insurance-results, #insurance-tariffs-title, #service-route-preview, #part-query,
-#transport-search, #lavage-search, #depanneurs, #professionnels { scroll-margin-top: 96px; }
 
 @media (max-width: 850px) {
   .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
