@@ -1,6 +1,5 @@
 .home-advice {
   margin-block: clamp(24px, 4vw, 44px) 0;
-  scroll-margin-top: 84px;
 }
 .home-advice h2 {
   margin: 0;

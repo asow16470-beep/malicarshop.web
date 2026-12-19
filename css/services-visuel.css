@@ -160,9 +160,6 @@ body[data-service-theme] :is(.service-tool, .insurance-partner, .parts-panel, .r
   outline-color: var(--service-accent);
   border-color: var(--service-accent);
 }
-body[data-service-theme] :is(#devis, #garage-recherche, #searchForm, #requestForm, #lavage-search, #transport-search, #part-query) {
-  scroll-margin-top: 90px;
-}
 
 .mcs-page--home #services .service[data-service-theme] {
   border-color: color-mix(in srgb, var(--service-accent) 22%, #fff);
