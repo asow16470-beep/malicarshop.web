@@ -1,10 +1,8 @@
 :root {
   --mcs-header-height: 70px;
-  scroll-padding-top: calc(var(--mcs-header-height) + 8px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root { scroll-behavior: auto; }
+  scroll-behavior: auto;
+  /* Allow room for the section's entrance animation to settle. */
+  scroll-padding-top: calc(var(--mcs-header-height) + 20px);
 }
 
 .site-header {
