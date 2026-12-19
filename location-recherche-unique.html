@@ -225,7 +225,7 @@ footer { padding: 20px; border-top: 1px solid var(--line); color: var(--muted); 
   </div>
 </section>
 <main class="container">
-  <section class="rental-card" aria-labelledby="rentalSearchTitle">
+  <section class="rental-card" aria-labelledby="rentalSearchTitle" data-scroll-reveal>
     <h2 id="rentalSearchTitle">Trouver un véhicule à louer</h2>
     <div class="service-fast-path" aria-label="Raccourcis pour les dates">
       <strong>Quand souhaitez-vous partir ?</strong>
@@ -279,7 +279,7 @@ footer { padding: 20px; border-top: 1px solid var(--line); color: var(--muted); 
   </section>
 
 
-<section id="professionnels-inscrits" class="mcs-service-resultats rental-card" tabindex="-1" data-annonces-service="location" data-vide="Aucun loueur validé disponible pour le moment." aria-labelledby="professionnels-inscrits-titre" hidden>
+<section id="professionnels-inscrits" class="mcs-service-resultats rental-card" tabindex="-1" data-annonces-service="location" data-vide="Aucun loueur validé disponible pour le moment." aria-labelledby="professionnels-inscrits-titre" hidden data-scroll-reveal>
   <h2 id="professionnels-inscrits-titre">Véhicules à louer</h2>
   <p id="bookingPeriod" hidden></p>
   <p class="mcs-service-resultats__etat" role="status"></p>
@@ -288,14 +288,14 @@ footer { padding: 20px; border-top: 1px solid var(--line); color: var(--muted); 
 </section>
 
 
-<section class="mcs-service-resultats mcs-annuaire" id="specialistes" data-specialistes="location" data-specialistes-vide="Aucune agence de location validée pour le moment." aria-labelledby="specialistes-titre">
+<section class="mcs-service-resultats mcs-annuaire" id="specialistes" data-specialistes="location" data-specialistes-vide="Aucune agence de location validée pour le moment." aria-labelledby="specialistes-titre" data-scroll-reveal>
   <h2 id="specialistes-titre">Agences de location validées</h2>
   <p class="mcs-service-resultats__etat" role="status" data-specialistes-statut>Chargement des spécialistes…</p>
   <div class="mcs-service-annonces" data-specialistes-liste aria-busy="true"></div>
   <button class="mcs-service-appel" type="button" data-specialistes-plus hidden>Afficher plus de spécialistes</button>
 </section>
 
-<aside class="mcs-page-info" aria-labelledby="page-info-title">
+<aside class="mcs-page-info" aria-labelledby="page-info-title" data-scroll-reveal>
   <h2 id="page-info-title">Préparer une location</h2>
   <p>Indiquez votre ville et les dates souhaitées. Avant de réserver, confirmez auprès du loueur la disponibilité du véhicule, le tarif et les conditions de location.</p>
 </aside>
@@ -424,4 +424,5 @@ form.addEventListener('submit',e=>{if(!dep.value||!ret.value||dep.value<today()|
     </nav>
   </div>
 </footer>
+<script type="module" src="js/scroll-reveal.js"></script>
 </body></html>

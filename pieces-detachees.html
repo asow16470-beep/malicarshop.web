@@ -50,7 +50,7 @@
     <button type="button" data-market="international" aria-pressed="false" aria-controls="annonces">Marché international</button>
   </div>
 
-  <section class="parts-panel" aria-labelledby="searchTitle">
+  <section class="parts-panel" aria-labelledby="searchTitle" data-scroll-reveal>
     <h2 id="searchTitle">Trouver une pièce</h2>
     <div class="service-fast-path">
       <strong>Une référence suffit pour commencer.</strong>
@@ -123,12 +123,12 @@
     </form>
   </section>
 
-  <section class="parts-categories" aria-labelledby="category-title">
+  <section class="parts-categories" aria-labelledby="category-title" data-scroll-reveal>
     <h2 id="category-title">Catégories</h2>
     <div id="category-strip" class="parts-strip" role="group" aria-label="Filtrer par catégorie"></div>
   </section>
 
-  <section class="parts-panel parts-results" id="annonces" aria-labelledby="result-title" tabindex="-1">
+  <section class="parts-panel parts-results" id="annonces" aria-labelledby="result-title" tabindex="-1" data-scroll-reveal>
     <h2 id="result-title">Pièces du marché local</h2>
     <p role="status" id="result-status">Chargement des annonces…</p>
     <noscript><p>Activez JavaScript pour rechercher les annonces du catalogue.</p></noscript>
@@ -139,7 +139,7 @@
     </div>
   </section>
 
-  <section id="international" class="parts-panel" aria-labelledby="international-title" hidden>
+  <section id="international" class="parts-panel" aria-labelledby="international-title" hidden data-scroll-reveal>
     <h2 id="international-title">Produits sur Amazon et Alibaba</h2>
     <p class="parts-hint">Demandez un devis pour vérifier le prix, la disponibilité et la livraison au Mali.</p>
     <p class="parts-hint" id="external-parts-status" role="status" hidden></p>
@@ -204,14 +204,14 @@
   </section>
 
 
-<section class="mcs-service-resultats mcs-annuaire" id="specialistes" data-specialistes="pieces" data-specialistes-vide="Aucun vendeur de pièces validé pour le moment." aria-labelledby="specialistes-titre">
+<section class="mcs-service-resultats mcs-annuaire" id="specialistes" data-specialistes="pieces" data-specialistes-vide="Aucun vendeur de pièces validé pour le moment." aria-labelledby="specialistes-titre" data-scroll-reveal>
   <h2 id="specialistes-titre">Vendeurs de pièces validés</h2>
   <p class="mcs-service-resultats__etat" role="status" data-specialistes-statut>Chargement des spécialistes…</p>
   <div class="mcs-service-annonces" data-specialistes-liste aria-busy="true"></div>
   <button class="mcs-service-appel" type="button" data-specialistes-plus hidden>Afficher plus de spécialistes</button>
 </section>
 
-<aside class="mcs-page-info" aria-labelledby="page-info-title">
+<aside class="mcs-page-info" aria-labelledby="page-info-title" data-scroll-reveal>
   <h2 id="page-info-title">Vérifier la pièce recherchée</h2>
   <p>Relevez si possible la référence constructeur (OEM) sur l’ancienne pièce ou dans la documentation du véhicule. Avant d’acheter, vérifiez la compatibilité et les conditions de livraison.</p>
 </aside>
@@ -239,5 +239,6 @@
     </nav>
   </div>
 </footer>
+<script type="module" src="js/scroll-reveal.js"></script>
 </body>
 </html>

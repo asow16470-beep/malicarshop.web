@@ -44,7 +44,7 @@
   <div class="service-hero-scene" aria-hidden="true"></div>
 </section>
 <main class="mcs-service-page">
-<section class="service-tool" id="lavage-search" data-illustration aria-labelledby="lavage-title">
+<section class="service-tool" id="lavage-search" data-illustration aria-labelledby="lavage-title" data-scroll-reveal>
   <header class="service-tool-header">
     <div><h2 id="lavage-title">Quel nettoyage recherchez-vous ?</h2><p class="service-muted">Filtrez les stations inscrites par ville et par prestation.</p></div>
     <img src="lavage-automobile.jpg" alt="">
@@ -69,20 +69,20 @@
   </form>
 </section>
 
-<section class="mcs-service-resultats mcs-annuaire" id="specialistes" tabindex="-1" data-specialistes="lavage" data-specialistes-vide="Aucune station de lavage validée pour le moment." aria-labelledby="specialistes-titre">
+<section class="mcs-service-resultats mcs-annuaire" id="specialistes" tabindex="-1" data-specialistes="lavage" data-specialistes-vide="Aucune station de lavage validée pour le moment." aria-labelledby="specialistes-titre" data-scroll-reveal>
   <h2 id="specialistes-titre">Stations de lavage validées</h2>
   <p class="mcs-service-resultats__etat" role="status" data-specialistes-statut>Chargement des spécialistes…</p>
   <div class="mcs-service-annonces" data-specialistes-liste aria-busy="true"></div>
   <button class="mcs-service-appel" type="button" data-specialistes-plus hidden>Afficher plus de spécialistes</button>
 </section>
 
-<section id="annonces" class="mcs-service-resultats" data-annonces-service="lavage" data-vide="Aucune annonce publiée." aria-labelledby="annonces-titre" hidden>
+<section id="annonces" class="mcs-service-resultats" data-annonces-service="lavage" data-vide="Aucune annonce publiée." aria-labelledby="annonces-titre" hidden data-scroll-reveal>
   <h2 id="annonces-titre">Prestations et tarifs publiés</h2>
   <p class="mcs-service-resultats__etat" role="status"></p>
   <div class="mcs-service-annonces"></div>
   <button class="mcs-service-appel" type="button" hidden>Voir plus d’annonces</button>
 </section>
-<aside class="mcs-page-info" aria-labelledby="page-info-title">
+<aside class="mcs-page-info" aria-labelledby="page-info-title" data-scroll-reveal>
   <h2 id="page-info-title">Choisir une formule de lavage</h2>
   <p>Indiquez le type de véhicule et le nettoyage souhaité. Vérifiez les horaires, le tarif et la durée auprès de la station.</p>
 </aside>
@@ -110,5 +110,6 @@
     </nav>
   </div>
 </footer>
+<script type="module" src="js/scroll-reveal.js"></script>
 </body>
 </html>
