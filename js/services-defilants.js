@@ -2,6 +2,7 @@ const rail = document.getElementById('services-defilants');
 const previous = document.querySelector('[data-services-precedents]');
 const next = document.querySelector('[data-services-suivants]');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const scrollKey = 'malicarshop:services-scroll';
 
 function updateButtons() {
   previous.disabled = rail.scrollLeft <= 2;
@@ -63,4 +64,20 @@ rail.addEventListener('click', event => {
   event.preventDefault();
   event.stopPropagation();
 }, true);
+
+try {
+  const savedScroll = Number(sessionStorage.getItem(scrollKey));
+  if (Number.isFinite(savedScroll) && savedScroll > 0) {
+    rail.scrollTo({ left: savedScroll, behavior: 'instant' });
+  }
+} catch {
+  // Le carrousel reste utilisable si le stockage de session est bloqué.
+}
+window.addEventListener('pagehide', () => {
+  try {
+    sessionStorage.setItem(scrollKey, String(rail.scrollLeft));
+  } catch {
+    // La navigation n’a pas besoin du stockage.
+  }
+});
 updateButtons();

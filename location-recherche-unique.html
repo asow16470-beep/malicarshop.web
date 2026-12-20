@@ -216,7 +216,7 @@ footer { padding: 20px; border-top: 1px solid var(--line); color: var(--muted); 
       <a href="index.html#carte-acteurs">Carte</a>
       <a href="index.html#conseils">Conseils</a>
     </nav>
-    <a class="site-header__profile" href="index.html#profil" aria-label="Espace professionnel" title="Espace professionnel"><span class="site-header__profile-icon" aria-hidden="true"></span><span class="site-header__profile-label">Espace pro</span></a>
+    <a class="site-header__profile" href="espace-professionnel.html?activite=location" aria-label="Espace professionnel" title="Espace professionnel"><span class="site-header__profile-icon" aria-hidden="true"></span><span class="site-header__profile-label">Espace pro</span></a>
   </div>
 </header>
 <section class="hero"><div class="hero-inner"><div class="hero-content"><h1>Location de <span>véhicules</span></h1><div class="hero-message"><strong>Le bon véhicule, <span>au bon moment.</span></strong><p>Louez une voiture, un utilitaire ou une moto partout au Mali.</p></div><a class="service-hero-action" href="#searchForm">Choisir mes dates <span aria-hidden="true">↓</span></a></div></div>
@@ -311,11 +311,47 @@ const retour = $('returnDate');
 const results = $('professionnels-inscrits');
 const period = $('bookingPeriod');
 const bookingStatus = $('bookingStatus');
+const options = $('rentalOptions');
+const bookingFields = ['city', 'rentalCategory', 'departDate', 'returnDate', 'rentalMode', 'budget', 'departTime', 'returnTime', 'sort'].map($);
+const savedBooking = history.state?.malicarshopBooking;
+let submittedSearch = null;
 const localISO = date => [
   date.getFullYear(),
   String(date.getMonth() + 1).padStart(2, '0'),
   String(date.getDate()).padStart(2, '0')
 ].join('-');
+
+function bookingValues() {
+  return Object.fromEntries(bookingFields.map(field => [field.id, field.value]));
+}
+
+function rememberBooking() {
+  const bounds = results.getBoundingClientRect();
+  const headerBottom = document.querySelector('.site-header').getBoundingClientRect().bottom;
+  const resultsOffset = !results.hidden && bounds.bottom > headerBottom && bounds.top < innerHeight
+    ? bounds.top : null;
+  try {
+    history.replaceState({
+      ...history.state,
+      malicarshopBooking: {
+        fields: bookingValues(), optionsOpen: options.open, search: submittedSearch, resultsOffset
+      }
+    }, '');
+  } catch {
+    // Le formulaire reste utilisable sans accès à l’historique.
+  }
+}
+
+function displayBooking(search) {
+  const dateLabel = value => new Date(value + 'T00:00').toLocaleDateString('fr-FR');
+  period.textContent = 'Du ' + dateLabel(search.departDate) + ' au ' + dateLabel(search.returnDate) + '. Disponibilité à confirmer auprès du loueur.';
+  period.hidden = false;
+  bookingStatus.textContent = '';
+  results.dispatchEvent(new CustomEvent('location:recherche', { detail: {
+    city: search.city.trim(), vehicle: search.rentalCategory, chauffeur: search.rentalMode,
+    budget: search.budget, sort: search.sort
+  }}));
+}
 
 function syncReturnDate() {
   const today = localISO(new Date());
@@ -352,36 +388,54 @@ searchForm.addEventListener('submit', event => {
   }
   if (startTime.value && new Date(depart.value + 'T' + startTime.value) < new Date()) {
     bookingStatus.textContent = 'Choisissez une heure de départ dans le futur.';
-    $('rentalOptions').open = true;
+    options.open = true;
     startTime.focus();
     return;
   }
   if (depart.value === retour.value && startTime.value && endTime.value && endTime.value <= startTime.value) {
     bookingStatus.textContent = 'Choisissez une heure de retour après le départ.';
-    $('rentalOptions').open = true;
+    options.open = true;
     endTime.focus();
     return;
   }
 
-  const dateLabel = value => new Date(value + 'T00:00').toLocaleDateString('fr-FR');
-  period.textContent = 'Du ' + dateLabel(depart.value) + ' au ' + dateLabel(retour.value) + '. Disponibilité à confirmer auprès du loueur.';
-  period.hidden = false;
-  bookingStatus.textContent = '';
-  results.dispatchEvent(new CustomEvent('location:recherche', { detail: {
-    city: $('city').value.trim(), vehicle: $('rentalCategory').value, chauffeur: $('rentalMode').value,
-    budget: $('budget').value, sort: $('sort').value
-  }}));
+  submittedSearch = bookingValues();
+  displayBooking(submittedSearch);
   results.focus({preventScroll: true});
   results.scrollIntoView({block: 'start'});
+  rememberBooking();
 });
 
-searchForm.addEventListener('reset', () => setTimeout(() => {
-  bookingStatus.textContent = '';
-  period.hidden = true;
+searchForm.addEventListener('reset', () => {
+  submittedSearch = null;
+  setTimeout(() => {
+    bookingStatus.textContent = '';
+    period.hidden = true;
+    depart.dispatchEvent(new Event('change'));
+    retour.dispatchEvent(new Event('change'));
+    results.dispatchEvent(new CustomEvent('location:recherche'));
+    rememberBooking();
+  }, 0);
+});
+
+window.addEventListener('pagehide', rememberBooking);
+document.addEventListener('DOMContentLoaded', () => {
+  if (!savedBooking) return;
+  for (const field of bookingFields) field.value = savedBooking.fields[field.id] ?? '';
+  options.open = savedBooking.optionsOpen;
   depart.dispatchEvent(new Event('change'));
   retour.dispatchEvent(new Event('change'));
-  results.dispatchEvent(new CustomEvent('location:recherche'));
-}, 0));
+  const search = savedBooking.search;
+  if (!search || search.departDate < localISO(new Date())) return;
+  submittedSearch = search;
+  displayBooking(search);
+  if (!location.hash && Number.isFinite(savedBooking.resultsOffset)) {
+    requestAnimationFrame(() => {
+      const delta = results.getBoundingClientRect().top - savedBooking.resultsOffset;
+      window.scrollBy({ top: delta, behavior: 'instant' });
+    });
+  }
+});
 
 </script><dialog aria-labelledby="calTitle" id="rentalCalendar"><div class="cal-top"><h2 id="calTitle">Date de départ</h2><button aria-label="Fermer le calendrier" id="calClose" type="button">×</button></div><div class="cal-nav"><button aria-label="Mois précédent" id="calPrev" type="button">‹</button><strong aria-live="polite" id="calMonth"></strong><button aria-label="Mois suivant" id="calNext" type="button">›</button></div><div aria-hidden="true" class="cal-week"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div><div class="cal-grid" id="calDays"></div><p class="cal-help" id="calHelp"></p></dialog><script>
 (()=>{
