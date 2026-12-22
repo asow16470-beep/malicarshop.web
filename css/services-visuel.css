@@ -97,16 +97,6 @@ body[data-service-theme] .service-hero-action:focus-visible { outline-color: var
   width: min(23vw, 195px);
   background: var(--scene-road);
 }
-.service-hero-car {
-  position: absolute;
-  z-index: 1;
-  right: max(6%, calc((100vw - 1110px) / 2));
-  bottom: 9px;
-  display: block;
-  width: clamp(70px, 11vw, 135px);
-  height: auto;
-  filter: drop-shadow(0 4px 7px var(--service-shadow));
-}
 
 body[data-service-theme] :is(.service-tool, .garage-search, .rental-card, .roadside-card, .parts-panel) {
   border-color: var(--service-line);
@@ -186,7 +176,6 @@ body[data-service-theme] :is(.service-tool, .insurance-partner, .parts-panel, .r
   body[data-service-theme] .hero h1 { margin-bottom: 8px; }
   .service-hero-action { margin-top: 12px; font-size: .82rem; }
   body[data-service-theme="garage"] .garage-hero-copy { width: 56%; padding-block: 19px 32px; }
-  .service-hero-car { right: 4%; bottom: 8px; }
   .service-hero-scene {
     background:
       radial-gradient(ellipse 63% 35% at 87% 100%, color-mix(in srgb, var(--service-light) 15%, transparent), transparent),
@@ -195,8 +184,6 @@ body[data-service-theme] :is(.service-tool, .insurance-partner, .parts-panel, .r
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .service-hero-scene::after { animation: service-light-sweep 2.25s ease-out both; }
-  .service-hero-car { animation: service-car-arrive 1.85s cubic-bezier(.13, .68, .2, 1) both; }
   [data-scroll-reveal]:not([data-scroll-reveal="accent"]).scroll-revealed {
     animation: scroll-reveal-entry .48s cubic-bezier(.2, .72, .27, 1);
   }
@@ -230,13 +217,4 @@ body[data-service-theme] :is(.service-tool, .insurance-partner, .parts-panel, .r
 @keyframes service-appear {
   from { opacity: .72; transform: translateY(5px); }
   to { opacity: 1; transform: none; }
-}
-@keyframes service-light-sweep {
-  from { opacity: .25; transform: translateX(58%); }
-  to { opacity: .9; transform: none; }
-}
-@keyframes service-car-arrive {
-  from { opacity: 0; transform: translateX(-85%); }
-  26% { opacity: 1; }
-  to { transform: none; }
 }
